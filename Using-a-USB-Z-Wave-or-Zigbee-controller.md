@@ -64,4 +64,4 @@ iocage restart homeassistant
 If everything is working as expected, finally add zwave-ruleset.sh as a startup script using the FreeNAS webui.
 This final step is required for FreeNAS to automatically create the custom ruleset during every (re)boot.
 
-[[https://github.com/tprelog/iocage-homeassistant/blob/11.3-RELEASE/docs/_img/zwave-ruleset-11.2.png]]
+[[https://github.com/tprelog/iocage-homeassistant/blob/11.3-RELEASE/docs/_img/zwave-ruleset-11.2.png|https://github.com/tprelog/iocage-homeassistant/blob/11.3-RELEASE/docs/_img/zwave-ruleset-11.2.png]]
