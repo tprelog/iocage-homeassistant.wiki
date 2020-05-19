@@ -27,7 +27,7 @@ To directly access devices like the Aeotec Gen-5 USB Stick, Nortek HUSZB-1 or si
 
 [ha_forum_qs]: https://community.home-assistant.io/t/home-assistant-core-freenas-community-plugin/170542?u=troy
 
-[add_ruleset]: ./Using-a-USB-Z-Wave-or-Zigbee-controller.md
+[add_ruleset]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
 
 [1]: https://homeassistant.io/
 [2]: https://www.freenas.org/plugins/
