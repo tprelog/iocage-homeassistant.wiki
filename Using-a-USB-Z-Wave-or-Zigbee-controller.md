@@ -88,5 +88,4 @@ __*This is required for FreeNAS to automatically (re)create the custom ruleset d
 
 ---
 
-[devfs_ruleset]: img/add_ruleset_11.2.png
-[devfs_ruleset_raw]: https://github.com/tprelog/iocage-homeassistant/raw/master/docs/img/add_ruleset_11.2.png
+[devfs_ruleset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png
