@@ -1,6 +1,6 @@
 ## RPI Prepare SD CARD
 
-**I used [Raspberry Pi Imager](https://www.raspberrypi.org/downloads/) to flash raspbian-lite to sdcard**
+**I used [Raspberry Pi Imager](https://www.raspberrypi.org/downloads/) to flash raspbian-lite on the sdcard**
 
 **Enable ssh**
 ```bash
@@ -90,9 +90,85 @@ sudo usermod -aG docker pi
 ```bash
 docker version
 ```
-From this point, I am mostly using portainer (convenience of having web gui) to manage docker on the rpi.
+
+**That's it! Your RPI should now be ready to starting running docker containers.**
+
+For example, to run the [qt-openzwave](https://github.com/OpenZWave/qt-openzwave#qt-openzwave) docker container:
+```
+docker run -it --security-opt seccomp=unconfined --device=/dev/ttyUSB0 -v /tmp/ozw/config:/opt/ozw -e MQTT_SERVER="10.100.200.102" -e USB_PATH=/dev/ttyUSB0 openzwave/ozwdaemon:latest
+```
+
+---
+
+## Using Docker Compose
+
+If you're comfortable using the command line, it may be preferred to manage your docker containers using [Docker Compose.](https://docs.docker.com/compose/)
+
+**Install Docker Compose**
+```bash
+sudo apt install docker-compose
+```
+
+**Create a compose file**
+
+Example for [qt-openzwave](https://github.com/OpenZWave/qt-openzwave#qt-openzwave)
+
+```
+nano docker-compose.yml
+```
+
+- In this file, add something like the following:
+
+```
+version: '3'
+services:
+
+  # Z-Wave
+  zwave:
+    image: openzwave/ozwdaemon
+    container_name: "qt-openzwave"
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    devices:
+      - "/dev/ttyACM0:/dev/ttyACM0"
+    volumes:
+      - zwave:/opt/ozw/config
+    environment:
+      MQTT_SERVER: "192.168.10.100"
+      #MQTT_USERNAME: "ozw"
+      #MQTT_PASSWORD: "SuPeR!sEcret"
+      USB_PATH: "/dev/ttyACM0"
+      OZW_NETWORK_KEY: "0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x10,0x11,0x12,0x13,0x14,0x15,0x16"
+      #QT_LOGGING_RULES: "*.debug=false;ozw.library.debug=true"
+
+volumes:
+  zwave:
+```
+
+**Running the qt-openzwave service**
+```
+docker-compose -f docker-compose.yml up -d
+```
+
+If you started Compose with `docker-compose up -d`, you can stop your services with:
+```bash
+docker-compose stop
+```
+
+- See also: https://docs.docker.com/compose/gettingstarted/#step-8-experiment-with-some-other-commands
+
+**Remove docker-compose**
+```bash
+sudo apt purge docker-compose && sudo apt autoremove
+```
+
+---
 
 ## Using Portainer
+
+Seems most folks have "love it" or "hate it" feels for this one. I've decided for better or worse, I'm going to use Portainer for managing the docker containers on the RPI. If nothing else, I like having the convenience of a web-ui, *that can be added to Home Assistant Core,* by using an [iframe panel](https://www.home-assistant.io/integrations/panel_iframe/).
+
 - See also: https://portainer.readthedocs.io/en/stable/deployment.html#quick-start
 
 **create a volume for portainer data**
@@ -107,11 +183,10 @@ docker run -d -p 9000:9000 -p 8000:8000 --name portainer --restart always -v /va
 
 Now from a web browser, you should be able to reach portainer at `http://docker_host_address:9000`
 
-Once I confirm portainer is up and running for the first time, I reboot the rpi one more time before continuing. This is just a simple check to be sure docker / portainer are configured to automatically start after a reboot.
 
+Portainer stacks are deployed using the equivalent of docker-compose. Only Compose file format version 2 is supported at the moment.
 
-Portainer stack file (docker-compose, version 2)
-
+Example for [qt-openzwave](https://github.com/OpenZWave/qt-openzwave#qt-openzwave)
 ```
 version: '2'
 services:
@@ -135,110 +210,4 @@ services:
       USB_PATH: "/dev/ttyACM0"
       OZW_NETWORK_KEY: "0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x10,0x11,0x12,0x13,0x14,0x15,0x16"
       #QT_LOGGING_RULES: "*.debug=false;ozw.library.debug=true"
-
-```
-
----
-
-## Using Docker Compose
-
-**Install docker-compose**
-```bash
-sudo apt install docker-compose
-```
-
-**Compose files**
-
-qt-openzwave
-```
-version: '3'
-services:
-
-  # Z-Wave
-  zwave:
-    image: openzwave/ozwdaemon
-    container_name: "qt-openzwave"
-    restart: unless-stopped
-    security_opt:
-      - seccomp:unconfined
-    devices:
-      - "/dev/ttyACM0:/dev/ttyACM0"
-    volumes:
-      - zwave:/opt/ozw/config
-    environment:
-      MQTT_SERVER: "192.168.10.100"
-      #MQTT_USERNAME: "ozw"
-      #MQTT_PASSWORD: "SuPeR!sEcret"
-      USB_PATH: "/dev/ttyACM0"
-      OZW_NETWORK_KEY: "0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x10,0x11,0x12,0x13,0x14,0x15,0x16"
-      #QT_LOGGING_RULES: "*.debug=false;ozw.library.debug=true"
-
-volumes:
-  zwave:
-```
-
-```
-docker-compose -f zwave-compose.yml up -d
-```
-
-**Remove docker-compose**
-```bash
-sudo apt purge docker-compose && sudo apt autoremove
-```
-
----
-
-
-Full Example: docker-compose.yaml
-```
-version: '3'
-services:
-
-  # Mosquitto
-  mqtt:
-    image: eclipse-mosquitto
-    container_name: "mosquitto"
-    restart: unless-stopped
-    volumes:
-      - mosquitto:/mosquitto/config
-      - mosquitto:/mosquitto/data
-      - mosquitto:/mosquitto/log
-    ports:
-      - "1883:1883"
-  
-  # Zigbee
-  zigbee:
-    container_name: zigbee2mqtt
-    image: koenkk/zigbee2mqtt
-    restart: unless-stopped
-    volumes:
-      - zigbee:/app/data
-    devices:
-      - /dev/ttyACM1:/dev/ttyACM1
-    environment:
-      - TZ=America/New_York
-
-  # Z-Wave
-  zwave:
-    image: openzwave/ozwdaemon
-    container_name: "qt-openzwave"
-    restart: unless-stopped
-    security_opt:
-      - seccomp:unconfined
-    devices:
-      - "/dev/ttyACM0:/dev/ttyACM0"
-    volumes:
-      - zwave:/opt/ozw/config
-    environment:
-      MQTT_SERVER: "192.168.10.100"
-      #MQTT_USERNAME: "ozw"
-      #MQTT_PASSWORD: "SuPeR!sEcret"
-      USB_PATH: "/dev/ttyACM0"
-      OZW_NETWORK_KEY: "0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x10,0x11,0x12,0x13,0x14,0x15,0x16"
-      #QT_LOGGING_RULES: "*.debug=false;ozw.library.debug=true"
-
-volumes:
-  mosquitto:
-  zigbee:
-  zwave:
 ```
