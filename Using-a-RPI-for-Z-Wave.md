@@ -2,9 +2,9 @@
 
 [qt-openzwave][qt-ozw] (ozwdaemon), is used by the [OpenZwave (beta)][ozw] integration for Home Assistant.
 
-Unfortunately, _there is currently no easy solution for running [qt-openzwave][qt-ozw] on FreeNAS_, but do not despair, there is a relatively simple solution. As I mentioned before, I have moved my Z-Stick (from my FreeNAS) to a RPI 3B+ running Raspbian Buster Lite with Docker to provide [qt-openzwave][qt-ozw]. There are already, many guides and videos to provide details about installing and using both Raspbian and Docker. Based on such guides, I have put together an outline of the minimal steps I used to setup my RPI for running qt-openzwave.
+Unfortunately, _there is currently no easy solution for running [qt-openzwave][qt-ozw] on FreeNAS_, but do not despair, there is a relatively simple solution. As I mentioned before, I have moved my Z-Stick, from my FreeNAS, to a RPI 3B+ running Raspbian Buster Lite with Docker to provide [qt-openzwave][qt-ozw]. There are already, many guides and videos around the internet to provide details about installing and using both Raspbian and Docker. Based on such guides, I have put together this outline of the minimal steps I used to setup my RPI for running qt-openzwave.
 
-## RPI Prepare SD CARD
+## RPI Prepare SDCARD
 
 **I used [Raspberry Pi Imager](https://www.raspberrypi.org/downloads/) to flash raspbian-lite on the sdcard**
 
@@ -46,7 +46,7 @@ ssh pi@raspberrypi.local
 ```bash
 sudo raspi-config
 ```
-8 - Update - *optioanl, this only updates raspi-config*
+8 - Update - *optional, this only updates raspi-config*
 
 1 - Change password for user `pi`
 
@@ -90,7 +90,7 @@ sudo usermod -aG docker pi
 
 ---
 
-## Test a Docker Command
+## Run a Docker Command
 - Simple test to be sure your user can run docker
 - You'll see an error if docker needs to be run as root
 ```bash
@@ -155,7 +155,7 @@ volumes:
 ```
 
 
-**Running the qt-openzwave service**
+**Starting the qt-openzwave service**
 
 See also: [Docker Compose Getting Started - Step 8][D8]
 
@@ -168,7 +168,7 @@ If you started Compose with `docker-compose up -d`, you can stop your services w
 docker-compose stop
 ```
 
-**Uninstall docker-compose**
+**Uninstall Docker Compose**
 ```bash
 sudo apt purge docker-compose && sudo apt autoremove
 ```
@@ -181,14 +181,14 @@ Seems folks have *love it* or *hate it* feels for this one. For better or worse,
 
 See also: [Portainer Deployment Quick Start](https://portainer.readthedocs.io/en/stable/deployment.html#quick-start)
 
-**Create a volume for portainer data**
+**Create a volume for Portainer data**
 ```
 docker volume create portainer
 ```
 
 **Run Portainer**
 ```
-docker run -d -p 9000:9000 -p 8000:8000 --name portainer --restart always -v /var/run/docker.sock:/var/run/docker.sock -v portainer:/data portainer/portainer
+docker run -d -p 9000:9000 --name portainer --restart always -v /var/run/docker.sock:/var/run/docker.sock -v portainer:/data portainer/portainer
 ```
 
 Now from a web browser, you should be able to reach portainer at `http://docker_host_address:9000`
