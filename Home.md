@@ -1,9 +1,7 @@
 
 *always under construction*
 
-This wiki is intended to provide additional information related to running Home Assistant Core on FreeNAS. This is not a replacement for the [official docs][ha_docs]. 
-
-This wiki _should eventually contain_ the all the steps used to create the FreeNAS Community Plugin for Home Assistant Core.
+This wiki is intended to provide additional information related to running Home Assistant Core on FreeNAS. This is not a replacement for the [official docs][ha_docs]. This wiki _should eventually contain_ the all the steps used to create the FreeNAS Community Plugin for Home Assistant Core.
 
 ---
 
