@@ -1,8 +1,8 @@
-## Minimal setup for RPI running [qt-openzwave][qt-ozw]
+## Minimal setup for RPI running [ozwdaemon][qt-ozw]
 
-[qt-openzwave][qt-ozw] (ozwdaemon), is used by the [OpenZwave (beta)][ozw] integration for Home Assistant.
+[ozwdaemon][qt-ozw] is used by the [OpenZWave (beta)][ozw] integration for Home Assistant.
 
-Unfortunately, _there is currently no easy solution for running [qt-openzwave][qt-ozw] on FreeNAS_, but do not despair, there is a relatively simple solution. As I mentioned before, I have moved my Z-Stick, from my FreeNAS, to a RPI 3B+ running Raspbian Buster Lite with Docker to provide [qt-openzwave][qt-ozw]. There are already, many guides and videos around the internet to provide details about installing and using both Raspbian and Docker. Based on such guides, I have put together this outline of the minimal steps I used to setup my RPI for running qt-openzwave.
+Unfortunately, _there is currently no easy solution for running [ozwdaemon][qt-ozw] on FreeNAS_, but do not despair, there is a relatively simple solution. As I mentioned before, I have moved my Z-Stick, from my FreeNAS, to a RPI 3B+ running Raspbian Buster Lite with Docker to provide. There are already, many guides and videos around the internet to provide details about installing and using both Raspbian and Docker. Based on such guides, I have put together this outline of the minimal steps I used to setup my RPI for running ozwdaemon.
 
 ## RPI Prepare SDCARD
 
@@ -99,7 +99,7 @@ docker version
 
 **That's it! Your RPI should now be ready to starting running docker containers**
 
-- This is an example for [qt-openzwave][qt-ozw]
+- This is an example for [ozwdaemon][qt-ozw]
 
 ```
 docker run -it --security-opt seccomp=unconfined --device=/dev/ttyACM0 -v /tmp/ozw/config:/opt/ozw -e MQTT_SERVER="192.168.10.100" -e USB_PATH=/dev/ttyACM0 openzwave/ozwdaemon:latest
@@ -123,23 +123,24 @@ See also: [Compose File Structure and Examples][DC-file]
 ```
 nano docker-compose.yml
 ```
-- This is an example for [qt-openzwave][qt-ozw]
+- This is an example for [ozwdaemon][qt-ozw]
 - In this file, add something like the following
 
 ```
 version: '3'
 services:
 
-  ## Z-Wave Service
-  zwave:
-    container_name: "qt-openzwave"
+  ## qt-openzwave (ozwdaemon)
+  ozwd:
+    container_name: "ozwdaemon"
     image: openzwave/ozwdaemon:latest
-    network_mode: host
+    ports:
+      - 1983:1983
     restart: unless-stopped
     security_opt:
       - seccomp:unconfined
     volumes:
-      - zwave:/opt/ozw/config
+      - ozwd:/opt/ozw/config
     devices:
       - "/dev/ttyACM0:/dev/ttyACM0"
     environment:
@@ -151,11 +152,11 @@ services:
       #QT_LOGGING_RULES: "*.debug=false;ozw.library.debug=true"
 
 volumes:
-  zwave:
+  ozwd:
 ```
 
 
-**Starting the qt-openzwave service**
+**Starting the ozwdaemon service**
 
 See also: [Docker Compose Getting Started - Step 8][D8]
 
@@ -177,7 +178,7 @@ sudo apt purge docker-compose && sudo apt autoremove
 
 ## Using Portainer
 
-Seems folks have *love it* or *hate it* feels for this one. For better or worse, I've decided I'm going to use [Portainer](https://www.portainer.io/) for managing docker containers on the RPI. If nothing else, I like having the convenience of a web-ui, *that can be added to Home Assistant Core,* by using an [iframe panel](https://www.home-assistant.io/integrations/panel_iframe/).
+Seems folks have *love it* or *hate it* feels for this one. For now, I've decided I'm going to use [Portainer](https://www.portainer.io/) to manage my containers on the RPI. If nothing else, I like having the convenience of a web-ui, *that can be added to Home Assistant Core,* by using an [iframe panel](https://www.home-assistant.io/integrations/panel_iframe/).
 
 See also: [Portainer Deployment Quick Start](https://portainer.readthedocs.io/en/stable/deployment.html#quick-start)
 
@@ -197,23 +198,24 @@ Now from a web browser, you should be able to reach portainer at `http://docker_
 
 Portainer stacks are deployed using the equivalent of docker-compose. Only [Compose file version 2](https://docs.docker.com/compose/compose-file/compose-file-v2/) is supported at the moment.
 
-- This is an example for [qt-openzwave][qt-ozw]
+- This is an example for [ozwdaemon][qt-ozw]
 - In this file, add something like the following
 
 ```
 version: '2'
 services:
 
-  ## Z-Wave Service
-  zwave:
-    container_name: "qt-openzwave"
+  ## qt-openzwave (ozwdaemon)
+  ozwd:
+    container_name: "ozwdaemon"
     image: openzwave/ozwdaemon:latest
-    network_mode: host
+    ports:
+      - 1983:1983
     restart: unless-stopped
     security_opt:
       - seccomp:unconfined
     volumes:
-      - zwave:/opt/ozw/config
+      - ozwd:/opt/ozw/config
     devices:
       - "/dev/ttyACM0:/dev/ttyACM0"
     environment:
@@ -225,7 +227,7 @@ services:
       #QT_LOGGING_RULES: "*.debug=false;ozw.library.debug=true"
 
 volumes:
-  zwave:
+  ozwd:
 ```
 
 [ozw]:https://www.home-assistant.io/integrations/ozw/

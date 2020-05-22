@@ -1,8 +1,5 @@
 This guide is based on the [Manual Installation for a Raspberry Pi](https://www.home-assistant.io/docs/installation/raspberry-pi/), also referred to as the "Advanced Guide" for a virtual environment install. The installation will be installed in a with minimal overhead.
 
-This guide _will eventually contain_ the defaults used to recreate the FreeNAS Community Plugin for Home Assistant Core.
-
-
 ## Creating a jail
 
 Starting with FreeNAS 11.2 [new jails can be created](http://doc.freenas.org/11.2/jails.html#creating-jails) and [datasets mounted](http://doc.freenas.org/11.2/jails.html#additional-storage) using the GUI. This can be an advantage if you'd like to customize many options.
@@ -33,8 +30,8 @@ Typically, the username is similar to the name of the service running inside the
 The next commands, create a home directory if it does not already exist, as well as adding the group and user. I will add `homeassistant` to the `dialer` group as required for using USB Z-Wave and ZigBee radios.
 
 ```bash
-install -d -g 8123 -o 8123 -m 775 -- /config
-pw adduser -u 8123 -n homeassistant -d /config -w no -s /usr/local/bin/bash -G dialer
+install -d -g 8123 -o 8123 -m 775 -- /home/homeassistant
+pw adduser -u 8123 -n homeassistant -d /home/homeassistant -w no -s /usr/local/bin/bash -G dialer
 ```
 
 Next we will create a directory for the installation of Home Assistant and change the owner to the `homeassistant` account.
@@ -64,11 +61,16 @@ Once you have installed the required python package it is now time to install Ho
 pip3 install homeassistant
 ```
 
-Starting Home Assistant for the first time will complete the installation for you, installing any basic dependencies. We need to use the `--config` option in order specify the `/config` directory for the Home Assistant configuration.
-
+Starting Home Assistant for the first time will complete the installation for you, installing any basic dependencies and creating a default configuration.
 ```bash
-hass --config /config
+hass
 ```
+
+The default location for the connfiguration files will be `/home/homeassistant/.homeassistant` *Note:* The leading `.` in `.homeassistant` means this directory will be hidden. You can use the `--config` option in order specify an alternate directory directory. *For example*
+```bash
+hass --config /home/homeassistant/config
+```
+
 
 <div class='note'>
 
