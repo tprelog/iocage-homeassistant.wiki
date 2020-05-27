@@ -5,15 +5,17 @@ This wiki is intended to provide additional information related to running Home 
 
 ---
 
-### HomeKit Users BEWARE
+### Attention HomeKit Users
 
->HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2. *This means HomeKit will not work out of the box*. <s>While it is currently possible to [install openssl 1.1.1][ssl111], no one has reported successfully being able to apply this to Home Assistant. *If anyone can help, please advise!* There is an open issue</s> *Check [HERE][issue14] for a possible solution*.
+>HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2. -- The FreeNAS 11.3 Community plugin has been updated to use openssl 1.1.1 for Home Assistant Core. This should allow HomeKit to work again. If you installed the FreeNAS 11.3 plugin after 05/26/2020, HomeKit should work out of the box :tada:
 
-[ssl111]: https://www.ixsystems.com/community/threads/openssl-update-to-1-1-1.76814/
-[issue14]: https://github.com/tprelog/iocage-homeassistant/issues/14#issuecomment-633141287
+Thanks goes to @RafalLukawiecki for providing the keys to this solution
+
+- [Using updated openssl for HomeKit][HK]
+
+[HK]: https://github.com/tprelog/iocage-homeassistant/wiki/openssl-and-HomeKit#to-fix-or-update-openssl-in-an-existing-install-using-the-freenas-113-plugin
 
 ---
-
 
 ### Using USB Z-Wave and Zigbee controllers
 
