@@ -88,8 +88,7 @@ When Home Assistant Core has started, you can reach your installation on `http:/
 ### Running Home Assistant Core as a Daemon ( service )
 If you want to setup the `hass` command (Home Assistant Core) as a daemon and auto-start it on boot, there is a [rc.d init script available here][ha-rc]... *to be continued*
 
-> This file is setup for the FreeNAS 11.3 Community plugin. At this time, some configuration variables, such as user and configuration directory, may not the values used in the manual guide and will likely need to be adjusted.
-
+> This file is setup with defaults used by the FreeNAS 11.3 Community plugin. At this time some configuration variables such as user and configuration directory do not match the values used in the manual guide and will likely need to be adjusted to match your setup
 
 [ha-rc]:https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/usr/local/etc/rc.d/homeassistant
 
