@@ -14,7 +14,7 @@ First "UPDATE" the plugin using the FreeNAS webui
 
 After the update, you will still need to reinstall the homeassistant virtualenv using the updated openssl. You can do this from the jail console using the service reinstall command.
 
-**To reinstall the current HA version you are running**
+**To reinstall the current Home Assistant version you are running**
 ```
 iocage console $_JAIL_NAME
 # Press `0` to exit the menu
@@ -39,7 +39,7 @@ service homeassistant reinstall 0.109.3
 
 ---
 
-### **To fix or update openssl in an existing install using a manually created jail**
+### **To fix or update openssl in a manually created jail**
 - These manual steps can also be used in the FreeNAS 11.3 plugin
 
 Connect to the jail console, stop the homeassistant service, then install the updated openssl
