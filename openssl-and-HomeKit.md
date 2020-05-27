@@ -40,7 +40,7 @@ service homeassistant reinstall 0.109.3
 ---
 
 ### **To fix or update openssl in a manually created jail**
-- These manual steps can also be used in the FreeNAS 11.3 plugin
+- These manual steps can also be used in the FreeNAS 11.3 Community plugin
 
 Connect to the jail console, stop the homeassistant service, then install the updated openssl
 ```bash
@@ -49,7 +49,7 @@ service homeassistant stop
 pkg install -y openssl
 ```
 
-Switch to the user `hass` (or who ever runs HA) and create a `.profile` in that user's the home directory
+Switch to the user `hass` (or who ever runs HA) and create a `.profile` in that user's home directory
 ```bash
 su - hass
 ee .profile
