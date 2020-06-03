@@ -31,13 +31,14 @@ Thanks goes to @RafalLukawiecki for providing the keys to this solution
 
 ### Using the *new* OpenZWave (beta)
 
->The [OpenZwave (beta)](https://www.home-assistant.io/integrations/ozw/) integration for Home Assistant requires that [ozwdaemon][ozw1]] is running somewhere on your network. (ozwdaemon is provided by qt-openzwave) Unfortunately,  *there is currently no easy solution for running [ozwdaemon][ozw1] on FreeNAS* , but do not despair, there is a relatively simple solution. As I mentioned before, I have moved my Z-Stick, from my FreeNAS, to a RPI 3B+ running Raspbian Buster Lite with Docker to provide ozwdaemon. There are already, many guides and videos around the internet to provide details about installing and using both Raspbian and Docker. Based on such guides, I have put together this outline of the minimal steps I used to setup my RPI for running ozwdaemon.
+>The [OpenZwave (beta)](https://www.home-assistant.io/integrations/ozw/) integration for Home Assistant requires that [ozwdaemon][ozw1] is running somewhere on your network. (ozwdaemon is provided by qt-openzwave)
 
-- [Minimal steps to use a RPI for ozwdaemon][ozw2]
+- [Outline steps to use a RPI and docker for ozwdaemon][ozw2]
+- [Create a separate iocage-jail for ozwdaemon (WIP)][ozw3]
 
 [ozw1]: https://github.com/OpenZWave/qt-openzwave#qt-openzwave
 [ozw2]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-RPI-for-Z-Wave
-
+[ozw3]: https://github.com/tprelog/iocage-ozwdaemon/wiki
 
 ---
 
