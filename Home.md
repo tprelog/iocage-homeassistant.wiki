@@ -34,12 +34,12 @@ Thanks goes to @RafalLukawiecki for providing the keys to this solution
 
 
 
-## Using the *new* OpenZWave (beta)
+## Using the OpenZWave (beta) integration
 
 >The [OpenZwave (beta)](https://www.home-assistant.io/integrations/ozw/) integration for Home Assistant requires that [ozwdaemon][ozw1] is running somewhere on your network. (ozwdaemon is provided by qt-openzwave)
 
 - [Outline steps to use a RPI and docker for ozwdaemon][ozw2]
-- [Create a separate iocage-jail for ozwdaemon (WIP)][ozw3]
+- [Create a separate iocage jail for ozwdaemon][ozw3]
 
 [ozw1]: https://github.com/OpenZWave/qt-openzwave#qt-openzwave
 [ozw2]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-RPI-for-Z-Wave
