@@ -5,6 +5,7 @@
 
 ##### Create a snapshot of  Home-Assistant jail 
 - Use `-n` to name your snapshot
+
 The following would on `Oct 3 2018` create a snapshot named `homeassistant@2018.10.03`  
 ```
 sudo iocage snapshot homeassistant -n $(date +%Y.%m.%d)
