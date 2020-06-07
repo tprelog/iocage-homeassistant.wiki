@@ -17,15 +17,10 @@ AppDaemon\HA-Dashboard
     service appdaemon [start|stop|status|restart|upgrade]
 
 Hass Configurator -- :wrench: **File Editor**
-
-    service configurator [start|stop|status|restart|upgrade]
-
-
----
-##### Upgrade FreeBSD packages
 ```
-pkg update && pkg upgrade
+service configurator [start|stop|status|restart|upgrade]
 ```
+
 
 ---
 #### Backup Home-Assistant config directory using `zip`
