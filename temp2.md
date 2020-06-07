@@ -3,10 +3,11 @@
 ---
 ### These commands are run from the FreeNAS Console
 
-##### Create a snapshot of  Home-Assistant jail 
+##### Create a snapshot of  Home Assistant Core jail
 - Use `-n` to name your snapshot
+- If the jails name is `homeassistant`
 
-The following would on `Oct 3 2018` create a snapshot named `homeassistant@2018.10.03`  
+The following would, on `Oct 3 2018` create a snapshot named `homeassistant@2018.10.03`  
 ```
 sudo iocage snapshot homeassistant -n $(date +%Y.%m.%d)
 ```
@@ -18,12 +19,12 @@ sudo iocage snapshot homeassistant -n $(date +%Y.%m.%d)
 ##### Rollback to previous snapshot
 
     sudo iocage stop homeassistant
-    sudo iocage rollback homeassistant -n 018.10.03
+    sudo iocage rollback homeassistant -n 2018.10.03
     sudo iocage start homeassistant
 
 ##### Remove snapshot from homeassistant
 
-    sudo iocage snapremove homeassistant -n 018.10.03
+    sudo iocage snapremove homeassistant -n 2018.10.03
 
 ---
 
