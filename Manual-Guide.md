@@ -156,3 +156,9 @@ root@homeassistant:~ # su - homeassistant
 [homeassistant@homeassistant ~]$ source /srv/homeassistant/bin/activate
 (homeassistant) [homeassistant@homeassistant ~]$ 
 ```
+
+---
+### Upgrade FreeBSD packages
+```
+pkg update && pkg upgrade
+```
