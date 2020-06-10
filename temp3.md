@@ -144,9 +144,10 @@ service homeassistant upgrade
 ---
 ## View the log file
 - default: Show full log
-* `logs -f` Update view as new lines are added
-* `logs -n NUM` Display the last NUM of lines
-* `logs -t NUM` Same as `-n NUM`
+  - `logs -f` Update view as new lines are added
+  - `logs -h NUM` ToDo -> Show firt NUM of lines
+  - `logs -n NUM` Display the last NUM of lines
+  - `logs -t NUM` Same as `-n NUM`
 ```
 service homeassistant logs
 ```
@@ -158,8 +159,10 @@ service homeassistant logs
   - `config -c` Check the current configuration
   - `config -c /path/to/config` Check a different configuration
   - `config -cp /path/to/directory` Make a copy of the configuration
+  - `config -h` Show help
   - `config -r` To-Do -> Restore zip backup to the current configuration directory
   - `config -r path/to/restore` To-Do -> Restore zip backup a different configuration directory
+  - `config -todo` - Add [remaining arguments](https://www.home-assistant.io/docs/tools/check_config/)
 ```
 service homeassistant config
 ```
