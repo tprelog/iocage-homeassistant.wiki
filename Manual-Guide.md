@@ -160,5 +160,23 @@ root@homeassistant:~ # su - homeassistant
 ---
 ### Upgrade FreeBSD packages
 ```
+iocage console $_JAIL_NAME
 pkg update && pkg upgrade
 ```
+
+---
+#### Backup Home-Assistant config directory using `zip`
+
+`zip` may not installed by default. To use this command you will need to first install zip
+
+    pkg update && pkg install -y zip
+
+create backup as user `homeassistant`
+```
+iocage console $_JAIL_NAME
+
+su - homeassistant
+zip -9 -q -r homeassistant-backup /home/hass/homeassistant -x"components/*" -x"deps/*" -x"home-assistant.log"
+```
+
+- [Link to official docs][-]
