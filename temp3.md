@@ -192,6 +192,6 @@ service homeassistant reinstall
 
 **Reinstall a different version**
 ```
-service homeassistant install 0.109.3
+service homeassistant reinstall 0.109.3
 ```
 
