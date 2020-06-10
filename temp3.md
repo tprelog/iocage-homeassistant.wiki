@@ -2,7 +2,7 @@
 [init_L24]: https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/usr/local/etc/rc.d/homeassistant#L20
 [ha_profile]: https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/root/.ha_profile
 
-# Home Assistant Core Service Guide
+# Home Assistant Core RC Service Guide
 
 _**Coming soon to an iocage jail near you**_
 
@@ -12,17 +12,22 @@ _**Coming soon to an iocage jail near you**_
 iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $_JAIL_NAME
 ```
 
-### Using the jails console jail, install some requirements
+### Using the jails console, install some requirements
+- Using Python 3.7 ( current default version )
 ```
 iocage console $_JAIL_NAME
 pkg install -y autoconf bash ca_root_nss gcc gmake openssl pkgconf python37 py37-av py37-sqlite3
 ```
+- Using Python 3.8
+```
+```
 
 ### Create a non-root user to run the service
-- To become new defaults for plugin
+- This is the default user for the TrueNAS Core 12 Community Plugin
   - UUID = `8123`
-  - USER = `homeassistant` 
+  - USER = `homeassistant`
   - HOME = `/home/homeassistant`
+  - SHELL = `/usr/local/bin/bash`
 ```
 install -d -g 8123 -o 8123 -m 775 -- /home/homeassistant
 pw adduser -u 8123 -n homeassistant -d /home/homeassistant -w no -s /usr/local/bin/bash -G dialer
@@ -30,7 +35,7 @@ pw adduser -u 8123 -n homeassistant -d /home/homeassistant -w no -s /usr/local/b
 
 
 ---
-## Using the Home Assistant Core - rc service script
+## Home Assistant Core - RC Service Script
 - version 3.0
 
 **Download the latest rc service script**
@@ -41,14 +46,14 @@ curl -o /usr/local/etc/rc.d/homeassistant https://sorry_not_yet.com
 chmod +x /usr/local/etc/rc.d/homeassistant
 ```
 
----
 
-####  _future idea_ - config using ha_profile
+---
+<details><summary>  _future idea_ Click Here</summary>
+<p>
+
+####  Config using ha_profile
 - Do we want to offer a profile to configure this from a file ?
 - Variables set using `ha_profile` would override `sysrc` settings
-
-<details><summary>Click Here</summary>
-<p>
 
 **Change the path to ha_profile**
 ```
@@ -57,10 +62,10 @@ sysrc homeassistant_profile=/path/to/profile
 
 **Download the latest homeassistant_profile**
 ```
-wget -O /path/to/profile hhtp://_just_an_idea.com
+wget -O /path/to/profile http://_just_an_idea.com
 ```
 
-**Configure**
+**Configure the Home Assistant Core Service**
 - Lines beginning with a `#` will be ignored
 ```
 ee /path/to/profile
@@ -76,7 +81,20 @@ To save and exit, press <kbd>ESC</kbd> then press <kbd>ENTER</kbd> twice
 ## Configure Home Assistant Core using sysrc
 - See [HERE][-] for more `sysrc` settings
 
-**Change the user this service runs as**
+**Change the Python version used in the virtualenv**
+- default : `/usr/local/bin/python3.7`
+- ToDo -> not require full path to python
+```
+sysrc homeassistant_python=/usr/local/bin/python3.8
+```
+
+**Change the Python Virtualenv directory**
+- default: `/usr/local/srv/homeassistant`
+```
+sysrc homeassistant_venv=/srv/homeassistant
+```
+
+**Change the user this service will runs as**
 - default: `homeassistant`
 ```
 sysrc homeassistant_user=hass
@@ -92,12 +110,6 @@ sysrc homeassistant_config_dir=/home/hass/homeassistant
 - default: `~/.homeassistant_backups`
 ```
 sysrc homeassistant_backup_dir=/path/to/directory
-```
-
-**Change the Python Virtualenv directory**
-- default: `/usr/local/srv/homeassistant`
-```
-sysrc homeassistant_venv=/srv/homeassistant
 ```
 
 
@@ -171,7 +183,7 @@ service homeassistant restart
 
 ---
 ## Reinstall Home Assistant Core
-- Delete existing virtualenv and `~/.cache`
+- This _will delete_ an existing `/path/to/venv` and `~/.cache`
 
 **Reinstall the same version**
 ```
