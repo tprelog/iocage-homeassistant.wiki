@@ -103,13 +103,13 @@ sysrc homeassistant_user=hass
 **Change the configuration directory**
 - default: `~/.homeassistant`
 ```
-sysrc homeassistant_config_dir=/home/hass/homeassistant
+sysrc ha_config_dir=/home/hass/homeassistant
 ```
 
 **Change the configuration backup directory**
 - default: `~/.homeassistant_backups`
 ```
-sysrc homeassistant_backup_dir=/path/to/directory
+sysrc ha_backup_dir=/path/to/directory
 ```
 
 
