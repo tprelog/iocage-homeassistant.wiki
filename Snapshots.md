@@ -1,5 +1,4 @@
-- copy from 11.2 quick start
-
+Jail Snapshots
 ---
 ### These commands are run from the FreeNAS Console
 
