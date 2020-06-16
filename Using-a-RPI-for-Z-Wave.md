@@ -178,7 +178,7 @@ sudo apt purge docker-compose && sudo apt autoremove
 
 ## Using Portainer
 
-Seems folks have *love it* or *hate it* feels for this one. For now, I've decided I'm going to use [Portainer](https://www.portainer.io/) to manage my containers on the RPI. If nothing else, I like having the convenience of a web-ui, *that can be added to Home Assistant Core,* by using an [iframe panel](https://www.home-assistant.io/integrations/panel_iframe/).
+For now, I've decided I'm going to use [Portainer](https://www.portainer.io/) to manage my container(s) on the RPI. If nothing else, I like having the convenience of a web-ui, *that can be added to Home Assistant Core,* by using an [iframe panel](https://www.home-assistant.io/integrations/panel_iframe/).
 
 See also: [Portainer Deployment Quick Start](https://portainer.readthedocs.io/en/stable/deployment.html#quick-start)
 
