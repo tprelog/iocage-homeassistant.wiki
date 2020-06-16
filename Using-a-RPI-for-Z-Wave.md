@@ -189,7 +189,7 @@ docker volume create portainer
 
 **Run Portainer**
 ```
-docker run -d -p 9000:9000 --name portainer --restart always -v /var/run/docker.sock:/var/run/docker.sock -v portainer:/data portainer/portainer
+docker run -d -p 9000:9000 -p 8000:8000 --name portainer --restart unless-stopped -v /var/run/docker.sock:/var/run/docker.sock -v portainer:/data portainer/portainer
 ```
 
 Now from a web browser, you should be able to reach portainer at `http://docker_host_address:9000`
@@ -229,6 +229,18 @@ services:
 volumes:
   ozwd:
 ```
+
+**Update Portainer**
+```
+docker pull portainer/portainer:latest
+docker stop portainer
+docker rm portainer 
+
+# Run Portainer as before
+docker run -d -p 9000:9000 -p 8000:8000 --name portainer --restart unless-stopped -v /var/run/docker.sock:/var/run/docker.sock -v portainer:/data portainer/portainer
+```
+
+
 
 [ozw]:https://www.home-assistant.io/integrations/ozw/
 [qt-ozw]: https://github.com/OpenZWave/qt-openzwave#qt-openzwave
