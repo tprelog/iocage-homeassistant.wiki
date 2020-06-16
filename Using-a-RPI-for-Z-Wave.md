@@ -2,7 +2,7 @@
 
 [ozwdaemon][qt-ozw] is used by the [OpenZWave (beta)][ozw] integration for Home Assistant.
 
-Unfortunately, _there is currently no easy solution for running [ozwdaemon][qt-ozw] on FreeNAS_, but do not despair, there is a relatively simple solution. As I mentioned before, I have moved my Z-Stick, from my FreeNAS, to a RPI 3B+ running Raspbian Buster Lite with Docker to provide. There are already, many guides and videos around the internet to provide details about installing and using both Raspbian and Docker. Based on such guides, I have put together this outline of the minimal steps I used to setup my RPI for running ozwdaemon.
+<s>Unfortunately, _there is currently no easy solution for running [ozwdaemon][qt-ozw] on FreeNAS_, but do not despair, there is a relatively simple solution. As I mentioned before, I have moved my Z-Stick, from my FreeNAS, to a RPI 3B+ running Raspbian Buster Lite with Docker to provide.</s> There are already, many guides and videos around the internet to provide details about installing and using both Raspbian and Docker. Based on such guides, I have put together this outline of the minimal steps I used to setup my RPI for running ozwdaemon.
 
 ## RPI Prepare SDCARD
 
