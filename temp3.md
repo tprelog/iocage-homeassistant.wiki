@@ -16,7 +16,7 @@ iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=
 - Using Python 3.7 ( current default version )
 ```
 iocage console $_JAIL_NAME
-pkg install -y autoconf bash ca_root_nss gcc gmake openssl pkgconf python37 py37-av py37-sqlite3
+pkg install -y autoconf bash ca_root_nss gcc gmake openssl pkgconf python37 py37-av py37-sqlite3 wget zip
 ```
 - Using Python 3.8
 ```
@@ -48,7 +48,7 @@ chmod +x /usr/local/etc/rc.d/homeassistant
 
 
 ---
-<details><summary>  _future idea_ Click Here</summary>
+<details><summary>question for future possibility -- click here</summary>
 <p>
 
 ####  Config using ha_profile
@@ -62,7 +62,7 @@ sysrc homeassistant_profile=/path/to/profile
 
 **Download the latest homeassistant_profile**
 ```
-wget -O /path/to/profile http://_just_an_idea.com
+wget -O /path/to/profile http://just_an_idea.com
 ```
 
 **Configure the Home Assistant Core Service**
@@ -79,11 +79,9 @@ To save and exit, press <kbd>ESC</kbd> then press <kbd>ENTER</kbd> twice
 
 ---
 ## Configure Home Assistant Core using sysrc
-- See [HERE][-] for more `sysrc` settings
 
 **Change the Python version used in the virtualenv**
 - default : `/usr/local/bin/python3.7`
-- ToDo -> not require full path to python
 ```
 sysrc homeassistant_python=/usr/local/bin/python3.8
 ```
@@ -145,7 +143,8 @@ service homeassistant upgrade
 ## View the log file
 - default: Show full log
   - `logs -f` Update view as new lines are added
-  - `logs -h NUM` ToDo -> Show firt NUM of lines
+  - `logs -h NUM` Show first NUM of lines
+  - `logs -l` Show with `less` 
   - `logs -n NUM` Display the last NUM of lines
   - `logs -t NUM` Same as `-n NUM`
 ```
@@ -155,14 +154,13 @@ service homeassistant logs
 ## Do some stuff with the configuration
 - default: Show help
   - `config -b` Create zip backup of the current configuration directory
-  - `config -b /path/to/config` Create zip backup a different configuration directory
+  - `config -b /path/to/config` Create zip backup of a different configuration directory
   - `config -c` Check the current configuration
   - `config -c /path/to/config` Check a different configuration
   - `config -cp /path/to/directory` Make a copy of the configuration
   - `config -h` Show help
-  - `config -r` To-Do -> Restore zip backup to the current configuration directory
-  - `config -r path/to/restore` To-Do -> Restore zip backup a different configuration directory
-  - `config -todo` - Add [remaining arguments](https://www.home-assistant.io/docs/tools/check_config/)
+  - `config -r` Restore zip backup to the current configuration directory
+  - `config -r path/to/restore` Restore zip backup to a different directory
 ```
 service homeassistant config
 ```
