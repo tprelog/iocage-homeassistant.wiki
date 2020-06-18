@@ -4,7 +4,7 @@
 
 # Home Assistant Core RC Service Guide
 
-_**Coming soon to an iocage jail near you**_
+_**[now testing](https://github.com/tprelog/iocage-homeassistant/tree/temp3)**_
 
 ### Create a new jail
 - Replace `$_JAIL_NAME` with a `--name` of your own
