@@ -13,13 +13,15 @@ iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=
 ```
 
 ### Using the jails console, install some requirements
-- Using Python 3.7 ( current default version )
+- Using Python 3.7 ( Default in FreeNAS 11.3 Community Plugin )
 ```
 iocage console $_JAIL_NAME
-pkg install -y autoconf bash ca_root_nss gcc gmake openssl pkgconf python37 py37-av py37-sqlite3 wget zip
+pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake openssl pkgconf python37 py37-sqlite3 wget zip
 ```
-- Using Python 3.8
+- Using Python 3.8 ( Default in TrueNAS Core 12.x Community Plugin )
 ```
+iocage console $_JAIL_NAME
+pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python38 py38-sqlite3 wget zip
 ```
 
 ### Create a non-root user to run the service
