@@ -58,8 +58,8 @@ ee .profile
 Add the following lines to `.profile`
 ```
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:~/bin
-export CFLAGS=-I/usr/local/include
-export LDFLAGS=-I/usr/local/include
+export CPATH=/usr/local/include
+export LIBRARY_PATH=/usr/local/lib
 ```
 
 You can `source` this file to apply the changes
