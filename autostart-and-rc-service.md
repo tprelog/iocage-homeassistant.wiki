@@ -4,8 +4,6 @@
 
 # Home Assistant Core RC Service Guide
 
-_**[now testing](https://github.com/tprelog/iocage-homeassistant/tree/temp3)**_
-
 ### Create a new jail
 - Replace `$_JAIL_NAME` with a `--name` of your own
 ```
@@ -38,7 +36,7 @@ pw adduser -u 8123 -n homeassistant -d /home/homeassistant -w no -s /usr/local/b
 
 ---
 ## Home Assistant Core - RC Service Script
-- version 3.0
+- version 3.0b1
 
 **Download the latest rc service script**
 - [`/usr/local/etc/rc.d/homeassistant`](https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/usr/local/etc/rc.d/homeassistant)
