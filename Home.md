@@ -13,7 +13,8 @@ This wiki is intended to provide some additional information related to running 
 [ha_112qs]: https://community.home-assistant.io/t/my-outdated-quick-start-for-home-assistant-core-on-freenas-11-2/71882?u=troy
 
 
-## Attention HomeKit Users
+## Attention FreeNAS 11.3 HomeKit Users
+:warning: **This _does not apply to_ the Home Assistant Core -- _TrueNAS Core 12 Community Plugin_**
 
 >HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2. -- The FreeNAS Community plugin has been updated to use openssl 1.1.1 for Home Assistant Core. This should allow HomeKit to work again but manual intervention may be required. If you installed the FreeNAS 11.3 plugin after 05/26/2020, HomeKit should work out of the box :tada:
 
@@ -25,6 +26,8 @@ Thanks goes to @RafalLukawiecki for providing the keys to this solution
 
 
 ## Using USB Z-Wave and Zigbee controllers
+
+:warning: **This is _not required for_ the Home Assistant Core -- _TrueNAS Core 12 Community Plugin_**
 
 >To directly access devices like the Aeotec Gen-5 USB Stick, Nortek HUSZB-1 or similar USB controllers inside an iocage-jail, you will need to use a custom devfs_ruleset. Before a jail can use the custom ruleset, it must first be created on the FreeNAS host.
 
