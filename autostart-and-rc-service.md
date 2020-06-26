@@ -4,10 +4,12 @@
 
 # Home Assistant Core RC Service Guide
 
+**Available for early testing on TrueNAS Core 12**
+
 ### Create a new jail
 - Replace `$_JAIL_NAME` with a `--name` of your own
 ```
-iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $_JAIL_NAME
+iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $_JAIL_NAME
 ```
 
 ### Using the jails console, install some requirements
