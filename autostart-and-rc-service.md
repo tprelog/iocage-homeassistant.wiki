@@ -4,7 +4,7 @@
 
 # Home Assistant Core - RC Service Guide
 
-**Available for early testing on TrueNAS Core 12**
+**Now available for early testing on TrueNAS Core 12**
 
 ### Create a new jail
 - Replace `$_JAIL_NAME` with a `--name` of your own
