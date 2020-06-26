@@ -2,7 +2,7 @@
 [init_L24]: https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/usr/local/etc/rc.d/homeassistant#L20
 [ha_profile]: https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/root/.ha_profile
 
-# Home Assistant Core RC Service Guide
+# Home Assistant Core - RC Service Guide
 
 **Available for early testing on TrueNAS Core 12**
 
