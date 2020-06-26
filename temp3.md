@@ -16,7 +16,7 @@ iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=
 - Using Python 3.7 ( Default in FreeNAS 11.3 Community Plugin )
 ```
 iocage console $_JAIL_NAME
-pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake openssl pkgconf python37 py37-sqlite3 wget zip
+pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python37 py37-sqlite3 wget zip
 ```
 - Using Python 3.8 ( Default in TrueNAS Core 12.x Community Plugin )
 ```
@@ -41,10 +41,10 @@ pw adduser -u 8123 -n homeassistant -d /home/homeassistant -w no -s /usr/local/b
 - version 3.0
 
 **Download the latest rc service script**
-- [`/usr/local/etc/rc.d/homeassistant`][-]
+- [`/usr/local/etc/rc.d/homeassistant`](https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/usr/local/etc/rc.d/homeassistant)
 - Make it executable
 ```
-curl -o /usr/local/etc/rc.d/homeassistant https://sorry_not_yet.com
+curl -o /usr/local/etc/rc.d/homeassistant https://raw.githubusercontent.com/tprelog/iocage-homeassistant/master/overlay/usr/local/etc/rc.d/homeassistant
 chmod +x /usr/local/etc/rc.d/homeassistant
 ```
 
