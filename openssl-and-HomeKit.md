@@ -2,45 +2,10 @@ _Thanks goes to @RafalLukawiecki for providing the keys to this solution_
 
 >HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2.
 
-The FreeNAS 11.3 Community plugin has been updated to use openssl 1.1.1 for Home Assistant Core. This should allow HomeKit to work again. If you installed the FreeNAS 11.3 plugin after 05/26/2020, HomeKit should work out of the box :tada:
-
----
-
-### **To fix or update openssl in an existing install using the FreeNAS 11.3 plugin**
-
-First "UPDATE" the plugin using the FreeNAS webui
-
-![image](https://user-images.githubusercontent.com/35702532/82958816-504dd900-9f84-11ea-8f49-006d149e6424.png)
-
-After the update, you will still need to reinstall the homeassistant virtualenv using the updated openssl. You can do this from the jail console using the service reinstall command.
-
-**To reinstall the current Home Assistant version you are running**
-```
-iocage console $_JAIL_NAME
-# Press `0` to exit the menu
-service homeassistant reinstall
-```
-
-**To reinstall using the latest (stable) release available**
-```
-iocage console $_JAIL_NAME
-# Press `0` to exit the menu
-service homeassistant reinstall upgrade
-```
-
-**To reinstall using a specific version**
-
-- example - Home Assistant 0.109.3
-```
-iocage console $_JAIL_NAME
-# Press `0` to exit the menu
-service homeassistant reinstall 0.109.3
-```
-
----
+An 11.3-RELEASE jail, including the FreeNAS 11.3 Community plugin can be updated to use openssl 1.1.1 following these steps. This should allow HomeKit to work again, however using this current approach will break the Z-Wave (1.4) integration. A second workaround will also be required if you want to use both Z-Wave and HomeKit in the same 11.3-RELEASE jail.
 
 ### **To fix or update openssl in a manually created jail**
-- These manual steps can also be used in the FreeNAS 11.3 Community plugin
+- These steps can also be used in the FreeNAS 11.3 Community plugin
 
 Connect to the jail console, stop the homeassistant service, then install the updated openssl
 ```bash
