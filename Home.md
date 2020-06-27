@@ -16,7 +16,7 @@ This wiki is intended to provide some additional information related to running 
 ## Attention FreeNAS 11.3 HomeKit Users
 :warning: **This _does not apply to_ the Home Assistant Core -- _TrueNAS Core 12 Community Plugin_**
 
->HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2. -- The FreeNAS Community plugin has been updated to use openssl 1.1.1 for Home Assistant Core. This should allow HomeKit to work again but manual intervention may be required. If you installed the FreeNAS 11.3 plugin after 05/26/2020, HomeKit should work out of the box :tada:
+>HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2. -- The FreeNAS Community plugin can been updated to use openssl 1.1.1 for Home Assistant Core. This should allow HomeKit to work again but manual intervention will be required.
 
 Thanks goes to @RafalLukawiecki for providing the keys to this solution
 
