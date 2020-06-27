@@ -83,9 +83,9 @@ To save and exit, press <kbd>ESC</kbd> then press <kbd>ENTER</kbd> twice
 ## Configure Home Assistant Core using sysrc
 
 **Change the Python version used in the virtualenv**
-- default : `/usr/local/bin/python3.7`
+- default : `/usr/local/bin/python3.8`
 ```
-sysrc homeassistant_python=/usr/local/bin/python3.8
+sysrc homeassistant_python=/usr/local/bin/python3.7
 ```
 
 **Change the Python Virtualenv directory**
