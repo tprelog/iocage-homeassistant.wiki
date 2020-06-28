@@ -1,5 +1,11 @@
 ## Using USB Z-Wave and Zigbee controllers
-:warning: **This is _not required for_ the Home Assistant Core -- _TrueNAS Core Community Plugin_**
+
+:information_source: **The Home Assistant Core - TrueNAS Core 12 Community Plugin will include the [`devfs_ruelset`](https://github.com/ix-plugin-hub/iocage-plugin-index/pull/87/commits/49cad60126a457e1509979b93c12c9a3c85e89be) in plugin manifest. Creating this custom ruleset on TrueNAS Core will no longer be required if you are using the plugin.**
+
+
+:warning: There is a [know issue][del_ruleset] that iocage deletes the `devfs_ruleset` when the jail is stopped ( and restarted ) - Typically, there is no need for frequently stopping or restarting the jail so this is usually not an issue, however, if your Z-Wave or Zigbee devices have suddenly stopped working after a plugin update or jail restart, this is the most likely cause. You'll need to stop the jail, re-run the `zwave-ruleset.sh` script on your FreeNAS to re-create this `devfs_ruleset`, and finally start jail. 
+
+---
 
 To directly access devices like the Aeotec Gen-5 USB Stick, Nortek HUSZB-1 or similar USB controllers inside an iocage-jail, you will need to use a custom devfs_ruleset. Before a jail can use the custom ruleset, it must first be created on the FreeNAS host.
 
@@ -40,7 +46,8 @@ RULE_NUM=99
 chmod +x zwave-ruleset.sh
 ```
 
-### Test the script from the FreeNAS console
+### Run the script from the FreeNAS console
+- Keep this script handy for the issue mentioned above
 ```bash
 sh zwave-ruleset.sh
 ```
@@ -89,4 +96,7 @@ __*This is required for FreeNAS to automatically (re)create the custom ruleset d
 
 ---
 
+[del_ruleset]: https://github.com/tprelog/iocage-homeassistant/issues/11
 [devfs_ruleset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png
+
+
