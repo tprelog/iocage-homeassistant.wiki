@@ -1,110 +1,116 @@
-This guide is based on the [Manual Installation for a Raspberry Pi](https://www.home-assistant.io/docs/installation/raspberry-pi/), also referred to as the "Advanced Guide" for a virtual environment install. The installation will be installed in a with minimal overhead.
-
-_(WIP) transfer to 11.3-RELEASE in progress_
-A more complete guide from the 11.2-RELEASE is available in the Home Assistant Forums
-- [My (outdated) Quick Start for Home Assistant Core on FreeNAS 11.2][ha_112qs]
-
-[ha_112qs]: https://community.home-assistant.io/t/my-outdated-quick-start-for-home-assistant-core-on-freenas-11-2/71882?u=troy
+This guide is based on the [Manual Installation for a Raspberry Pi](https://www.home-assistant.io/docs/installation/raspberry-pi/), also referred to as the "Advanced Guide" for a virtual environment install.
 
 ### Creating a jail
+Starting with FreeNAS 11.2 [new jails can be created](http://doc.freenas.org/11.2/jails.html#creating-jails) using the GUI. This can be an advantage if you'd like to customize many options. To quickly create a jail with basic settings, it is much quicker to use the console.
 
-Starting with FreeNAS 11.2 [new jails can be created](http://doc.freenas.org/11.2/jails.html#creating-jails) and [datasets mounted](http://doc.freenas.org/11.2/jails.html#additional-storage) using the GUI. This can be an advantage if you'd like to customize many options.
-
-To quickly create a jail with default settings it is still much quicker to use the FreeNAS console.
-
-I will `--name` name this jail `homeassistant` and since I manage ip-address from my router I set the jail to use dhcp.
+I will `--name` name this jail `homeassistant` and since I manage ip-address from my router, I set the jail to use DHCP.
+- FreeNAS 11.3 / FreeBSD 11.3-RELEASE
 ```bash
 iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name homeassistant
 ```
-
-Access the jail console. Replace JAIL_NAME with the name you chose.
+- TrueNAS Core 12 / FreeBSD 12.1-RELEASE
 ```bash
-iocage console JAIL_NAME
+iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name homeassistant
 ```
 
-Install the suggested dependencies.
+### Install system dependencies
+Access the jail console. Replace `$jail` with the name you chose. If you don’t know which name you have given the jail, you can use the `iocage list` command to check.
 ```bash
-pkg install -y autoconf bash ca_root_nss gcc gmake openssl pkgconf python37 py37-av py37-sqlite3
+iocage console $jail
+```
+
+Install the suggested packages.
+```bash
+pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python38 py38-sqlite3 wget zip
 ```
 
 ### Create a user account
 
-> Typically, the username is similar to the name of the service running inside the jail. Also, the user_id usually matches the default port number used by the service. Here I'm using the username `homeassistant` with a UID of `8123`, matching the default port. Since this account is only used for running Home Assistant Core and the related services inside this jail, `-w no` is used to disable login. I also create home directory to use as a location for the configuration. The argument `-G dialout` adds the user to the `dialout` group as required for using for USB Z-Wave and Zigbee controllers.
+> Typically, the username is similar to the name of the service running inside the jail. Also, the user_id usually matches the default port number used by the service. Here I'm using the username `homeassistant` with a UID of `8123`, matching the default port. Since this account is only used for running Home Assistant Core inside this jail, `-w no` is used to disable password login. I also create home directory to use as a location for the configuration. The argument `-G dialout` adds the user to the `dialout` group as required for using for USB Z-Wave and Zigbee controllers.
 
-Create home directory and add user
+Create a home directory and add the `$homeassistant_user`
 ```bash
 install -d -g 8123 -o 8123 -m 775 -- /home/homeassistant
 pw adduser -u 8123 -n homeassistant -d /home/homeassistant -w no -s /usr/local/bin/bash -G dialer
 ```
 
-Next we will create a directory for the installation of Home Assistant Core virtualenv, owned by the `homeassistant` user account.
+### Installing Home Assistant Core
+Create a directory owned by the `$homeassistant_user`, to be used for the Home Assistant Core virtualenv.
 
 ```bash
-install -d -g homeassistant -o homeassistant -m 775 -- /srv/homeassistant
+install -d -g homeassistant -o homeassistant -m 775 -- /usr/local/share/homeassistant
 ```
 
-### Installing Home Assistant Core
-Next up, switch to the `homeassistant` user account then create and activate the virtual environment for Home Assistant Core.
+
+Next, switch to the `$homeassistant_user` account, then create and activate the virtual environment for Home Assistant Core.
 ```bash
 su - homeassistant
-python3.7 -m venv /srv/homeassistant
-source /srv/homeassistant/bin/activate
+python3.8 -m venv /usr/local/share/homeassistant
+source /usr/local/share/homeassistant/bin/activate
 ```
 
-Once you have activated the virtual environment, first upgrade `pip`, then you need to install some required Python packages.
-
+Once you have activated the virtual environment, upgrade `pip` while install some required Python packages.
 ```bash
-pip install --upgrade pip
-pip install wheel 
+pip install --upgrade pip wheel
 ```
 
-Once you have installed the required Python packages it's finally time to install Home Assistant Core!
-
+Now install Home Assistant Core itself!
 ```bash
-pip install SQLAlchemy homeassistant
+pip install homeassistant
 ```
 
-### Running Home Assistant Core
-Starting Home Assistant for the first time will complete the installation for you, installing any basic dependencies and creating a default configuration. The default location for the configuration files will be `/home/homeassistant/.homeassistant` *Note:* The leading `.` in `.homeassistant` means this directory will be hidden.
-```bash
+While still in the venv, use the ensure_config script to populate the configuration directory.
+```
+hass --script ensure_config
+```
+
+Next, using the check_config script, we can make Home Assistant finish installing the initial dependencies.
+```
+hass --script check_config
+```
+
+Finally start Home Assistant
+```
 hass
 ```
 
-You can also use the `--config` option in order specify an alternate directory directory.
-For example, this folder would not be hidden by default
-```bash
-hass --config /home/homeassistant/homeassistant
+When Home Assistant has started, you can reach your installation on http://ipaddress:8123.
+
+Press <kbd>Ctrl</kbd> <kbd>C</kbd> to exit Home Assistant. Then deactivate venv and logout of the Home Assistant user.
 ```
-
-
-<div class='note'>
-
->When you run the `hass` command for the first time, it will download, install and cache the necessary libraries/dependencies. This procedure may take anywhere between 5 to 10 minutes. During that time, you may get "site cannot be reached" error when accessing the web interface. This will only happen for the first time, and subsequent restarts will be much faster.
-
-</div>
-
-When Home Assistant Core has started, you can reach your installation on `http://ipaddress:8123`.
-
-### Running Home Assistant Core as a Daemon ( service )
-If you want to setup the `hass` command (Home Assistant Core) as a daemon and auto-start it on boot, there is a [rc.d init script available here][ha-rc]... *to be continued*
-
-> This file is setup with defaults used by the FreeNAS 11.3 Community plugin. At this time some configuration variables such as user and configuration directory do not match the values used in the manual guide and will likely need to be adjusted to match your setup
-
-[ha-rc]:https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/usr/local/etc/rc.d/homeassistant
+deactivate && exit
+```
 
 ---
 
-### Updating
+### Auto-start and Running Home Assistant Core as a Daemon ( service )
 
-To update to the latest version of Home Assistant follow these simple steps:
+- [rc.d service script wiki][ha-rc-wiki]
+- [rc.d service script][ha-rc-script]
 
-```bash
-su - homeassistant
-source /srv/homeassistant/bin/activate
-pip3 install --upgrade homeassistant
+[ha-rc-wiki]:https://github.com/tprelog/iocage-homeassistant/wiki/autostart-and-rc-service#home-assistant-core---rc-service-script
+[ha-rc-script]:https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/usr/local/etc/rc.d/homeassistant
+
+---
+
+
+### Upgrade FreeBSD system packages
+```
+iocage console $jail
+pkg update && pkg upgrade
 ```
 
-Once the last command executes, restart the Home Assistant service to apply the latest updates. Please keep in mind that some updates may take longer to start up than others. If Home Assistant fails to start, make sure you check the **Breaking Changes** from the [Release Notes](https://github.com/home-assistant/home-assistant/releases).
+### Upgrading Home Assistant Core
+
+To update to the latest version of Home Assistant follow these simple steps:
+```bash
+su - homeassistant
+source /usr/local/share/homeassistant/bin/activate
+pip install --upgrade homeassistant
+```
+
+Once the last command executes, restart Home Assistant to apply the latest updates. Please keep in mind that some updates may take longer to start up than others. If Home Assistant fails to start, make sure you check the **Breaking Changes** from the [Release Notes](https://github.com/home-assistant/home-assistant/releases).
+
 
 #### Run a specific version
 
@@ -112,8 +118,8 @@ In the event that a Home Assistant version doesn't play well with your hardware 
 
 ```bash
 su - homeassistant
-source /srv/homeassistant/bin/activate
-pip3 install homeassistant==0.XX.X
+source /usr/local/share/homeassistant/bin/activate
+pip install homeassistant==0.XX.X
 ```
 
 #### Run the beta version
@@ -122,8 +128,8 @@ If you would like to test next release before anyone else, you can install the b
 
 ```bash
 su - homeassistant
-source /srv/homeassistant/bin/activate
-pip3 install --pre --upgrade homeassistant
+source /usr/local/share/homeassistant/bin/activate
+pip install --pre --upgrade homeassistant
 ```
 
 #### Run the development version
@@ -136,47 +142,39 @@ If you want to stay on the bleeding-edge Home Assistant development branch, you 
 
 ```bash
 su - homeassistant
-source /srv/homeassistant/bin/activate
-pip3 install --upgrade git+git://github.com/home-assistant/home-assistant.git@dev
+source /usr/local/share/homeassistant/bin/activate
+pip install --upgrade git+git://github.com/home-assistant/home-assistant.git@dev
 ```
+---
+
+### Backup Home-Assistant config directory using `zip`
+
+`zip` may not installed by default. To use this command you will need to first install zip
+```
+pkg update && pkg install -y zip
+```
+
+create backup as user `homeassistant`
+```
+iocage console $jail
+
+su - homeassistant
+zip -9 -q -r homeassistant-backup.zip .homeassistant -x"*/components/*" -x"*/deps/*" -x"*/home-assistant.log" -x"*/.cache/*" -x"*/__pycache__*/"
+```
+
+---
 
 ### Activating the virtual environment
 
 When instructions tell you to activate the virtual environment, the following commands will do this:
-
 ```bash
 su - homeassistant
-source /srv/homeassistant/bin/activate
+source /usr/local/share/homeassistant/bin/activate
 ```
 
 Notice the prompt change to `(homeassistant) [homeassistant@homeassistant ~]$` when the virtualenv is activated.
-
 ```
 root@homeassistant:~ # su - homeassistant
-[homeassistant@homeassistant ~]$ source /srv/homeassistant/bin/activate
+[homeassistant@homeassistant ~]$ source /usr/local/share/homeassistant/bin/activate
 (homeassistant) [homeassistant@homeassistant ~]$ 
 ```
-
----
-### Upgrade FreeBSD packages
-```
-iocage console $_JAIL_NAME
-pkg update && pkg upgrade
-```
-
----
-#### Backup Home-Assistant config directory using `zip`
-
-`zip` may not installed by default. To use this command you will need to first install zip
-
-    pkg update && pkg install -y zip
-
-create backup as user `homeassistant`
-```
-iocage console $_JAIL_NAME
-
-su - homeassistant
-zip -9 -q -r homeassistant-backup /home/hass/homeassistant -x"components/*" -x"deps/*" -x"home-assistant.log"
-```
-
-- [Link to official docs][-]
