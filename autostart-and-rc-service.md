@@ -7,26 +7,28 @@
 ### Create a new jail
 These examples use standard settings with DHCP. Replace `--name $jail` with the `--name NAME_OF_YOUR_JAIL`
 
+- **TrueNAS Core 12.x**
+```
+iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
+```
+
 - **FreeNAS 11.3**
 ```
 iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
 ```
 
-- **TrueNAS Core**
-```
-iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
-```
-
 ### Connect to the jail's console and install the suggested requirements
-- **Using Python 3.7** ( Default in FreeNAS 11.3 Community Plugin )
-```
-iocage console $jail
-pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python37 py37-sqlite3 wget zip
-```
 - **Using Python 3.8** ( Default in TrueNAS Core 12.x Community Plugin )
+- You can use Python 3.8 on FreeNAS 11.3
 ```
 iocage console $jail
 pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python38 py38-sqlite3 wget zip
+```
+- **Using Python 3.7** ( Default in FreeNAS 11.3 Community Plugin )
+- You can still use Python 3.7 on TrueNAS Core 12.x
+```
+iocage console $jail
+pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python37 py37-sqlite3 wget zip
 ```
 
 ### Create a non-root user to run the Home Assistant Core service
