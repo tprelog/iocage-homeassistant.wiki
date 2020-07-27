@@ -4,8 +4,15 @@
 
 # Home Assistant Core - RC Service Quick Start
 
-### Create a new jail ( basic settings using DHCP )
-- Replace `--name $jail` with the `--name $name_of_jail` of your own
+### Create a new jail
+These examples use standard settings with DHCP. Replace `--name $jail` with the `--name NAME_OF_YOUR_JAIL`
+
+- **FreeNAS 11.3**
+```
+iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
+```
+
+- **TrueNAS Core**
 ```
 iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
 ```
@@ -23,6 +30,7 @@ pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python38 py38-
 ```
 
 ### Create a non-root user to run the Home Assistant Core service
+>Typically, the username is similar to the name of the service running inside the jail. Also, the user_uid usually matches the default port number used by the service. Here I'm using the username `homeassistant` with a UUID of `8123`, matching the default port. Since this account is only used for running a service inside this jail, `-w no` is used to disable password login. The argument `-G dialout` adds the user to the `dialout` group as required for using for Z-Wave and Zigbee USB sticks. I also assign a `-d /home/directory` to use as a location for the configuration.
 - This is the default user for the FreeNAS / TrueNAS Core 12 Community Plugin
   - SHELL = `/usr/local/bin/bash` _This service requires the user's shell to be bash or zsh_
   - UUID = `8123` _This matches the default port used by the Home Assistant_
