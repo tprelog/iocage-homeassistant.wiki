@@ -14,10 +14,9 @@ This wiki is intended to provide some additional information related to running 
 
 
 ## Attention HomeKit Users
-
->:warning: FreeNAS 11.3 - HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2. A Home Assistant jail ( including this plugin ) can be manually updated to use openssl 1.1.1 in order to allow HomeKit to work again.
->
 >:information_source: TrueNAS Core 12.x - This does not apply to FreeBSD 12 / TrueNAS Core. The 12.1-RELEASE base already contains openssl-1.1.1. HomeKit should work without intervention.
+>
+>:warning: FreeNAS 11.3 - HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2. A Home Assistant jail ( including this plugin ) can be manually updated to use openssl 1.1.1 in order to allow HomeKit to work again.
 
 - [Using updated openssl for HomeKit][HK]
 
@@ -25,10 +24,9 @@ This wiki is intended to provide some additional information related to running 
 
 
 ## Using USB Z-Wave and Zigbee controllers
-
->:warning: To directly access USB devices like the Aeotec Gen-5 Z-Stick, Nortek HUSBZB-1 or similar USB controllers inside an iocage jail, you will need to use a custom devfs_ruleset. Before a jail can use the custom devfs_ruleset, it must first be created on the FreeNAS host.
->
 >:information_source: The TrueNAS Core 12.x Community Plugin now creates the custom ruleset from the plugin manifest. No additional steps are required to access Z-Wave or Zigbee USB controllers!
+>
+>:warning: FreeNAS 11.3 - To directly access USB devices like the Aeotec Gen-5 Z-Stick, Nortek HUSBZB-1 or similar USB controllers inside an iocage jail, you will need to use a custom devfs_ruleset. Before a jail can use the custom devfs_ruleset, it must first be created on the FreeNAS host.
 
 - [Using a USB Z-Wave or Zigbee controller][add_ruleset]
 
