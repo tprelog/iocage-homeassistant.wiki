@@ -18,17 +18,9 @@ iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=
 ```
 
 ### Connect to the jail's console and install the suggested requirements
-- **Using Python 3.8** ( Default in TrueNAS Core 12.x Community Plugin )
-- You can use Python 3.8 on FreeNAS 11.3
 ```
 iocage console $jail
 pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python38 py38-sqlite3 wget zip
-```
-- **Using Python 3.7** ( Default in FreeNAS 11.3 Community Plugin )
-- You can still use Python 3.7 on TrueNAS Core 12.x
-```
-iocage console $jail
-pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python37 py37-sqlite3 wget zip
 ```
 
 ### Create a non-root user to run the Home Assistant Core service
@@ -61,7 +53,7 @@ chmod +x /usr/local/etc/rc.d/homeassistant
 **Change the Python version used in the virtualenv**
 - default : `/usr/local/bin/python3.8`
 ```
-sysrc homeassistant_python=/usr/local/bin/python3.7
+sysrc homeassistant_python=/usr/local/bin/python3.9
 ```
 
 **Change the directory used for the virtualenv**
@@ -71,7 +63,7 @@ sysrc homeassistant_venv=/srv/homeassistant
 ```
 
 **Change the user this service will runs as**
-- This should match the [previously created user](#create-a-non-root-user-to-run-the-service)
+- This should match the [previously created user](#create-a-non-root-user-to-run-the-home-assistant-core-service)
 - default: `homeassistant`
 ```
 sysrc homeassistant_user=hass
