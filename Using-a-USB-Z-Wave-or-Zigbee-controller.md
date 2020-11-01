@@ -1,6 +1,6 @@
 ## Using USB Z-Wave and Zigbee controllers
 
-:information_source: **The Home Assistant Core - TrueNAS Core 12 Community Plugin will include the [`devfs_ruelset`](https://github.com/ix-plugin-hub/iocage-plugin-index/pull/87/commits/49cad60126a457e1509979b93c12c9a3c85e89be) in plugin manifest. Creating this custom ruleset on TrueNAS Core will no longer be required if you are using the plugin.**
+:information_source: **The Home Assistant Core - TrueNAS Core 12 Community Plugin will include the [`devfs_ruleset`](https://github.com/ix-plugin-hub/iocage-plugin-index/pull/87/commits/49cad60126a457e1509979b93c12c9a3c85e89be) in plugin manifest. Creating this custom ruleset on TrueNAS Core will no longer be required if you are using the plugin.**
 
 To directly access devices like the Aeotec Gen-5 USB Stick, Nortek HUSZB-1 or similar USB controllers inside an iocage-jail, you will need to use a custom devfs_ruleset. Before a jail can use the custom ruleset, it must first be created on the FreeNAS host.
 
