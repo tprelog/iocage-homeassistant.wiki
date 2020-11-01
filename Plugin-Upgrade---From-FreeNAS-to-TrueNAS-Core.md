@@ -3,7 +3,7 @@ This plugin installs Home Assistant Core in a Python Virtualenv. The virtualenv 
 
 ### Python has been updated and the virtualenv location has changed!
 
-_OpenSSL-1.1.1 is now included by default. If you previously installed or updated openssl (HomeKit users) [Start here](https://github.com/tprelog/iocage-homeassistant/wiki/_new#homekit-users---using-openssl-from-the-package-repo-no-longer-required)_
+_OpenSSL-1.1.1 is now included by default. If you previously installed or updated openssl (HomeKit users) [Start here](https://github.com/tprelog/iocage-homeassistant/wiki/Plugin-Upgrade---From-FreeNAS-to-TrueNAS-Core#homekit-users---using-openssl-from-the-package-repo-no-longer-required)_
 
 Stop the homeassistant service and remove the old virtualenv
 ```
@@ -42,7 +42,7 @@ mv /home/${homeassistant_user}/.profile /home/${homeassistant_user}/.profile.old
 package delete openssl
 sysrc -X homeassistant_openssl
 ```
-Finally, reinstall the Home Assistant virtualenv, as [shown above](https://github.com/tprelog/iocage-homeassistant/wiki/_new#python-has-been-updated-and-the-virtualenv-location-has-changed)
+Finally, reinstall the Home Assistant virtualenv, as [shown above](https://github.com/tprelog/iocage-homeassistant/wiki/Plugin-Upgrade---From-FreeNAS-to-TrueNAS-Core#python-has-been-updated-and-the-virtualenv-location-has-changed)
 
 ---
 
