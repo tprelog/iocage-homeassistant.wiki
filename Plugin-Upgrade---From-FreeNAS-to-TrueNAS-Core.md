@@ -52,13 +52,38 @@ To complete this process, you will need to rebuild the Home Assistant virtualenv
 
 You will need to rebuild the virtualenv (reinstall Home Assistant) with the updated Python version.
 
-Enter the jails console and exit the menu. Then stop the homeassistant service and remove the old virtualenv.
+Enter the jails console and exit the menu.
 ```
 iocage console $_JAIL_NAME
 # Press 0 to exit the menu
+```
 
+If you have recently installed this plugin, Home Assistant may have been installed with the updated defaults. You can use this command to list the rcvars that are currently set.
+```
+sysrc -a | grep ^homeassistant
+```
+
+
+- Example from the _previous settings_.
+```
+homeassistant_python: /usr/local/bin/python3.7
+homeassistant_venv: /srv/homeassistant
+```
+
+- Example from the _updated settings_. 
+```
+homeassistant_python: /usr/local/bin/python3.8
+homeassistant_venv: /usr/local/share/homeassistant
+```
+
+
+**If your plugin is using the previous settings**, they should be changed.
+
+Stop the homeassistant service and remove the old virtualenv and cache directory.
+```
 service homeassistant stop
 rm -r /srv/homeassistant
+rm -r /home/hass/.cache
 ```
 
 Set the updated virtualenv location and Python version to use.
@@ -70,6 +95,22 @@ sysrc homeassistant_python=/usr/local/bin/python3.8
 Install Home Assistant and run the `check_config` script. (Running a config check at this point will cause Home Assistant to finish installing any additional Python packages it may require. This will help speed-up the initial startup.)
 ```
 service homeassistant install homeassistant
+service homeassistant check_config
+```
+
+Start Home Assistant.
+```
+service homeassistant start
+```
+
+**If your plugin is using the updated setting**, you can use the reinstall command to rebuild the virtualenv.
+```
+service homeassistant stop
+service homeassistant reinstall
+```
+
+Running a config check at this point will cause Home Assistant to finish installing any additional Python packages it may require. This will help speed-up the initial startup.
+```
 service homeassistant check_config
 ```
 
