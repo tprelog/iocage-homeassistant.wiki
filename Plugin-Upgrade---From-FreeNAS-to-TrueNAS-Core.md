@@ -1,7 +1,5 @@
 ## From FreeNAS to TrueNAS Core - Upgrading Home Assistant Core
 
-This plugin only provides a scripted installation method and some basic helper functions for added convenience. It does not provide a fully managed system like Home-Assistant OS or the Supervisor, and can at times require manual intervention -- Home Assistant _Core_ is installed in a Python Virtualenv. The virtualenv is intended to be disposable and can recreated at anytime. In other words, you can _usually_ reinstall Home Assistant, without reinstalling the entire plugin.
-
 After upgrading your server to TrueNAS Core, plugins can be updated to current release using the TrueNAS console.
 
 ```
@@ -14,9 +12,10 @@ After the jail has been upgraded, these remaining steps should be taken to compl
 
 <p>
 
-The `devfs_ruleset` used for USB pass through is now created from the plugin manifest. Using a custom ruleset is no longer required and you should set your jail back to the default `devfs_ruleset=4`
+The `devfs_ruleset` used for USB pass through is now created from the plugin manifest. Using a custom ruleset is no longer required. You should set your jail back to the default `devfs_ruleset=4` and then restart it.
 ```
 iocage set devfs_ruleset=4 $_JAIL_NAME
+iocage restart $_JAIL_NAME
 ```
 
 </p>
@@ -58,7 +57,7 @@ iocage console $_JAIL_NAME
 # Press 0 to exit the menu
 ```
 
-If you have recently installed this plugin, Home Assistant may have been installed with the updated defaults. You can use this command to list the rcvars that are currently set.
+If you have recently installed this plugin, Home Assistant may already be using the updated defaults. Use the following to list the rcvars that are currently set.
 ```
 sysrc -a | grep ^homeassistant
 ```
@@ -107,6 +106,7 @@ service homeassistant start
 ```
 service homeassistant stop
 service homeassistant reinstall
+# When asked, type `YES` to clear the cache
 ```
 
 Running a config check at this point will cause Home Assistant to finish installing any additional Python packages it may require. This will help speed-up the initial startup.
