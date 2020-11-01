@@ -14,7 +14,7 @@ iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=
 
 - **FreeNAS 11.3**
 ```
-iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
+iocage create -r 11.4-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
 ```
 
 ### Connect to the jail's console and install the suggested requirements
