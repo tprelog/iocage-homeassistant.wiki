@@ -1,9 +1,26 @@
 
-
-
 *always under construction*
 
-This wiki is intended to provide some additional information related to running Home Assistant Core, using a python virtualenv, on FreeNAS 11.3 and TrueNAS Core 12 or later. _This is not a replacement for the [official docs][ha_docs]_.
+:warning:  **Attention FreeNAS users**  –  **The FreeBSD 11.3-RELEASE is now past it’s EOL date** .
+
+This has been causing various issues for  *this plugin on FreeNAS* , that seem beyond my control. To my understanding, as packages in the FreeBSD repos have been updated, some are no longer compatible with the 11.3-RELEASE. From the limited number of Google results I can find, the solution is upgrading to a supported RELEASE.
+
+*I am not able to support using this plugin with the expired 11.3-RELEASE base.*
+
+At this time, ix-systems has no plans for switching the ***FreeNAS** plugins* to the 11.4-RELEASE and I have not found another way to make a plugin use the next release. - To my knowledge, using the 11.4-RELEASE can only be accomplished by manually creating jail.
+
+This leaves two options for Home Assistant:
+
+1. Manually creating an 11.4-RELEASE jail on FreeNAS 11.3
+2. Switch your FreeNAS to the TrueNAS-12.0-Stable train
+
+There are several people who have opted for upgrading to TrueNAS Core. So far, everyone has been able to restore Home Assistant to full functionality after doing so. *If your ready to upgrade*, I think this is the best option. An updated version of OpenSSL is already included in the FreeBSD base, which requires no workarounds for Home Assistant. Other issue that are appearing in the 11.3-RELEASE, simply do not exist.
+
+I've started a wiki page to help get your existing plugin working again on TrueNAS Core
+
+[Plugin Upgrade from FreeNAS to TrueNAS Core](https://github.com/tprelog/iocage-homeassistant/wiki/Plugin-Upgrade---From-FreeNAS-to-TrueNAS-Core)
+
+---
 
 ## Home Assistant Community Guides
 - [Home Assistant Core -- FreeNAS Community Plugin][ha_113qs]
@@ -12,48 +29,6 @@ This wiki is intended to provide some additional information related to running 
 [ha_113qs]: https://community.home-assistant.io/t/home-assistant-core-freenas-community-plugin/170542?u=troy
 [ha_112qs]: https://community.home-assistant.io/t/my-outdated-quick-start-for-home-assistant-core-on-freenas-11-2/71882?u=troy
 
-
-## Attention HomeKit Users
->:information_source: TrueNAS Core 12.x - This does not apply to FreeBSD 12 / TrueNAS Core. The 12.1-RELEASE base already contains openssl-1.1.1. HomeKit should work without intervention.
->
->:warning: FreeNAS 11.3 - HomeKit requires openssl 1.1.0 or later as the HomeKit Accessory Protocol (HAP) uses the ChaCha20 stream cipher and the Poly1305 authenticator. Please beware that the 11.3-RELEASE base only contains openssl 1.0.2. A Home Assistant jail ( including this plugin ) can be manually updated to use openssl 1.1.1 in order to allow HomeKit to work again.
-
-- [Using updated openssl for HomeKit][HK]
-
-[HK]: https://github.com/tprelog/iocage-homeassistant/wiki/openssl-and-HomeKit#to-fix-or-update-openssl-in-an-existing-install-using-the-freenas-113-plugin
-
-
-## Using USB Z-Wave and Zigbee controllers
->:information_source: The TrueNAS Core 12.x Community Plugin now creates the custom ruleset from the plugin manifest. No additional steps are required to access Z-Wave or Zigbee USB controllers!
->
->:warning: FreeNAS 11.3 - To directly access USB devices like the Aeotec Gen-5 Z-Stick, Nortek HUSBZB-1 or similar USB controllers inside an iocage jail, you will need to use a custom devfs_ruleset. Before a jail can use the custom devfs_ruleset, it must first be created on the FreeNAS host.
-
-- [Using a USB Z-Wave or Zigbee controller][add_ruleset]
-
-[add_ruleset]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
-
-
-
-## Using the OpenZWave (beta) integration
-
->The [OpenZwave (beta)](https://www.home-assistant.io/integrations/ozw/) integration for Home Assistant requires that [ozwdaemon][ozw1] is running somewhere on your network. (ozwdaemon is provided by qt-openzwave)
-
-- [Outline steps to use a RPI and docker for ozwdaemon][ozw2]
-- [Create a separate iocage jail for ozwdaemon][ozw3]
-
-[ozw1]: https://github.com/OpenZWave/qt-openzwave#qt-openzwave
-[ozw2]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-RPI-for-Z-Wave
-[ozw3]: https://github.com/tprelog/iocage-ozwdaemon/wiki
-
----
-
-
-
-
-
-**The current release is intended for FreeNAS 11.3 but should work with FreeNAS 11.2-U7 or later**
-- The current artifact files for this FreeNAS plugin can be found [HERE][4]
-- All of my FreeNAS plugin manifests can be found [HERE][3]
 
 [3]: https://github.com/tprelog/freenas-plugin-index
 [4]: https://github.com/tprelog/iocage-homeassistant/tree/11.3-RELEASE
