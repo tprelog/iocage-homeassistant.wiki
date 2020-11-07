@@ -7,7 +7,7 @@ This has been causing various issues for  *this plugin on FreeNAS* , that seem b
 
 *I am not able to support using this plugin with the expired 11.3-RELEASE base.*
 
-At this time, ix-systems has no plans for switching the ***FreeNAS** plugins* to the 11.4-RELEASE and I have not found another way to make a plugin use the next release. - To my knowledge, using the 11.4-RELEASE can only be accomplished by manually creating jail.
+At this time, ix-systems has no plans for switching the ***FreeNAS** plugins* to the 11.4-RELEASE and I have not found another way to make a plugin use the next release. To my knowledge, using the 11.4-RELEASE can only be accomplished by manually creating jail.
 
 This leaves two options for Home Assistant:
 
@@ -22,21 +22,15 @@ I've started a wiki page to help get your existing plugin working again on TrueN
 
 ---
 
-## Home Assistant Community Guides
-- [Home Assistant Core -- FreeNAS Community Plugin][ha_113qs]
+## Home Assistant Community
+- [Home Assistant Core -- <s>FreeNAS</s> TrueNAS Core Community Plugin][ha_113qs]
 - [My (outdated) Quick Start for Home Assistant Core on FreeNAS 11.2][ha_112qs]
 
 [ha_113qs]: https://community.home-assistant.io/t/home-assistant-core-freenas-community-plugin/170542?u=troy
 [ha_112qs]: https://community.home-assistant.io/t/my-outdated-quick-start-for-home-assistant-core-on-freenas-11-2/71882?u=troy
-
-
-[3]: https://github.com/tprelog/freenas-plugin-index
-[4]: https://github.com/tprelog/iocage-homeassistant/tree/11.3-RELEASE
 
 [ha_docs]: https://www.home-assistant.io/docs/
 
 [HC]: https://www.home-assistant.io/docs/ecosystem/hass-configurator/
 [AD]: https://www.home-assistant.io/docs/ecosystem/appdaemon/
 [HD]: https://www.home-assistant.io/docs/ecosystem/hadashboard/
-
-[config]: https://github.com/tprelog/iocage-homeassistant/tree/11.3-RELEASE/overlay/root/.hass_overlay
