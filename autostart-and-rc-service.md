@@ -5,21 +5,21 @@
 # Home Assistant Core - RC Service Quick Start
 
 ### Create a new jail
-These examples use standard settings with DHCP. Replace `--name $jail` with the `--name NAME_OF_YOUR_JAIL`
+These examples use standard settings with DHCP. Replace `--name $_JAIL_NAME` with the `--name NAME_OF_YOUR_JAIL`
 
-- **TrueNAS Core 12.x**
+- **TrueNAS Core**
 ```
-iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
+iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $_JAIL_NAME
 ```
 
 - **FreeNAS 11.3**
 ```
-iocage create -r 11.4-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $jail
+iocage create -r 11.4-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $_JAIL_NAME
 ```
 
 ### Connect to the jail's console and install the suggested requirements
 ```
-iocage console $jail
+iocage console $_JAIL_NAME
 pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python38 py38-sqlite3 wget zip
 ```
 
@@ -50,19 +50,19 @@ chmod +x /usr/local/etc/rc.d/homeassistant
 ---
 ## Configure the Home Assistant Core service using `sysrc`
 
-**Change the Python version used in the virtualenv**
+**Set the Python version used when creating the virtualenv**
 - default : `/usr/local/bin/python3.8`
 ```
 sysrc homeassistant_python=/usr/local/bin/python3.9
 ```
 
-**Change the directory used for the virtualenv**
+**Set the directory where the virtualenv will be created**
 - default: `/usr/local/share/homeassistant`
 ```
 sysrc homeassistant_venv=/srv/homeassistant
 ```
 
-**Change the user this service will runs as**
+**Set the user this service will runs as**
 - This should match the [previously created user](#create-a-non-root-user-to-run-the-home-assistant-core-service)
 - default: `homeassistant`
 ```
@@ -75,20 +75,12 @@ sysrc homeassistant_user=hass
 sysrc homeassistant_config_dir=/home/hass/homeassistant
 ```
 
-**Change the configuration backup directory**
-- default: `~/.homeassistant_zip.d`
-```
-sysrc homeassistant_backup_dir=/path/to/directory
-```
-
-
 
 ---
 ## Enable the service
 ```
 sysrc -f /etc/rc.conf homeassistant_enable=yes
 ```
-
 
 
 ---
@@ -171,40 +163,12 @@ service homeassistant start
 service homeassistant logs -f
 ```
 
-## Do some stuff with the configuration
-- The backup / restore functions require that `zip` has been installed
-- default: Show help
-  - `config [ -b | --backup ]` Create zip backup of the current configuration directory
-  - `config -b /path/to/config` Create zip backup of a different configuration directory
-  - `config [ -c | --check ]` Check the current configuration
-  - `config -c /path/to/config` Check a different configuration
-  - `config [ -e | --ensure ]` Create a default configuration if one does not already exist
-  - `config -e /path/to/config` Create a default configuration in a different configuration
-  - `config [ -cp | --copy ] /path/to/directory` Make a copy of the configuration
-  - `config [ -h | --help ]` Show help
-  - `config --restore` Restore zip backup to the current configuration directory
-  - `config -r path/to/restore` Restore zip backup to a different directory
-```
-service homeassistant config --check
-```
-
-
-## Install HACS
- - Simple shortcut to download / install the latest [HACS](https://hacs.xyz/)
- - This function _must be used separately_ and requires both `wget` and `zip` have been installed
-```
-service homeassistant install hacs
-```
-
-
-
 ---
 ## Reinstall Home Assistant Core
 - This will recreate ( delete then clean install ) the virtualenv
 
 **Reinstall the same version your are currently using**
- - This will first try to get the version from `$homeassistant_config_dir/.HA_VERSION`
- - This will second try to get the version from `$homeassistant_venv/bin/hass --version`
+ - This will first try to get the version from `${homeassistant_config_dir}/.HA_VERSION`
  - If no version can be determined, this will reinstall the latest version
 ```
 service homeassistant reinstall
