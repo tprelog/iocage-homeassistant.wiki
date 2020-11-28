@@ -1,12 +1,14 @@
+<!-- markdownlint-disable MD001 -->
+
 # Create an external dataset and SMB share
 
 :warning: WIP - This page is incomplete :warning:
 
-This should offer a relatively easy approach to store the configuration in an external dataset and access the files using a Windows SMB network share.
+The goal of this page, is to offer a basic and relatively easy approach for moving the Home Assistant configuration to an external dataset and access the files using a Windows SMB network share. SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux. Once you have successfully completed (and tested with use) the entire setup outlined on this page, you will have successfully configured a SMB share using an external dataset to hold your Home Assistant (and other service) configuration directories. In other words, your configuration files will be safely separated from the jail. You will retain access to the configuration using the SMB share, even if the jail is destroyed!
 
 ## Create group
 
-To ensure the group is created using the correct GID, it must be created before adding the user.
+To ensure the group is created using the desired GID, it must be created before adding the user.
 
 Create the `homeassistant` group with a GID of `8123` as shown below
 
@@ -16,6 +18,8 @@ Create the `homeassistant` group with a GID of `8123` as shown below
 TrueNAS Docs: [Managing Groups](https://www.truenas.com/docs/hub/tasks/administrative/groups/)
 
 ## Add user
+
+Typically, the username is similar to the name of the primary service running inside the jail. Also, the UID usually matches the default port number used by the service.
 
 Create the `homeassistant` user with a UID of `8123` as shown below
 
@@ -40,68 +44,86 @@ TrueNAS Docs: [ZFS Datasets](https://www.truenas.com/docs/hub/initial-setup/stor
 
 Using the TrueNAS console, copy the *contents* of the existing `/home/homeassistant` directory to the new dataset
 
-This is likely the most tricky part. The full path to the existing directory will vary depending on your setup.
+This is likely the most tricky part. The full path to the existing homeassistant directory will vary depending on your setup.
 
 - Replace `$ZPOOL` with the name of the zpool where iocage has been activated
 - Replace `$JAIL` with the name of your Home Assistant jail
-- Note, the following command *should include* a trailing forward slash (`/`) after the source and destination as shown
+- Note, the following is the only time in this guide, paths *should include* a trailing forward slash (`/`) at the end
 
 ```bash
-cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /path/to/dataset/
+cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/dataset/
 ```
-
-## Adding a mount point
-
-We are finally ready to add the dataset to the jail!
-
-First, stop the jail.
-Next, we need an empty directory to mount the dataset, so we will move the existing configuration out of the way.
-
-```text
-iocage stop $JAIL
-mv /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant.old
-```
-
-#### Using the TrueNAS console
-
-If you're comfortable using the console, we can quickly finish from here. Continue by using the `install` command to create an empty directory with the correct permissions inside the jail  (you can only mount an external dataset to an empty directory), then add the mount point to the jail. Finally start the jail.
-
-```text
-install -d -g homeassistant -m 775 -o homeassistant -- /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant
-iocage fstab -a $JAIL "/path/to/dataset /home/homeassistant nullfs rw 0 0"
-iocage start $JAIL
-```
-
-#### Using the TrueNAS UI
-
-[add_img_here]
-
-TrueNAS Docs: [Additional Storage](https://www.truenas.com/docs/hub/tasks/advanced/jails/#additional-storage)
 
 ---
 
-## Create a Windows SMB share
+## Create the SMB share
+
+SMB (also known as CIFS) is the native file sharing system in Windows. Computers on a local network that offer SMB shares to other devices will appear by default in the Navigation Pane of Windows File Explorer.
+
+*SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux.*
 
 [create_share_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_5-create_share.png
 [[[img/v5_5-create_share.png]]][create_share_raw]
 
-After creating or editing the SMB share, you will be asked if you want to configure ACLs. For this basic approach, we are not using ACL permissions. *Always press cancel when asked to configure ACLs for this dataset.*
+After creating or editing the SMB share, you will be asked if you want to configure ACLs. For this basic approach, we do need to configure ACL permissions.
 
-[add_img_here]
+*Always press cancel when asked to configure ACLs for this share.*
+
+[configure_acl_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_6-configure_acl.png
+[[[img/v5_6-configure_acl.png]]][configure_acl_raw]
 
 TrueNAS Docs: [Configuring a Windows SMB Share](https://www.truenas.com/docs/hub/sharing/smb/smb-share/)
 
-### About using ACLs
+#### About using ACLs
 
-While easy to configure (and seems to work), *I do not know if setting ACLs will have any hidden side effects to the services running inside the jail.* Since ACLs are not required for the basic approach on this page, I am (at this time) erroring on the side of caution and not suggesting their use. I assume if you must have ACLs *for this share*, you will already know how to proceed.
+While easy to configure (and seems to work), *I do not know if setting ACLs will have any hidden side effects to the services inside the jail, which must also access these files.* Since ACLs are not required for the basic approach suggested on this page, I will error on the side of caution and suggest *not* using them at this time. I assume if you must have ACLs configured for this share, you already know how to proceed.
 
 TrueNAS Docs: [Managing Access Control List](https://www.truenas.com/docs/hub/tasks/advanced/editingacls/)
 
 ---
 
-### Resetting directory and file permissions
+## Adding a mount point
 
-Unless told otherwise, this section should be optional.
+We are finally ready to add the dataset's mount point to the jail!
+
+I have intentionally left this for last. If there is a need to destroy/recreate the jail in the future, only these remaining steps will need repeated to add your configuration to the new jail.
+
+We need an empty directory to mount the dataset. Stop the jail and move (or delete) the existing directory out of the way. Then use the `install` command to create an empty directory with the correct permissions.
+
+The full path to the existing directory will vary depending on your setup.
+
+- Replace `$ZPOOL` with the name of the zpool where iocage has been activated
+- Replace `$JAIL` with the name of your Home Assistant jail
+
+```text
+iocage stop $JAIL
+mv /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant_old
+install -d -g homeassistant -m 775 -o homeassistant -- /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant
+```
+
+If you know the `/mnt/path/to/existing/dataset`, you can quickly finish from here, or you can [use the trueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, you can start the jail.
+
+```text
+iocage fstab -a $JAIL "`/mnt/path/to/existing/dataset` /home/homeassistant nullfs rw 0 0"
+iocage start $JAIL
+```
+
+#### Using the TrueNAS UI
+
+Mount the dataset with your configuration, to the empty `/home/homeassistant` directory, Finally, you can start the jail.
+
+[mount_point_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_7-mount_point.png
+[[[img/v5_7-mount_point.png]]][mount_point_raw]
+
+TrueNAS Docs: [Additional Storage](https://www.truenas.com/docs/hub/tasks/advanced/jails/#additional-storage)
+
+---
+
+## Reset permissions
+
+If you do not know what these commands are doing, you should skip this section unless otherwise told.
+
+*For reference only.*
 
 ```bash
 iocage console $JAIL_NAME
