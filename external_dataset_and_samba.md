@@ -29,12 +29,12 @@ TrueNAS Docs: [Managing Users](https://www.truenas.com/docs/hub/tasks/administra
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
 [[[img/v5_3-create_dataset.png]]][create_dataset_raw]
 
-TrueNAS Docs: [ZFS Datasets](https://www.truenas.com/docs/hub/initial-setup/storage/datasets/)
-
-### Set the dataset permissions
+#### Set the dataset permissions
 
 [dataset_permissions_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_4-dataset_permissions.png
 [[[img/v5_4-dataset_permissions.png]]][dataset_permissions_raw]
+
+TrueNAS Docs: [ZFS Datasets](https://www.truenas.com/docs/hub/initial-setup/storage/datasets/)
 
 ## Create Windows SMB share
 
@@ -57,8 +57,8 @@ Using the TrueNAS console, copy the *contents* of the existing `/home/homeassist
 
 This is likely the most tricky part. The full path to the existing directory will vary depending on your setup.
 
-- Replace $ZPOOL with the name of the zpool where iocage has been activated
-- Replace $JAIL with the name of your Home Assistant jail
+- Replace `$ZPOOL` with the name of the zpool where iocage has been activated
+- Replace `$JAIL` with the name of your Home Assistant jail
 - Note, the following command *should include* a trailing forward slash (`/`) after the source and destination as shown
 
 ```bash
