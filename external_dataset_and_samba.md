@@ -64,9 +64,9 @@ cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/datas
 
 ## Create the SMB share
 
-SMB (also known as CIFS) is the native file sharing system in Windows. This SMB shares will appear by default in the Navigation Pane of Windows File Explorer.
-
 *SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux.*
+
+SMB (also known as CIFS) is the native file sharing system in Windows. SMB shares will appear by default in the Navigation Pane of Windows File Explorer.
 
 Create the SMB with no preset purpose as shown below. You should select or deselect all the check boxes so they match what is shown in the screen shot. Note the auxiliary parameters. By adding the user to the write list, you will override the read-only export setting. This will allow RW access, only for the user we have listed. The create mask and directory mask will ensure that new files/folder are created with the correct permissions for this setup.
 
