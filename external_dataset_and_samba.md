@@ -22,7 +22,7 @@ Create the `homeassistant` user with a UID of `8123` as shown below
 [add_user_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_2-add_user.png
 [[[img/v5_2-add_user.png]]][add_user_raw]
 
-TrueNAS Docs: [Managing User](https://www.truenas.com/docs/hub/tasks/administrative/users/)
+TrueNAS Docs: [Managing Users](https://www.truenas.com/docs/hub/tasks/administrative/users/)
 
 ## Create dataset
 
@@ -36,14 +36,12 @@ TrueNAS Docs: [ZFS Datasets](https://www.truenas.com/docs/hub/initial-setup/stor
 [dataset_permissions_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_4-dataset_permissions.png
 [[[img/v5_4-dataset_permissions.png]]][dataset_permissions_raw]
 
-TrueNAS Docs: [Managing Access Control List](https://www.truenas.com/docs/hub/tasks/advanced/editingacls/)
-
 ## Create Windows SMB share
 
 Creating the share now (while the dataset is still empty), helps to avoid accidentally changing permissions or setting ACLs on the existing configuration files.
 
-[samba_share_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_5-samba_share.png
-[[[img/v5_5-samba_share.png]]][samba_share_raw]
+[create_share_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_5-create_share.png
+[[[img/v5_5-create_share.png]]][create_share_raw]
 
 After creating or editing the SMB share, you will be asked if you want to configure ACLs. For this basic approach, we are not using ACL permissions.
 
@@ -81,7 +79,7 @@ mv /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant /mnt/$ZPOOL/iocage/jai
 
 ### Using the TrueNAS console
 
-If you comfortable using the console, we can quickly finish from here. Continue by using the `install` command to create an empty directory with the correct permissions inside the jail  (you can only mount an external dataset to an empty directory), then add the mount point to the jail. Finally start the jail.
+If you're comfortable using the console, we can quickly finish from here. Continue by using the `install` command to create an empty directory with the correct permissions inside the jail  (you can only mount an external dataset to an empty directory), then add the mount point to the jail. Finally start the jail.
 
 ```text
 install -d -g homeassistant -m 775 -o homeassistant -- /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant
@@ -108,7 +106,9 @@ find /home/homeassistant -type d -exec chmod 775 {} \;
 find /home/homeassistant -type f -exec chmod 664 {} \;
 ```
 
-#### About using ACLs
+---
+
+### About using ACLs
 
 While easy to configure (and seems to work), *I do not know if setting ACLs will have any hidden side effects to the services running inside the jail.* Since ACLs are not required for the basic approach on this page, I am (at this time) erroring on the side of caution and not suggesting their use. I assume if you must have ACLs *for this share*, you will already know how to proceed.
 
