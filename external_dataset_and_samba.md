@@ -10,7 +10,7 @@ The goal of this page is to offer a basic and relatively easy approach for movin
 
 To ensure the group is created using the desired GID, it must be created before adding the user.
 
-Create the `homeassistant` group with a GID of `8123` as shown below
+Create the `homeassistant` group with a GID of `8123` as shown below. This should match the group inside the jail.
 
 [add_group_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_1-add_group.png
 [[[img/v5_1-add_group.png]]][add_group_raw]
@@ -21,7 +21,7 @@ TrueNAS Docs: [Managing Groups](https://www.truenas.com/docs/hub/tasks/administr
 
 Typically, the username is similar to the name of the primary service running inside the jail. Also, the UID usually matches the default port number used by the service.
 
-Create the `homeassistant` user with a UID of `8123` as shown below
+Create the `homeassistant` user with a UID of `8123` as shown below. This name and UID should match the user inside the jail.
 
 [add_user_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_2-add_user.png
 [[[img/v5_2-add_user.png]]][add_user_raw]
@@ -32,10 +32,14 @@ TrueNAS Docs: [Managing Users](https://www.truenas.com/docs/hub/tasks/administra
 
 ## Create dataset
 
+Create a new dataset to store the jail's configuration directories. Most importantly, this dataset should be created using a generic share type as shown below. Other setting were left at the default values.
+
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
 [[[img/v5_3-create_dataset.png]]][create_dataset_raw]
 
 #### Set the dataset permissions
+
+Under Owner, set the user and group to `homeassistant`. Under Access, set the user and group permissions to RWX as shown below.
 
 [dataset_permissions_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_4-dataset_permissions.png
 [[[img/v5_4-dataset_permissions.png]]][dataset_permissions_raw]
@@ -60,9 +64,17 @@ cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/datas
 
 ## Create the SMB share
 
-SMB (also known as CIFS) is the native file sharing system in Windows. Computers on a local network that offer SMB shares to other devices will appear by default in the Navigation Pane of Windows File Explorer.
+SMB (also known as CIFS) is the native file sharing system in Windows. This SMB shares will appear by default in the Navigation Pane of Windows File Explorer.
 
 *SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux.*
+
+Create the SMB with no preset purpose as shown below. You should select or deselect all the check boxes so they match what is shown in the screen shot. Note the auxiliary parameters. By adding the user to the write list, you will override the read-only export setting. This will allow RW access, only for the user we have listed. The create mask and directory mask will ensure that new files/folder are created with the correct permissions for this setup.
+
+```text
+write list = homeassistant
+create mask = 0664
+directory mask = 0775
+```
 
 [create_share_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_5-create_share.png
 [[[img/v5_5-create_share.png]]][create_share_raw]
