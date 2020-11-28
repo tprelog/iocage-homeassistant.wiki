@@ -4,7 +4,7 @@
 
 :warning: WIP - This page is incomplete :warning:
 
-The goal of this page, is to offer a basic and relatively easy approach for moving the Home Assistant configuration to an external dataset and access the files using a Windows SMB network share. SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux. Once you have successfully completed (and tested with use) the entire setup outlined on this page, you will have successfully configured a SMB share using an external dataset to hold your Home Assistant (and other service) configuration directories. In other words, your configuration files will be safely separated from the jail. You will retain access to the configuration using the SMB share, even if the jail is destroyed!
+The goal of this page is to offer a basic and relatively easy approach for moving the Home Assistant configuration to an external dataset and accessing the files using an SMB network share for editing. SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux. Once you have successfully completed (and tested with use) the entire setup outlined on this page, you will have successfully configured a SMB share using an external dataset to hold your Home Assistant (and other service) configuration directories. Your configuration files will be safely separated from the jail and you will retain access to the configuration using the SMB share, even if the jail is destroyed!
 
 ## Create group
 
@@ -28,6 +28,8 @@ Create the `homeassistant` user with a UID of `8123` as shown below
 
 TrueNAS Docs: [Managing Users](https://www.truenas.com/docs/hub/tasks/administrative/users/)
 
+---
+
 ## Create dataset
 
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
@@ -42,7 +44,7 @@ TrueNAS Docs: [ZFS Datasets](https://www.truenas.com/docs/hub/initial-setup/stor
 
 ## Copy existing configuration
 
-Using the TrueNAS console, copy the *contents* of the jail's existing `/home/homeassistant` directory to the new dataset
+From the TrueNAS console, copy the *contents* of the jail's existing `/home/homeassistant/` directory to the new dataset.
 
 This is likely the most tricky part. The full path to the existing homeassistant directory will vary depending on your setup.
 
