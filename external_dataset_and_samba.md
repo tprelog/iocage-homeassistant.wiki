@@ -42,13 +42,13 @@ TrueNAS Docs: [ZFS Datasets](https://www.truenas.com/docs/hub/initial-setup/stor
 
 ## Copy existing configuration
 
-Using the TrueNAS console, copy the *contents* of the existing `/home/homeassistant` directory to the new dataset
+Using the TrueNAS console, copy the *contents* of the jail's existing `/home/homeassistant` directory to the new dataset
 
 This is likely the most tricky part. The full path to the existing homeassistant directory will vary depending on your setup.
 
 - Replace `$ZPOOL` with the name of the zpool where iocage has been activated
 - Replace `$JAIL` with the name of your Home Assistant jail
-- Note, the following is the only time in this guide, paths *should include* a trailing forward slash (`/`) at the end
+- Note, this is the only time in this guide, paths *should include* a trailing forward slash (`/`) at the end
 
 ```bash
 cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/dataset/
@@ -121,7 +121,7 @@ TrueNAS Docs: [Additional Storage](https://www.truenas.com/docs/hub/tasks/advanc
 
 ## Reset permissions
 
-If you do not know what these commands are doing, you should skip this section unless otherwise told.
+If you do not know what these commands are for, you should skip this section unless otherwise told.
 
 *For reference only.*
 
