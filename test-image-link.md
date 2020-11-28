@@ -1,0 +1,32 @@
+[devfs_ruleset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png
+
+## Test four
+- We have a winner :tada:
+
+```
+# create reference link to raw image on GitHub
+[devfs_ruleset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png
+
+# create link to raw image, using relative link to image stored in repository
+[[[img/zwave-ruleset-11.2.png]]][devfs_ruleset_raw]
+```
+**The results**
+[[[img/zwave-ruleset-11.2.png]]][devfs_ruleset_raw]
+
+---
+
+same result, just harder to read the links
+
+## Test three
+
+[[[img/zwave-ruleset-11.2.png]]](https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png)
+
+## Test two
+
+[![[img/zwave-ruleset-11.2.png]](https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png)](https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png)
+
+## Test one
+
+[[img/zwave-ruleset-11.2.png]]
+[full size image][devfs_ruleset_raw]
+
