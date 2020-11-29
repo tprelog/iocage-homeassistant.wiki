@@ -2,11 +2,11 @@
 
 # Create an external dataset and SMB share
 
-:warning: WIP - This page is incomplete :warning:
+:warning: **WIP** - Details on this page maybe incomplete
 
-The goal of this page is to offer a basic and relatively easy approach for moving the Home Assistant configuration to an external dataset and accessing them using a SMB network share. SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux. Once you have successfully completed (and tested with use) the entire setup outlined on this page, you will have successfully configured a SMB share using an external dataset to hold your Home Assistant (and other service) configuration directories. Your configuration files will be safely separated from the jail and you will retain access to the configuration using the SMB share, even if the jail is destroyed!
+The goal of this page is to offer a basic and relatively easy approach for moving the Home Assistant configuration files to an external dataset and accessing them using a SMB network share. SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux. Once you have successfully completed the entire setup outlined on this page, you will have successfully configured a SMB share using an external dataset to hold your configuration directories for the Home Assistant Core jail. Your configuration files will be safely separated from the jail and you will retain access to the configuration using the SMB share, even if the jail is destroyed!
 
-## Create group
+## Create the group
 
 To ensure the group is created using the desired GID, it must be created before adding the user.
 
@@ -17,11 +17,11 @@ Create the `homeassistant` group with a GID of `8123` as shown below. This shoul
 
 TrueNAS Docs: [Managing Groups](https://www.truenas.com/docs/hub/tasks/administrative/groups/)
 
-## Add user
+## Add the user
 
 Typically, the username is similar to the name of the primary service running inside the jail. Also, the UID usually matches the default port number used by the service.
 
-Create the `homeassistant` user with a UID of `8123` as shown below. This name and UID should match the user inside the jail.
+The name and UID should match the user inside the jail. Create the `homeassistant` user with a UID of `8123` as shown below. Be sure to select or deselect all the check boxes so they match what is shown in the screen shot. It is important the box to create a primary group is *not checked*. To ensure the correct GID is also used, you must assign the primary group by selecting the existing `homeassistant` group created in the first step. 
 
 [add_user_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_2-add_user.png
 [[[img/v5_2-add_user.png]]][add_user_raw]
@@ -30,14 +30,14 @@ TrueNAS Docs: [Managing Users](https://www.truenas.com/docs/hub/tasks/administra
 
 ---
 
-## Create dataset
+## Create the dataset
 
 Create a new dataset to store the jail's configuration directories. Most importantly, this dataset should be created using a generic share type as shown below. Other setting were left at the default values.
 
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
 [[[img/v5_3-create_dataset.png]]][create_dataset_raw]
 
-#### Set the dataset permissions
+#### Edit the dataset permissions
 
 Under Owner, set the user and group to `homeassistant`. Under Access, set the permissions as shown below.
 
@@ -68,9 +68,10 @@ cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/datas
 
 SMB (also known as CIFS) is the native file sharing system in Windows. SMB shares will appear by default in the Navigation Pane of Windows File Explorer.
 
-Create the SMB with no preset purpose as shown below. You should select or deselect all the check boxes so they match what is shown in the screen shot. Note the auxiliary parameters. By adding the user to the write list, you will override the read-only export setting. This will allow RW access, only for the user we have listed. The create mask and directory mask will ensure that new files/folder are created with the correct permissions for this setup.
+Create the SMB with no preset purpose as shown below. You should select or deselect all the check boxes so they match what is shown in the screen shot. Note the auxiliary parameters. By adding the user to the write list, you will override the read-only export setting. This will allow RW access, only for the user we have listed. The create mask and directory mask will ensure that new files and folder are created with the correct permissions for this setup.
 
-```text
+```bash
+# auxiliary parameters
 write list = homeassistant
 create mask = 0664
 directory mask = 0775
@@ -81,7 +82,7 @@ directory mask = 0775
 
 After creating or editing the SMB share, you will be asked if you want to configure ACLs. For this basic approach, we do need to configure ACL permissions.
 
-***Always press cancel when asked to configure ACLs for this share.***
+***Always press CANCEL when asked to configure ACLs for this share.***
 
 [configure_acl_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_6a-cancel_acl.png
 [[[img/v5_6a-cancel_acl.png]]][configure_acl_raw]
@@ -98,11 +99,9 @@ TrueNAS Docs: [Managing Access Control List](https://www.truenas.com/docs/hub/ta
 
 ## Adding a mount point
 
-We are finally ready to add the dataset's mount point to the jail!
+We are finally ready to add the dataset to the jail! I have intentionally left this for last. If there is ever a need to destroy/recreate this jail in the future, only these remaining steps will need to be repeated in order to add your configuration to the new jail.
 
-I have intentionally left this for last. If there is a need to destroy/recreate the jail in the future, only these remaining steps will need repeated to add your configuration to the new jail.
-
-We need an empty directory to mount the dataset. Stop the jail and move (or delete) the existing directory out of the way. Then use the `install` command to create an empty directory with the correct permissions.
+We will need an empty directory to mount the dataset. Stop the jail and move (or delete) the existing directory out of the way. Then use the `install` command to create an empty directory with the correct permissions.
 
 The full path to the existing directory will vary depending on your setup.
 
@@ -115,10 +114,10 @@ mv /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant /mnt/$ZPOOL/iocage/jai
 install -d -g homeassistant -m 775 -o homeassistant -- /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant
 ```
 
-If you know the `/mnt/path/to/existing/dataset`, you can quickly finish from here, or you can [use the TrueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, you can start the jail.
+If you know the `/mnt/path/to/dataset`, you can quickly finish from here, or you can [use the TrueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, you can start the jail.
 
 ```text
-iocage fstab -a $JAIL "/mnt/path/to/existing/dataset /home/homeassistant nullfs rw 0 0"
+iocage fstab -a $JAIL "/mnt/path/to/dataset /home/homeassistant nullfs rw 0 0"
 iocage start $JAIL
 ```
 
