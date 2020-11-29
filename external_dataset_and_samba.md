@@ -4,7 +4,7 @@
 
 :warning: WIP - This page is incomplete :warning:
 
-The goal of this page is to offer a basic and relatively easy approach for moving the Home Assistant configuration to an external dataset and accessing the files using an SMB network share for editing. SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux. Once you have successfully completed (and tested with use) the entire setup outlined on this page, you will have successfully configured a SMB share using an external dataset to hold your Home Assistant (and other service) configuration directories. Your configuration files will be safely separated from the jail and you will retain access to the configuration using the SMB share, even if the jail is destroyed!
+The goal of this page is to offer a basic and relatively easy approach for moving the Home Assistant configuration to an external dataset and accessing them using a SMB network share. SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux. Once you have successfully completed (and tested with use) the entire setup outlined on this page, you will have successfully configured a SMB share using an external dataset to hold your Home Assistant (and other service) configuration directories. Your configuration files will be safely separated from the jail and you will retain access to the configuration using the SMB share, even if the jail is destroyed!
 
 ## Create group
 
@@ -39,7 +39,7 @@ Create a new dataset to store the jail's configuration directories. Most importa
 
 #### Set the dataset permissions
 
-Under Owner, set the user and group to `homeassistant`. Under Access, set the user and group permissions to RWX as shown below.
+Under Owner, set the user and group to `homeassistant`. Under Access, set the permissions as shown below.
 
 [dataset_permissions_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_4-dataset_permissions.png
 [[[img/v5_4-dataset_permissions.png]]][dataset_permissions_raw]
@@ -54,7 +54,7 @@ This is likely the most tricky part. The full path to the existing homeassistant
 
 - Replace `$ZPOOL` with the name of the zpool where iocage has been activated
 - Replace `$JAIL` with the name of your Home Assistant jail
-- Note, this is the only time in this guide, paths *should include* a trailing forward slash (`/`) at the end
+- Note, this command is the only time in on this page, paths *should include* a trailing forward slash (`/`) at the end
 
 ```bash
 cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/dataset/
@@ -81,10 +81,10 @@ directory mask = 0775
 
 After creating or editing the SMB share, you will be asked if you want to configure ACLs. For this basic approach, we do need to configure ACL permissions.
 
-*Always press cancel when asked to configure ACLs for this share.*
+***Always press cancel when asked to configure ACLs for this share.***
 
-[configure_acl_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_6-configure_acl.png
-[[[img/v5_6-configure_acl.png]]][configure_acl_raw]
+[configure_acl_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_6a-cancel_acl.png
+[[[img/v5_6a-cancel_acl.png]]][configure_acl_raw]
 
 TrueNAS Docs: [Configuring a Windows SMB Share](https://www.truenas.com/docs/hub/sharing/smb/smb-share/)
 
@@ -115,7 +115,7 @@ mv /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant /mnt/$ZPOOL/iocage/jai
 install -d -g homeassistant -m 775 -o homeassistant -- /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant
 ```
 
-If you know the `/mnt/path/to/existing/dataset`, you can quickly finish from here, or you can [use the trueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, you can start the jail.
+If you know the `/mnt/path/to/existing/dataset`, you can quickly finish from here, or you can [use the TrueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, you can start the jail.
 
 ```text
 iocage fstab -a $JAIL "/mnt/path/to/existing/dataset /home/homeassistant nullfs rw 0 0"
