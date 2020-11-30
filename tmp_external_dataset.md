@@ -34,7 +34,11 @@ TrueNAS Docs: [Managing Groups](https://www.truenas.com/docs/hub/tasks/administr
 
 ## Add the user
 
-The name and UID should match the user inside the jail. Typically, the username is similar to the name of the primary service and the UID usually matches the default port number used by the service. Create the `homeassistant` user with a UID of `8123` as shown below. Be sure to select or deselect all the check boxes so they match what is shown in the screen shot. It is important the box to create a primary group is *not checked*. To ensure the correct GID is also used, you must assign the primary group by selecting the existing `homeassistant` group created in the first step. I'm going to recommend this `homeassistant` user should be created with a `/nonexistant` home directory.
+The name and UID should match the user inside the jail. Typically, the username is similar to the name of the primary service and the UID usually matches the default port number used by the service. Create the `homeassistant` user with a UID of `8123` as shown below. Be sure to select or deselect all the check boxes so they match what is shown in the screen shot.
+
+It is important the box to create a new primary group is *not checked*. To ensure the correct GID is also used, you must assign the primary group by selecting the existing `homeassistant` group created in the first step.
+
+I'm going to recommend this `homeassistant` user should be created with a `/nonexistant` home directory.
 
 **Image is not accurate** *Using this account for SMB authentication is optional. You should disable the password login and samba authentication.*
 
