@@ -5,15 +5,13 @@ version 5 in progress...
 [kiss]: https://en.wikipedia.org/wiki/KISS_principle
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 
-So your still reading... this page is here so I can make random notes on things I usually forget (I'm not as sharp as I used to be) and also a paste-bin for random bits I find in other places.
-
-If you care, feel free to open an issue with any feed back, suggestions or questions.
+This page is here so I can making notes on things I usually don't mention. This is also a paste-bin for random bits in progress for what I will refer to version 5. If you care, feel free to open an issue with any feed back, suggestions or questions.
 
 ---
 
 # VERSION 5
 
-Breaking away from the past.
+Breaking away from the past
 
 ## Focus, refactor and [KISS][kiss]
 
@@ -25,8 +23,9 @@ Why now -- The FreeBSD 11.3-RELEASE, used by plugins on **FreeNAS** has pasted E
 
 For users who initially installed this plugin on TrueNAS Core, running a plugin update will suffice. However, to further ensure a clean start, I will still suggest a fresh install the plugin.
 
-## breaking changes an this to point out
-from user point its most the same - but might be breaking changes (not to home assistant but the plugin itself)
+
+## breaking changes and this to point out
+from user point its most the same - but might be breaking changes (not to Home Assistant but the plugin itself)
 
 - script to create zip backup is removed
 - with dataset in place, use snapshots instead instead of zip
@@ -35,7 +34,7 @@ from user point its most the same - but might be breaking changes (not to home a
 - hass-cli is removed (who even knew it was there)
 
 
-### wiki points
+## wiki - points to do
 examples of some additional setup for this plugin on TrueNAS.
  - external dataset
  - samba share
@@ -53,7 +52,6 @@ Let me get straight to the point. I'm just regular user who has been been runnin
 This wiki is intended to provide some additional information related to the setup and running of the Home Assistant Core, community plugin on <s>FreeNAS</s> TrueNAS CORE. This is not an in depth guide or replacement for any official docs. I only intend to outline a basic setup in order to help new users get started. Hopefully, this will also provide enough information for an experienced user to further configure this plugin to fit their needs.
 
 
----
 
 ### about install
 
@@ -70,38 +68,34 @@ Here the term "plugin" only means
 
 What installing this plugin does
 - Creates a jail
-```bash
-iocage create jail
-```
 - Install needed system packages (like Python) inside the jail
-```
-iocage console jail
-pkg install python
-```
-- Adds the user who will run the service
-```
-pw adduser -u 8123 -n homeassistant
-```
-- Provides rc.d/homeassistant and other files in the overlay(create_link)
-```
-wget -O rc.d/homeassistant https://download/github/overlay
-```
+  - list of packages can be viewed in the manifest[link]
+- Adds a user who will run the service
+  - user/group `homeassistant`
+  - UID/GUI `8123`
+- Provides rc.d/homeassistant and other files in the overlay[link]
+
 
 What upgrading this plugin does
-- upgrading the system packages that have been installed
-```
-pkg update && pkg upgrade
-```
-- downloading current version of rc.d/homeassistant and other files found in the overlay(create_link)
-```
-wget -O rc.d/homeassistant https://download/github/overlay
-```
-
----
+- Update the base system and other packages (like Python) inside the jail
+  - list of packages can be viewed in the manifest[link]
+- Updates rc.d/homeassistant and other files in the overlay[link]
 
 :thinking: Notice I have not mentioned anything about actually installing upgrading or running Home Assistant Core itself --- That is because those tasks handled by the rc.d/homeassistant script. I am explaining this way to help demonstrate that there is nothing special, or different about Home Assistant when you are using the "plugin" as apposed to a manually created jail. A "plugin" is still a jail and the rc.d/homeassistant script works exactly same in both
 
----
+
+## To do - add group and create user
+
+- Two suggestions
+  - configure `homeassistant` user to access share
+  - add `homeassistant` group to an existing user
+- remove existing entry from instruction to create dataset
+
+
+## To do - samba share
+
+- Add some basic detail and split to separate page
+- remove existing entry from instruction to create dataset
 
 ## Create the SMB share
 
