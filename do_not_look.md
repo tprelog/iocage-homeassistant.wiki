@@ -46,44 +46,9 @@ plugins vs addons
 - docker does not work
 - you don't need addons
 
-### wiki home
 
-Let me get straight to the point. I'm just regular user who has been been running Home Assistant Core from my <s>FreeNAS</s> TrueNAS server since 2017. The information shared here outlines some *basic examples* of what I have learned through experience over that time. To be clear, *I am not an expert to any of this!* When I say "learned through experience", I mean figuring it out as I go, usually with *a lot* of trail and error :smile:
-
-This wiki is intended to provide some additional information related to the setup and running of the Home Assistant Core, community plugin on <s>FreeNAS</s> TrueNAS CORE. This is not an in depth guide or replacement for any official docs. I only intend to outline a basic setup in order to help new users get started. Hopefully, this will also provide enough information for an experienced user to further configure this plugin to fit their needs.
-
-
-
-### about install
-
-the goal is to get ha installed and provide a base configuration to start from.
-
-try to provide further tips (such as zwave) (or openssl) when possible but -- Term plugin, refers to an installation method only - this is a scripted installation of the manual guide -- the main focus is getting ha installed and provide some basic convenience to help manage common tasks for managing a virtualenv with HA (install, update, run at boot) this is very simple. create jail - install system require - install homeassistant. 
-
-This does not proved fully managed system like OS. installing HA core is considered an advanced method and it is no different here. this is about the install. not to say your on your once you complete the install - but your basically on your own when you complete the install - no different than if you followed than manual guide. 
-
-:information_source: This plugin only provides a [scripted installation method for installing Home Assistant Core][core_adr] using a Python Virtualenv. For convenience, a simple console menu has been added, providing some basic functions to help manage Home Assistant and the virtualenv where it is contained. This plugin does not provide a fully managed system like Home Assistant OS or the Supervisor. You are still in control and there will be occasions that require manual intervention.
-
-Here the term "plugin" only means
-- Pressing a button to install
-
-What installing this plugin does
-- Creates a jail
-- Install needed system packages (like Python) inside the jail
-  - list of packages can be viewed in the manifest[link]
-- Adds a user who will run the service
-  - user/group `homeassistant`
-  - UID/GUI `8123`
-- Provides rc.d/homeassistant and other files in the overlay[link]
-
-
-What upgrading this plugin does
-- Update the base system and other packages (like Python) inside the jail
-  - list of packages can be viewed in the manifest[link]
-- Updates rc.d/homeassistant and other files in the overlay[link]
-
-:thinking: Notice I have not mentioned anything about actually installing upgrading or running Home Assistant Core itself --- That is because those tasks handled by the rc.d/homeassistant script. I am explaining this way to help demonstrate that there is nothing special, or different about Home Assistant when you are using the "plugin" as apposed to a manually created jail. A "plugin" is still a jail and the rc.d/homeassistant script works exactly same in both
-
+## About installing this plugin
+- https://github.com/tprelog/iocage-homeassistant/wiki/temp_about_install
 
 ## To do - add group and create user
 
