@@ -38,7 +38,7 @@ The name and UID should match the user inside the jail. Typically, the username 
 
 It is important the box to create a new primary group is *not checked*. To ensure the correct GID is also used, you must assign the primary group by selecting the existing `homeassistant` group created in the first step.
 
-I'm going to recommend this `homeassistant` user should be created with a `/nonexistant` home directory.
+I'm going to recommend this `homeassistant` user should be created with a `/nonexistent` home directory.
 
 **Image is not accurate** *Using this account for SMB authentication is optional. You should disable the password login and samba authentication.*
 
