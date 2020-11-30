@@ -27,12 +27,12 @@ For Home Assistant, the term "plugin" means
 - Pressing a button in the TrueNAS UI to install Home Assistant Core
 
 **What installing this plugin does**
-- Creates a jail
+- Creates a FreeBSD based jail (at time of writing 12.1-RELEASE)
+  - Z-Wave and Zigbee USB sticks are pass through automagically
 - Install required system packages (like Python [like_to_ADR]) inside the jail
   - list of packages can be viewed in the manifest [link]
 - Adds a user who will run the service
-  - user/group `homeassistant`
-  - UID/GUI `8123`
+  - user/group `homeassistant` with ID `8123`
 - Provides `rc.d/homeassistant` and other files in the overlay [link]
 
 **What upgrading this plugin does**
