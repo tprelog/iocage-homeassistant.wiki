@@ -15,7 +15,7 @@ Breaking away from the past
 
 ## Focus, refactor and [KISS][kiss]
 
-With long term use, things in this plugin have changed several times. For example, I finally dropped the old `hass` username and refactored the installation based on the manual guide for FreeNAS. (It was previously based on the guide for the raspberry pi) Most recent (for FreeNAS users) has been the update to Python 3.8. Most of these changes were made around the release of TrueNAS Core BETA. If you installed this plugin on TrueNAS Core, you are already using the new installation and Python 3.8!
+With long term use, things in this plugin have changed several times. For examples, I recently dropped the old `hass` username and refactored the installation based on the manual guide for FreeNAS. (This was previously based on the guide for the raspberry pi) Mostly, these changes were made around the release of TrueNAS Core BETA. If you installed this plugin on TrueNAS Core, you are already using the new installation and Python 3.8!
 
 Version 5 will no longer account for the past years of changes that occurred during the life of this plugin on **FreeNAS**. This is a fresh start. There will be focus on moving the configuration directories to an external dataset, safely separated from the jail. This will allow for the jail to be destroyed/recreated at any time. Configuration can be restored by simply adding the dataset to the new jail.
 
@@ -95,6 +95,7 @@ What upgrading this plugin does
 ## To do - samba share
 
 - Add some basic detail and split to separate page
+- update images
 - remove existing entry from instruction to create dataset
 
 ## Create the SMB share
