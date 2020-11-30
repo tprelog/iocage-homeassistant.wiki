@@ -2,7 +2,7 @@
 
 # Create an external dataset and SMB share
 
-:warning: **WIP** - Details on this page maybe incomplete
+:warning: **WIP** - Details on this page are incomplete and subject to change!
 
 The goal of this page is to offer a basic and relatively easy approach for moving the Home Assistant configuration files to an external dataset and accessing them using a SMB network share. SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux. Once you have successfully completed the entire setup outlined on this page, you will have successfully configured a SMB share using an external dataset to hold your configuration directories for the Home Assistant Core jail. Your configuration files will be safely separated from the jail and you will retain access to the configuration using the SMB share, even if the jail is destroyed!
 
