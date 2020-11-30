@@ -9,7 +9,7 @@ If you care, feel free to open an issue with any feed back, suggestions or quest
 
 ## About installing this plugin
 
-The goal is to get home Assistant installed, providing a basic configuration to start from. I will try to provide further tips when possible. 
+The goal is to get Home Assistant installed, providing a basic configuration to start from. I will try to provide further tips when possible. 
 
 :information_source: Installing Home Assistant Core, is considered an advanced installation method [link] and that is no different when using this plugin. This plugin only provides a [scripted installation method for installing Home Assistant Core][core_adr] using a Python Virtualenv. For convenience, a simple console menu has been added, providing some basic functions to help manage Home Assistant and the virtualenv where it is contained. This plugin does not provide a fully managed system like Home Assistant OS or the Supervisor. You are still in control and there will be occasions that require manual intervention.
 
