@@ -100,7 +100,7 @@ mv /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant /mnt/$ZPOOL/iocage/jai
 install -d -g homeassistant -m 775 -o homeassistant -- /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant
 ```
 
-If you know the `/mnt/path/to/dataset` with you jail's configuration, you can quickly finish from here, or, you can [use the TrueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, start the jail.
+If you know the `/mnt/path/to/dataset` with your jail's configuration you can quickly finish from here, or, you can [use the TrueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, start the jail.
 
 ```text
 iocage fstab -a $JAIL "/mnt/path/to/dataset /home/homeassistant nullfs rw 0 0"
