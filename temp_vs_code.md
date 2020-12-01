@@ -51,19 +51,28 @@ Before any of this, I strongly recommend you have already completed the followin
 
 I'm not a Windows user, but I have at least tested (at the time of writing) that this works.
 
-**Map a network drive**
+### Map a network drive
 
 From the file explorer in Windows, right-click the newly created share, select `Map network drive`. You will need to connect to the share with a user account that belongs to the `homeassistant` group on TrueNAS.
 
-![image|690x470, 50%](upload://2DA3yrFPLuexREUZ91L0Zaef4Ok.png) 
-![image|690x470, 50%](upload://frCOJzLY1ItIUpogozsOfp8npkG.png) 
-![image|690x470, 50%](upload://5BaDx3QdWIE7FVOWph3wWBFp4O5.png) 
+[map_netdrive1_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_map_netdrive1.png
+[[[img/v5_map_netdrive1.png]]][map_netdrive1_raw]
 
-**Open in VS-Code**
+[map_netdrive2_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_map_netdrive2.png
+[[[img/v5_map_netdrive2.png]]][map_netdrive2_raw]
+
+[map_netdrive3_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_map_netdrive3.png
+[[[img/v5_map_netdrive3.png]]][map_netdrive3_raw]
+
+### Open in VS-Code
 
 From the file explorer in Windows, open your new network drive. Right-click the `homeassistant` folder and select `Open with Code`
 
-![image|690x470, 50%](upload://updtnt7r88sFjUexCvzqgc2Mt6q.png) ![profit|690x418, 50%](upload://dWhXGsE1MpRUobUvwTQYvxCK1bb.png) 
+[map_netdrive4_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_map_netdrive4.png
+[[[img/v5_map_netdrive4.png]]][map_netdrive4_raw]
+
+[map_netdrive5_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_map_netdrive5.png
+[[[img/v5_map_netdrive5.png]]][map_netdrive5_raw]
 
 ## Linux
 
