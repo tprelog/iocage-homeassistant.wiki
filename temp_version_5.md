@@ -1,13 +1,15 @@
-:see_no_evil: **Don't look here -- *This page is temporary*** :warning:
+:see_no_evil: **Don't look here -- This page is temporary** :warning:
 
-version 5 in progress... 
+**version 5** in progress... this page is here so I can start making notes on things I usually don't mention.
+- If you care, feel free to open an issue with any feed back, suggestions or questions.
+
+---
+<!-- markdownlint-disable MD001 -->
+
+:warning: **WIP - Details on this page are incomplete and subject to change!**
 
 [kiss]: https://en.wikipedia.org/wiki/KISS_principle
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
-
-This page is here so I can keep making notes on things I usually don't mention. This is also a paste-bin for random bits in progress, for what I will refer to as **version 5**. If you care, feel free to open an issue with any feed back, suggestions or questions.
-
----
 
 # VERSION 5
 
