@@ -53,7 +53,7 @@ chmod +x /usr/local/etc/rc.d/homeassistant
 **Set the Python version used when creating the virtualenv**
 - default : `/usr/local/bin/python3.8`
 ```
-sysrc homeassistant_python=/usr/local/bin/python3.9
+sysrc homeassistant_python=/usr/local/bin/python3.8
 ```
 
 **Set the directory where the virtualenv will be created**
