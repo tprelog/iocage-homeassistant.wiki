@@ -51,9 +51,9 @@ TrueNAS Docs: [Managing Users](https://www.truenas.com/docs/hub/tasks/administra
 
 Create a new dataset to store the jail's configuration directories.
 
-It is important, this dataset should be created using a *generic share type* as shown in the screen shot. Other setting were left at the default values.
-
 Here, I have named the dataset `homeassistant`, matching the name of the directory where it will be mounted inside the jail, but the name of this dataset does not matter.
+
+It is important, this dataset should be created using a *generic share type* as shown in the screen shot. Other setting were left at the default values.
 
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
 [[[img/v5_3-create_dataset.png]]][create_dataset_raw]
