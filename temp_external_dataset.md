@@ -8,10 +8,7 @@
 
 ## TODO: external_dataset
   - list some reasons
-  - move creating smb share to a separate page
-  - update this page to reword reference to smb share
   - stuff mentioned in issue #31
-  - add more things to this list
 
 # Create an external dataset for configuration
 
@@ -85,7 +82,7 @@ cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/datas
 
 ## Adding a mount point
 
-We are finally ready to add the dataset to the jail! I have intentionally left this for last. When ever there is a need to destroy/recreate this jail in the future, only these remaining steps will be needed to restore your configuration to the new jail.
+We are finally ready to add the dataset to the jail! I have intentionally left this for last. When ever there is a need to destroy and recreate this jail in the future, only these remaining steps will be needed to restore your configuration to the new jail.
 
 We will need an empty directory to mount the dataset. First, stop the jail and move (or delete) the existing directory out of the way. Then use the `install` command to create an empty directory with the correct permissions.
 
