@@ -34,13 +34,11 @@ TrueNAS Docs: [Managing Groups](https://www.truenas.com/docs/hub/tasks/administr
 
 ## Add the user
 
-The name and UID should match the user inside the jail. Typically, the username is similar to the name of the primary service and the UID usually matches the default port number used by the service. Create the `homeassistant` user with a UID of `8123` as shown below. Be sure to select or deselect all the check boxes so they match what is shown in the screen shot.
+The Username and UID should match the user inside the jail. Typically, the username is similar to the name of the primary service and the UID usually matches the default port number used by the service. Create the `homeassistant` user with a UID of `8123` as shown below. Be sure to select, or deselect all the check boxes, so they match what is shown in the screen shot.
 
-It is important the box to create a new primary group is *not checked*. To ensure the correct GID is also used, you must assign the primary group by selecting the existing `homeassistant` group created in the first step.
+I recommend this `homeassistant` is created with a `/nonexistent` Home Directory and the Shell set to `nologin`.
 
-I'm going to recommend this `homeassistant` user should be created with a `/nonexistent` home directory.
-
-**Image is not accurate** *Using this account for SMB authentication is optional. You should disable the password login and samba authentication.*
+To ensure the desired GID is used, it is important, the check box to create a new primary group should *not* be checked. You must assign the primary group by selecting the existing `homeassistant` group you created in the first step.
 
 [add_user_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_2-add_user.png
 [[[img/v5_2-add_user.png]]][add_user_raw]
@@ -51,16 +49,20 @@ TrueNAS Docs: [Managing Users](https://www.truenas.com/docs/hub/tasks/administra
 
 ## Create the dataset
 
-Create an new dataset to store the jail's configuration directories. 
+Create a new dataset to store the jail's configuration directories.
 
-_Most importantly_, this dataset should be _**created using a generic share type**_ as shown below. Other setting were left at the default values.
+It is important, this dataset should be created using a *generic share type* as shown in the screen shot. Other setting were left at the default values.
+
+Here, I have named the dataset `homeassistant`, matching the name of the directory where it will be mounted inside the jail, but the name of this dataset does not matter.
 
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
 [[[img/v5_3-create_dataset.png]]][create_dataset_raw]
 
 #### Edit the dataset permissions
 
-Under Owner, set and check the boxes to apply the user and group to `homeassistant`. Under Access, set the permissions as shown below and press save. ***Do not use the ACL Manager*** unless you already know what your are doing.
+Under Owner, set both user and group to `homeassistant`, check the boxes to apply. Under Access, set the permissions as shown in the screen shot, then press save.
+
+***Do not use the ACL Manager*** unless you already know what your are doing.
 
 [dataset_permissions_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_4-dataset_permissions.png
 [[[img/v5_4-dataset_permissions.png]]][dataset_permissions_raw]
@@ -71,11 +73,11 @@ TrueNAS Docs: [ZFS Datasets](https://www.truenas.com/docs/hub/initial-setup/stor
 
 From the TrueNAS console, copy the *contents* of the jail's existing `/home/homeassistant/` directory to the new dataset.
 
-This is likely the most tricky part. The full path to the existing homeassistant directory will vary depending on your setup.
+This is likely the most tricky part. The full path to the existing `homeassistant` directory will vary depending on your setup.
 
 - Replace `$ZPOOL` with the name of the zpool where iocage has been activated
 - Replace `$JAIL` with the name of your Home Assistant jail
-- Note, this command is the only time in on this page, paths *should include* a trailing forward slash (`/`) at the end
+- Note, this is the only time on this page, paths *should include* a trailing forward slash (`/`) at the end
 
 ```bash
 cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/dataset/
@@ -83,9 +85,9 @@ cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant/ /mnt/path/to/datas
 
 ## Adding a mount point
 
-We are finally ready to add the dataset to the jail! I have intentionally left this for last. If there is ever a need to destroy/recreate this jail in the future, only these remaining steps will need to be repeated in order to add your configuration to the new jail.
+We are finally ready to add the dataset to the jail! I have intentionally left this for last. When ever there is a need to destroy/recreate this jail in the future, only these remaining steps will be needed to restore your configuration to the new jail.
 
-We will need an empty directory to mount the dataset. Stop the jail and move (or delete) the existing directory out of the way. Then use the `install` command to create an empty directory with the correct permissions.
+We will need an empty directory to mount the dataset. First, stop the jail and move (or delete) the existing directory out of the way. Then use the `install` command to create an empty directory with the correct permissions.
 
 The full path to the existing directory will vary depending on your setup.
 
@@ -98,7 +100,7 @@ mv /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant /mnt/$ZPOOL/iocage/jai
 install -d -g homeassistant -m 775 -o homeassistant -- /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/homeassistant
 ```
 
-If you know the `/mnt/path/to/dataset`, you can quickly finish from here, or you can [use the TrueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, you can start the jail.
+If you know the `/mnt/path/to/dataset` with you jail's configuration, you can quickly finish from here, or, you can [use the TrueNAS UI instead.](https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset_and_samba#using-the-truenas-ui) To finish in the console, simply add the mount point to the jail. Finally, start the jail.
 
 ```text
 iocage fstab -a $JAIL "/mnt/path/to/dataset /home/homeassistant nullfs rw 0 0"
@@ -107,7 +109,7 @@ iocage start $JAIL
 
 #### Using the TrueNAS UI
 
-Mount the dataset with your configuration, to the empty `/home/homeassistant` directory you created inside the jail. Finally, you can start the jail.
+Mount the dataset with your configuration, to the empty `/home/homeassistant` directory you created inside the jail. Then start the jail.
 
 [mount_point_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_7-mount_point.png
 [[[img/v5_7-mount_point.png]]][mount_point_raw]
@@ -118,7 +120,7 @@ TrueNAS Docs: [Additional Storage](https://www.truenas.com/docs/hub/tasks/advanc
 
 ## Reset permissions
 
-I have included these commands but still need brief explanation. As I understand, because we are copying the config while logged in as root, everything should get copied regardless permissions. IMO, it makes the most sense to fix permissions after the config have been moved. 
+I have included these commands but still need brief explanation.
 
 Generally speaking, resetting the permissions should be safe for everyone, however I will point out certain files for example, if you have any shell scripts, they will need to made executable again.
 
