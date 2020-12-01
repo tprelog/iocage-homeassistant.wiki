@@ -40,9 +40,14 @@ Now that’s not to say you can not use VS-Code, but it does mean that you can n
 2. Configure ssh on NAS or in jail, then connect with VS-Code using the SSH FS extension.
   - You need to manage access and file permissions accordingly
   - SSH FS extension is third party and not supported by HA config helper
-3. Bonus for the other KDE user, did you know (seriously, how many of us can there be)
+3. Bonus for the other KDE user, (seriously, how many of us can there be)
   - Did you know you can connect over ssh using Dolphin [link]
   - In the address bar, try `fish://user@truenas.local/mnt/path/to/somewhere`
+
+## Windows
+
+I'm not a Windows user, but I have at least tested (at the time of writing) that this works.
+
 **Map a network drive**
 
 From the file explorer in Windows, right-click the newly created share, select `Map network drive`. You will need to connect to the share with a user account that belongs to the `homeassistant` group on TrueNAS.
@@ -57,3 +62,6 @@ From the file explorer in Windows, open your new network drive. Right-click the 
 
 ![image|690x470, 50%](upload://updtnt7r88sFjUexCvzqgc2Mt6q.png) ![profit|690x418, 50%](upload://dWhXGsE1MpRUobUvwTQYvxCK1bb.png) 
 
+## Linux
+
+I assume you're all Windows users :roll_eyes: Let me know if I should add what I do in Linux.
