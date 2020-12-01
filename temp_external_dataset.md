@@ -55,7 +55,7 @@ It is important, this dataset should be created using a *generic share type* as 
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
 [[[img/v5_3-create_dataset.png]]][create_dataset_raw]
 
-#### Edit the dataset permissions
+### Edit the dataset permissions
 
 Under Owner, set both user and group to `homeassistant`, check the boxes to apply. Under Access, set the permissions as shown in the screen shot, then press save.
 
