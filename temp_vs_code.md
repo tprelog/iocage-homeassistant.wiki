@@ -27,10 +27,9 @@ As my Home Assistant setup remains very practical, I do not regularly edit yaml 
 
 Why remote editing does not work 
  - we are not using, and can not use Docker on FreeBSD
- - would only be possible through ssh
- - remote ssh editing is not supported by vs-code on FreeBSD
-
-There is an open issue requesting remote editing support on FreeBSD. [link]
+ - would only be possible through ssh using vs-code official extension
+ - ssh remote editing is not supported by vs-code official extension on FreeBSD
+ - There is an open issue requesting remote editing support on FreeBSD. [link]
 
 Now that’s not to say you can not use VS-Code, but it does mean that you can not include it to the side panel of Home Assistant. In other words, you’ll need to run VS-Code on your laptop or desktop computer. To remotely access your HA configuration for editing, there still two options
 
@@ -43,6 +42,10 @@ Now that’s not to say you can not use VS-Code, but it does mean that you can n
 3. Bonus for the other KDE user, (seriously, how many of us can there be)
   - Did you know you can connect over ssh using Dolphin [link]
   - In the address bar, try `fish://user@truenas.local/mnt/path/to/somewhere`
+
+Before any of this, I strongly recommend you have already completed the following
+  - moved your configuration to an external dataset [link]
+  - configured an SMB share for your configuration [link]
 
 ## Windows
 
