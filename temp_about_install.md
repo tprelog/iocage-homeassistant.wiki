@@ -1,5 +1,3 @@
-:warning: **WIP** - _**Details on this page are incomplete and subject to change!**_
-
 :see_no_evil: **Don't look here -- This page is temporary** :warning:
 
 version 5 in progress... this page is here so I can start making notes on things I usually don't mention.
@@ -7,6 +5,9 @@ version 5 in progress... this page is here so I can start making notes on things
 If you care, feel free to open an issue with any feed back, suggestions or questions.
 
 ---
+
+:warning: **WIP** - _**Details on this page are incomplete and subject to change!**_
+
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 
 # About installing this plugin
