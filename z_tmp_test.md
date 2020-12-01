@@ -1,5 +1,8 @@
-# Test page
+:see_no_evil: **Don't look here -- This is just a page fir testing :hankey:**
 
+---
+
+# Image links
 [devfs_ruleset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png
 
 ## Test five
@@ -32,19 +35,25 @@
 
 [[[img/zwave-ruleset-11.2.png]]][devfs_ruleset_raw]
 
----
-
-same result, just harder to read the links
 
 ## Test three
+- same as test 4, just harder to read the links , just harder to read the links
+- not worth showing code
 
 [[[img/zwave-ruleset-11.2.png]]](https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png)
 
 ## Test two
+- same as test 5, just harder to read the links
+- not worth showing code
 
 [![[img/zwave-ruleset-11.2.png]](https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png)](https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png)
 
 ## Test one
-
+- displays image stored in repo, but clicking does not it show full size
+- requires a second, separate link under picture :disappointed:
+```
+[[img/zwave-ruleset-11.2.png]]
+[full size image][devfs_ruleset_raw]
+```
 [[img/zwave-ruleset-11.2.png]]
 [full size image][devfs_ruleset_raw]
