@@ -37,7 +37,7 @@
 
 
 ## Test three
-- same as test 4, just harder to read the links , just harder to read the links
+- same as test 4, just harder to read the links
 - not worth showing code
 
 [[[img/zwave-ruleset-11.2.png]]](https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/zwave-ruleset-11.2.png)
