@@ -12,11 +12,6 @@ These examples use standard settings with DHCP. Replace `--name $_JAIL_NAME` wit
 iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $_JAIL_NAME
 ```
 
-- **FreeNAS 11.3**
-```
-iocage create -r 11.4-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $_JAIL_NAME
-```
-
 ### Connect to the jail's console and install the suggested requirements
 ```
 iocage console $_JAIL_NAME
@@ -59,20 +54,20 @@ sysrc homeassistant_python=/usr/local/bin/python3.8
 **Set the directory where the virtualenv will be created**
 - default: `/usr/local/share/homeassistant`
 ```
-sysrc homeassistant_venv=/srv/homeassistant
+sysrc homeassistant_venv=/usr/local/share/homeassistant
 ```
 
 **Set the user this service will runs as**
 - This should match the [previously created user](#create-a-non-root-user-to-run-the-home-assistant-core-service)
 - default: `homeassistant`
 ```
-sysrc homeassistant_user=hass
+sysrc homeassistant_user=homeassistant
 ```
 
 **Change the configuration directory**
 - default: `~/.homeassistant`
 ```
-sysrc homeassistant_config_dir=/home/hass/homeassistant
+sysrc homeassistant_config_dir=/home/homeassistant/homeassistant
 ```
 
 
