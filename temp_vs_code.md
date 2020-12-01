@@ -16,7 +16,7 @@
   - say why network drive and not remote config [link_to_open_issue]
 
 # Using VS-Code to edit configuration
-:warning: WIP - Details on this page are incomplete and subject to change!
+:warning: **WIP - Details on this page are incomplete and subject to change!**
 
 I've only recently started using vs-code in general. If not already installed, I might suggest the VS-Code extensions
   - ha config helper [link]
