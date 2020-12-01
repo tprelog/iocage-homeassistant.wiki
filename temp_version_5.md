@@ -27,7 +27,7 @@ With long term use, things in this plugin have changed several times. For exampl
 
 For users who initially installed this plugin on TrueNAS Core, running a plugin update will suffice. However, to further ensure a clean start for everyone, I might still _suggest_ a fresh install of the plugin.
 
-## breaking changes and things to point out
+## Breaking changes and things to point out
 From user point its most the same - but _might_ be breaking changes (not to Home Assistant but the plugin itself)
 
 - `service homeassistant install hacs` removed from rc.d/homeassistant (make a menu function)
