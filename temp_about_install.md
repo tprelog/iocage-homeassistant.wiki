@@ -12,9 +12,7 @@
 
 # About installing this plugin
 
-The goal is to get Home Assistant installed, providing a basic configuration to start from. I will try to provide further tips when possible. 
-
-:information_source: Installing Home Assistant Core, is considered an advanced installation method [link] and that is no different when using this plugin. This plugin provides a [scripted installation method for installing Home Assistant Core][core_adr] using a Python Virtualenv. For convenience, a simple console menu has been added, providing basic functions to help manage Home Assistant and the virtualenv where it is contained. This plugin does not provide a fully managed system like Home Assistant OS or the Supervisor.
+:information_source: Installing Home Assistant Core is an expert installation method and that is no different when using this plugin. This plugin provides a [scripted installation method for installing Home Assistant Core][core_adr] in a Python Virtualenv. For convenience, a simple console menu has been added, providing basic functions to help manage Home Assistant and the virtualenv where it is contained. This plugin does not provide a fully managed system like Home Assistant OS or the Supervisor.
 
 _You are still in control and there will be occasions that require manual intervention._
 
@@ -23,9 +21,9 @@ _You are still in control and there will be occasions that require manual interv
 - TO DO: Find and link something explaining the general difference
 
 
-In the world of Home Assistant, saying this is a "plugin" refers to an _installation method_ only. This is a scripted installation of the manual guide [link] -- The main focus is getting Home Assistant installed and to provide some basic convenience in order to help manage some common tasks for a virtualenv (install, update, run at boot) with Home Assistant.
-
 ### This is very simple
+
+In the world of Home Assistant, saying this is a "plugin" refers to an _installation method_ only. This is a scripted installation, based on this manual guide [link] - The main focus is getting Home Assistant Core installed and to help manage some common tasks for the virtualenv (install, update, run at boot) were it is installed
 
 For Home Assistant, the term "plugin" means
 - Pressing a button in the TrueNAS UI to install Home Assistant Core
