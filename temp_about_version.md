@@ -6,9 +6,11 @@
 ---
 <!-- markdownlint-disable MD001 -->
 
-## TODO: vs_code
+## TODO: about_version
   - try to use some versioning
   - explain what the versioning means!
+
+:warning: **WIP** - _**Details on this page are incomplete and subject to change!**_
 
 # Plugin versions
 
