@@ -16,7 +16,9 @@
 
 The goal of this page is to offer a basic and relatively easy approach for moving the configuration to an external dataset. 
 
-Once you have successfully completed the entire setup outlined on this page, you will have moved your configuration directories for the Home Assistant Core plugin, to an external dataset. Your configuration files will be safely separated from the jail! Most import, having a separate dataset allows for the plugin to be destroyed and recreated at any time. If configured, you will retain access to the configuration using a SMB share, even when the jail is destroyed! Configuration can be restored by simply adding the dataset to a new jail.
+Once you have successfully completed the entire setup outlined on this page, you will have moved your configuration directories for the Home Assistant Core plugin, to an external dataset. Your configuration files will be safely separated from the jail! Most import, having a separate dataset allows for the plugin to be destroyed and recreated at any time. If configured, you will retain access to the configuration using a SMB share, even when the jail is destroyed!
+
+Configuration can be restored by simply adding the dataset to a new jail.
 
 ## Create the group
 
