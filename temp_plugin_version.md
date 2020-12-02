@@ -20,7 +20,7 @@ example `5.0.201201`
 
 plugin major = breaking changes or manual intervention is required, possibly including a fresh install
 
-plugin minor = changes to the overall structure of the plugin, that can be handled automagically during Plugin > UPDATE
+plugin minor = changes to the plugin that may cause disruption or require intervention, but can mostly be handled automagically during Plugin > UPDATE. This could also include cases of manual intervention that require minimal effort of the part of the user. For example, if a file location, or answer to a yes/no type of question, needs to be provided.
 
 plugin date = I think, on your NAS, this will always be set to the date you installed or last updated the plugin. This should serve as reference to which version of overlay files are currently using. Files in the overlay should be able to be updated at anytime, without any disruptions. Updating files in the overlay should not require a full Plugin > UPDATE. If an update to a file in the overlay can not be made without disruptions, plugin minor, or plugin major should be bumped accordingly.
 
