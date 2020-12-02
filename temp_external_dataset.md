@@ -1,4 +1,4 @@
-:see_no_evil: **Don't look here -- This page is temporary** :warning:
+**This page is temporary** :warning:
 
 **version 5** in progress... this page is here so I can start making notes on things I usually don't mention.
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
@@ -7,16 +7,16 @@
 <!-- markdownlint-disable MD001 -->
 
 ## TODO: external_dataset
-  - list some reasons
-  - stuff mentioned in issue #31
+  - fixing permissions
+  - what about hass
 
 # Create an external dataset for configuration
 
-:warning: **WIP** - _**Details on this page are incomplete and subject to change!**_
+:warning: **WIP** - _**Details on this page may still change!**_
 
-The goal of this page is to offer a basic and relatively easy approach for moving the files to an external dataset. 
+The goal of this page is to offer a basic and relatively easy approach for moving the configuration to an external dataset. 
 
-Once you have successfully completed the entire setup outlined on this page, you will have moved your configuration directories for the Home Assistant Core plugin, to an external dataset. Your configuration files will be safely separated from the jail. Most import, having a separate dataset allows for the plugin to be destroyed/recreated at any time. If configured, you will retain access to the configuration using the SMB share, even when the jail is destroyed! Configuration can be restored by simply adding the dataset to a new jail.
+Once you have successfully completed the entire setup outlined on this page, you will have moved your configuration directories for the Home Assistant Core plugin, to an external dataset. Your configuration files will be safely separated from the jail! Most import, having a separate dataset allows for the plugin to be destroyed and recreated at any time. If configured, you will retain access to the configuration using the SMB share, even when the jail is destroyed! Configuration can be restored by simply adding the dataset to a new jail.
 
 ## Create the group
 
@@ -31,11 +31,11 @@ TrueNAS Docs: [Managing Groups](https://www.truenas.com/docs/hub/tasks/administr
 
 ## Add the user
 
-The Username and UID should match the user inside the jail. Typically, the username is similar to the name of the primary service and the UID usually matches the default port number used by the service. Create the `homeassistant` user with a UID of `8123` as shown below. Be sure to select, or deselect all the check boxes, so they match what is shown in the screen shot.
+The Username and User ID should match the user inside the jail. Typically, the Username is similar to the name of the primary service and the User ID usually matches the default port being used. Create the `homeassistant` user with a UID of `8123` as shown below. Be sure to select, or deselect all check boxes, so they match what is shown in the screen shot.
 
 I recommend this `homeassistant` is created with a `/nonexistent` Home Directory and the Shell set to `nologin`.
 
-To ensure the desired GID is used, it is important, the check box to create a new primary group should *not* be checked. You must assign the primary group by selecting the existing `homeassistant` group you created in the first step.
+To ensure the desired GID is used, _it is important_, the check box to create a New Primary Group *should not* be checked. You must assign the Primary Group by selecting the existing `homeassistant` group you created in the first step.
 
 [add_user_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_2-add_user.png
 [[[img/v5_2-add_user.png]]][add_user_raw]
@@ -50,7 +50,7 @@ Create a new dataset to store the jail's configuration directories.
 
 Here, I have named the dataset `homeassistant`, matching the name of the directory where it will be mounted inside the jail, but the name of this dataset does not matter.
 
-It is important, this dataset should be created using a *generic share type* as shown in the screen shot. Other setting were left at the default values.
+_It is important,_ this dataset should be created using a *generic share type* as shown in the screen shot. Other setting were left at the default values.
 
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
 [[[img/v5_3-create_dataset.png]]][create_dataset_raw]
