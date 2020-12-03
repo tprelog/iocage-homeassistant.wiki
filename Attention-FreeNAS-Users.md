@@ -18,7 +18,7 @@ This leaves two options for Home Assistant Core:
 
 There are several people who have opted for upgrading to TrueNAS Core. So far, almost everyone has been able to restore Home Assistant to full functionality after doing so. *If your ready to upgrade*, I think this is the best option. An updated version of OpenSSL is already included in the FreeBSD 12.1-RELEASE base, which requires no workarounds for Home Assistant. Other issue that are appearing in the 11.3-RELEASE, simply do not exist.
 
-I'm working on an update to this plugin and _I will be strongly recommending a fresh install of this plugin when it's complete_.
+I'm working on [an update to this plugin](https://github.com/tprelog/iocage-homeassistant/wiki/temp_version_5) and _I will be strongly recommending a fresh install of this plugin when it's complete_.
 
 In the mean time, I've started a wiki page to help get your existing plugin working again on TrueNAS Core
 
