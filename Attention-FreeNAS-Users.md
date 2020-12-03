@@ -16,7 +16,7 @@ This leaves two options for Home Assistant Core:
 1. Manually creating an 11.4-RELEASE jail _on FreeNAS_ and work around the openssl issue
 2. Upgrade to TrueNAS Core by switching your FreeNAS to the TrueNAS-12.0-Stable train
 
-There are several people who have opted for upgrading to TrueNAS Core. So far, almost everyone has been able to restore Home Assistant to full functionality after doing so. *If your ready to upgrade*, I think this is the best option. An updated version of OpenSSL is already included in the FreeBSD 12.1-RELEASE base, which requires no workarounds for Home Assistant. Other issue that are appearing in the 11.3-RELEASE, simply do not exist.
+There are several people who have opted for upgrading to TrueNAS Core. So far, almost everyone has been able to restore Home Assistant to full functionality after doing so. *If you're ready to upgrade*, I think this is the best option. An updated version of OpenSSL is already included in the FreeBSD 12.1-RELEASE base, which requires no workarounds for Home Assistant. Other issue that are appearing in the 11.3-RELEASE, simply do not exist.
 
 I'm working on [an update to this plugin](https://github.com/tprelog/iocage-homeassistant/wiki/temp_version_5) and _I will be strongly recommending a fresh install of this plugin when it's complete_.
 
