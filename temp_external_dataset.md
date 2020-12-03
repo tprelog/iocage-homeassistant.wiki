@@ -12,7 +12,7 @@
 
 # Create an external dataset for configuration
 
-:warning: **WIP** - _**Details on this page may still change!**_
+:warning: **WIP** - _**Details on this page may be incomplete!**_
 
 The goal of this page is to offer a basic and relatively easy approach for moving the configuration to an external dataset. 
 
