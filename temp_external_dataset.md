@@ -1,4 +1,4 @@
-**This page is temporary** :warning:
+ :warning: **This page is temporary**
 
 **version 5** in progress... this page is here so I can start making notes on things I usually don't mention.
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
@@ -6,13 +6,13 @@
 ---
 <!-- markdownlint-disable MD001 -->
 
+:warning: **WIP** - _**Details on this page may be incomplete!**_
+
 ## TODO: external_dataset
   - fixing permissions
   - what about hass
 
 # Create an external dataset for configuration
-
-:warning: **WIP** - _**Details on this page may be incomplete!**_
 
 The goal of this page is to offer a basic and relatively easy approach for moving the configuration to an external dataset. 
 
