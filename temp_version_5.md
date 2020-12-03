@@ -6,12 +6,12 @@
 ---
 <!-- markdownlint-disable MD001 -->
 
-:warning: **WIP - Details on this page are incomplete and subject to change!**
-
 [kiss]: https://en.wikipedia.org/wiki/KISS_principle
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 
 # VERSION 5
+
+:warning: **WIP - Details on this page are incomplete!**
 
 **Support for this plugin on FreeNAS has been deprecated!** [link]
 
