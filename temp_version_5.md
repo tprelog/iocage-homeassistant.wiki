@@ -8,12 +8,13 @@
 
 [kiss]: https://en.wikipedia.org/wiki/KISS_principle
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
+[goodbye_freenas]: https://github.com/tprelog/iocage-homeassistant/wiki/Attention-FreeNAS-Users
 
 # VERSION 5
 
 :warning: **WIP - Details on this page are incomplete!**
 
-**Support for this plugin on FreeNAS has been deprecated!** [link]
+[**Support for this plugin on FreeNAS has been deprecated!**][goodbye_freenas]
 
 _**Version 5 is a fresh start**_ and will no longer account for the past years of changes that occurred during the life of this plugin _on FreeNAS._ There will be focus on moving the configuration directories to an external dataset [link], safely separated from the jail. This will allow for the plugin to be destroyed and recreated at any time. If configured, you will retain access to the configuration using a SMB share [link], even when the jail is destroyed! Configuration can be restored by adding the dataset to a new jail [link].
 
