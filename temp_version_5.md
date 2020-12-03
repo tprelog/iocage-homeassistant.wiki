@@ -39,9 +39,10 @@ The biggest one, will the username switch from `hass` to `homeassistant` - This 
 - `service homeassistant install hacs` is removed - (can still install from menu [link])
 - `service homeassistant cli` is removed (who even knew it was there)
 - with external dataset in place, we should use better methods for backup
+- `service homeassistant config --copy` is removed - I suggest an external dataset and using snapshots instead
 - `service homeassistant config --backup` is removed - I suggest an external dataset and using snapshots instead
 - `service homeassistant config --restore` is removed - I suggest an external dataset and using snapshots instead
-- don't make backups of backups.zip - just backup the configuration (maybe I'll add rclone to the plugin)
+- don't make backups of backups.zip - just backup the configuration (should I add rclone to the plugin)
 - more
 - more
 - more
