@@ -9,7 +9,7 @@ The FreeBSD 11.3-RELEASE past it's EOL in October. This has been causing various
 
 The solution seems to be, upgrading to a supported RELEASE.
 
-At this time, [ix-systems has no plans](https://github.com/ix-plugin-hub/iocage-plugin-index/pull/117#issuecomment-708412794) for switching the *FreeNAS plugins* to the 11.4-RELEASE and I have not found another way to make a plugin use this next release. To my knowledge, using the 11.4-RELEASE can only be accomplished by manually creating jail. However, you should beware, there is now a requirement by Home Assistant for OpenSSL 1.1.1, which is _not included in any 11.x-RELEASE base on FreeNAS._ Additional workarounds _will be required._
+At this time, [ix-systems has no plans](https://github.com/ix-plugin-hub/iocage-plugin-index/pull/117#issuecomment-708412794) for switching the *FreeNAS plugins* to the 11.4-RELEASE and I have not found another way to make a plugin use this next release. To my knowledge, using the 11.4-RELEASE can only be accomplished by manually creating jail. However, you should beware, there is now a requirement by Home Assistant for OpenSSL 1.1.1, which is _not included in any 11.x-RELEASE base on FreeNAS._ Additional configuration _will be required._
 
 This leaves two options for Home Assistant Core:
 
