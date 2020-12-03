@@ -1,0 +1,26 @@
+:warning:  **Attention FreeNAS users**
+
+## Support for this plugin on FreeNAS, has been depreciated
+- [So Long, and Thanks For All the Fish](https://en.wikipedia.org/wiki/So_Long,_and_Thanks_for_All_the_Fish)
+
+The FreeBSD 11.3-RELEASE past it's EOL in October. This has been causing various issues for  *this plugin on FreeNAS* , that seem beyond my control. To my understanding, as packages in the FreeBSD repos have been updated, some are no longer compatible with the 11.3-RELEASE.
+
+The solution seems to be, upgrading to a supported RELEASE.
+
+***I am not able to support using this plugin with the expired 11.3-RELEASE base.***
+
+At this time, [ix-systems has no plans](https://github.com/ix-plugin-hub/iocage-plugin-index/pull/117#issuecomment-708412794) for switching the *FreeNAS plugins* to the 11.4-RELEASE and I have not found another way to make a plugin use this next release. To my knowledge, using the 11.4-RELEASE can only be accomplished by manually creating jail. However, you should beware, there is now a requirement by Home Assistant for OpenSSL 1.1.1, which is _not included in any 11.x-RELEASE base on FreeNAS._ Additional workarounds will be required
+
+This leaves two options for Home Assistant Core:
+
+1. Manually creating an 11.4-RELEASE jail _on FreeNAS_ and work around the openssl issue
+2. Upgrade to TrueNAS Core by switching your FreeNAS to the TrueNAS-12.0-Stable train
+
+There are several people who have opted for upgrading to TrueNAS Core. So far, almost everyone has been able to restore Home Assistant to full functionality after doing so. *If your ready to upgrade*, I think this is the best option. An updated version of OpenSSL is already included in the FreeBSD 12.1-RELEASE base, which requires no workarounds for Home Assistant. Other issue that are appearing in the 11.3-RELEASE, simply do not exist.
+
+I'm working on an update to this plugin and _I will be strongly recommending a fresh install of this plugin when it's complete_.
+
+In the mean time, I've started a wiki page to help get your existing plugin working again on TrueNAS Core
+
+[Plugin Upgrade from FreeNAS to TrueNAS Core](https://github.com/tprelog/iocage-homeassistant/wiki/Plugin-Upgrade---From-FreeNAS-to-TrueNAS-Core)
+
