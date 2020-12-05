@@ -1,4 +1,4 @@
-:warning: **Version 5 WIP - Details on this page are incomplete!**
+:warning: **Version 5 - WIP - Details on this page are incomplete!**
 
 This page is here so I can start making notes on things I usually don't mention.
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
@@ -16,7 +16,7 @@ This page is here so I can start making notes on things I usually don't mention.
 
 _**Version 5 is a fresh start**_ and will no longer account for the past years of changes that occurred during the life of this plugin _on FreeNAS._ There will be focus on moving the configuration directories to an external dataset [link], safely separated from the jail. This will allow for the plugin to be destroyed and recreated at any time. If configured, you will retain access to the configuration using a SMB share [link], even when the jail is destroyed! Configuration can be restored by adding the dataset to a new jail [link].
 
-## Focused, refactored and [KISS][kiss]
+## Focused, Refactored and [KISS][kiss]
 
 **Why this update** -- With long term use, things in this plugin have changed several times. For examples, I recently dropped the old `hass` username and refactored the installation, [based on the manual guide for FreeNAS](https://community.home-assistant.io/t/installation-of-home-assistant-on-your-freenas/195158). Previously, this was based on the [guide for the Raspberry Pi](https://www.home-assistant.io/docs/installation/raspberry-pi/). Most of these changes were in place for the release of TrueNAS Core BETA.
 
