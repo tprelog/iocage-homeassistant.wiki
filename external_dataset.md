@@ -1,4 +1,4 @@
-**:warning: Version 5 - WIP - Details on this my be incomplete!**
+**:warning: Version 5 - WIP - Details on this page may be incomplete!**
 
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
 
