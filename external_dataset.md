@@ -1,12 +1,10 @@
- :warning: **This page is temporary**
+**:warning: Version 5 - WIP - Details on this my be incomplete!**
 
-**version 5** in progress... this page is here so I can start making notes on things I usually don't mention.
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
 
 ---
 <!-- markdownlint-disable MD001 -->
 
-:warning: **WIP** - _**Details on this page may be incomplete!**_
 
 ## TODO: external_dataset
   - fixing permissions
@@ -72,7 +70,9 @@ TrueNAS Docs: [ZFS Datasets](https://www.truenas.com/docs/hub/initial-setup/stor
 
 From the TrueNAS console, copy the *contents* of the jail's existing `/home/homeassistant/` directory to the new dataset.
 
-This is likely the most tricky part. The full path to the existing `homeassistant` directory will vary depending on your setup.
+- This is likely the most tricky part
+
+The full path to the existing `homeassistant` directory will vary depending on your setup.
 
 - Replace `$ZPOOL` with the name of the zpool where iocage has been activated
 - Replace `$JAIL` with the name of your Home Assistant jail
@@ -128,8 +128,8 @@ If you do not know what these commands are for, you should skip this section unl
 *For reference only*
 
 ```bash
-chown -R homeassistant:homeassistant /path/to/dataset
-find /path/to/dataset -exec setfacl -b {} \;
-find /path/to/dataset -type d -exec chmod 775 {} \;
-find /path/to/dataset -type f -exec chmod 664 {} \;
+chown -R homeassistant:homeassistant /mnt/path/to/dataset
+find /mnt/path/to/dataset -exec setfacl -b {} \;
+find /mnt/path/to/dataset -type d -exec chmod 775 {} \;
+find /mnt/path/to/dataset -type f -exec chmod 664 {} \;
 ```
