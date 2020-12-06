@@ -20,9 +20,6 @@ _**Version 5 is a fresh start**_ and will no longer account for the past years o
 
 **This plugin simply provides a scripted installation method for Home Assistant Core**
 
-Just in time for the release of Home Assistant 1.0! :tada:
-
-
 **Why this update** -- With long term use, things in this plugin have changed several times. For examples, I recently dropped the old `hass` username and refactored the installation, [based on the manual guide for FreeNAS](https://community.home-assistant.io/t/installation-of-home-assistant-on-your-freenas/195158). Previously, this was based on the [guide for the Raspberry Pi](https://www.home-assistant.io/docs/installation/raspberry-pi/). Most of these changes were in place for the release of TrueNAS Core BETA.
 
 
