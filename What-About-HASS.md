@@ -46,8 +46,8 @@ This should not affect the function of Home Assistant Core directly. However, it
 
 The path to the Home Assistant configuration directory be overridden using `sysrc`
 
-- To manually restore the previous `hass` settings
 - _This is not recommended_ and will not be supported
+- To manually restore the previous `hass` settings
 
 ```
 sysrc homeassistant_config_dir="/home/hass/homeassistant"
@@ -63,8 +63,8 @@ The configuration file for the configurator was renamed to `config.json`. The `.
 
 The path to the Configurator configuration file can be overridden using `sysrc`
 
-- To manually restore the previous `hass` settings
 - _This is not recommended_ and will not be supported
+- To manually restore the previous `hass` settings
 
 ```
 sysrc configurator_config="/home/hass/configurator/configurator.conf"
@@ -80,8 +80,8 @@ The nested `appdaemon/conf` configuration directory for AppDaemon has been remov
 
 The path to the AppDaemon configuration directory can be overridden using `sysrc`
 
-- To manually restore the previous `hass` settings
 - _This is not recommended_ and will not be supported
+- To manually restore the previous `hass` settings
 
 ```
 sysrc appdaemon_config_dir="/home/hass/appdaemon/conf"
