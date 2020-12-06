@@ -18,20 +18,28 @@ _**Version 5 is a fresh start**_ and will no longer account for the past years o
 
 ## Focused, Refactored and [KISS][kiss]
 
+**This plugin simply provides a scripted installation method for Home Assistant Core**
+
+Just in time for the release of Home Assistant 1.0! :tada:
+
+
 **Why this update** -- With long term use, things in this plugin have changed several times. For examples, I recently dropped the old `hass` username and refactored the installation, [based on the manual guide for FreeNAS](https://community.home-assistant.io/t/installation-of-home-assistant-on-your-freenas/195158). Previously, this was based on the [guide for the Raspberry Pi](https://www.home-assistant.io/docs/installation/raspberry-pi/). Most of these changes were in place for the release of TrueNAS Core BETA.
 
 
 **Why now** -- The FreeBSD 11.3-RELEASE, used by plugins on *FreeNAS* reached EOL in October - With version 0.118, Home Assistant has depreciated support for Python 3.7 and there is now a requirement for OpenSSL 1.1.1, which is not included in the FreeBSD 11.X-RELEASE used by jails *on FreeNAS* and requires extra work to provide for Home Assistant - With these changes, support for this plugin on *FreeNAS* has been depreciated. Plus, I'm excited the [Home Assistant Conference](https://www.home-assistant.io/conference/) is coming so I wanted to do some work on the plugin scripts. I have a feeling there's some big news coming :wink:
 
-*When you are ready*, I suggest upgrading to TrueNAS Core, by switching your NAS to the TrueNAS-12.0-STABLE train. To continue running Home Assistant on *FreeNAS*, you will need to manually create an 11.4-RELEASE jail and work around the openssl issue. Rather than trying to account for various changes of the past, _I will strongly recommend a fresh install of this plugin for everyone who is upgrading from FreeNAS_. Behind the scenes, I have removed several hundred lines of code, [further simplifying][kiss] what this plugin trying to accomplish!
+*When you are ready*, I suggest upgrading to TrueNAS Core, by switching your NAS to the TrueNAS-12.0-STABLE train. To continue running Home Assistant on *FreeNAS*, you will need to manually create an 11.4-RELEASE jail and work around the openssl issue.
+
+Rather than trying to account for various changes of the past, _I will strongly recommend a fresh install of this plugin for everyone who is upgrading from FreeNAS_. Behind the scenes, I have removed several hundred lines of code, [further simplifying][kiss] what this plugin trying to accomplish!
 
 
+[overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
 
 ## Breaking changes and things to point out
 
 #### First, let me briefly say what this plugin is and what a plugin update actually means.
 
-This is just a scripted installation method to install Home Assistant Core. Home Assistant Core is Python application that runs inside a jail, using a Python Virtualenv created during the installation. Updates for this plugin, refer to the installation script and files provided in the overlay [link]. _Updates to this plugin are not related to updates for Home Assistant Core._ Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task. The console menu is provided in the overlay [link] and is an example of something that could be updated in a plugin update.
+This is just a scripted installation method to install Home Assistant Core. Home Assistant Core is Python application that runs inside a jail, using a Python Virtualenv created during the installation. **Updates for this plugin, refer to the installation script and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task. The console menu is provided in the [overlay][overlay] and is an example of something that could be updated in a plugin update.
 
 #### Next briefly explain how there could be breaking changes.
 
