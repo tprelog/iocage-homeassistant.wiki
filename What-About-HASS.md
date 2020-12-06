@@ -34,7 +34,7 @@ With long term use, things in this plugin have changed several times. For exampl
 |:-----------------------------:|:---------------------:|:----------------------:|:----------------------------------------------------------------------------:|:-----------------:|
 |     Home Assistant<br>Core    | `$HOME/homeassistant` |  `$HOME/homeassistant` | Only the `$HOME` directory has changed as result of switching the `$USER` |       [LINK]      |
 | Configurator<br>(File Editor) |  `$HOME/configurator` |  `$HOME/configurator`  |            The configuration file was<br>renamed to `config.json`            |       [LINK]      |
-|   Appdaemon /<br>HADashboard  |   `$HOME/appdaemon`   | `$HOME/appdaemon/conf` |            The configuration is no longer<br>in a nested directory           |       [LINK]      |
+|   Appdaemon /<br>HADashboard  |   `$HOME/appdaemon/conf`   | `$HOME/appdaemon` |            The configuration is no longer<br>in a nested directory           |       [LINK]      |
 
 ---
 
