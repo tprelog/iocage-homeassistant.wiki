@@ -1,8 +1,9 @@
 [FreeNAS_Alert]: https://github.com/tprelog/iocage-homeassistant/wiki/Attention-FreeNAS-Users
+[version_5]: https://github.com/tprelog/iocage-homeassistant/wiki/About-Version-5
 
 *always under construction*
 
-**Version 5 now loading...**
+[**Version 5 WIP**][version_5]
 
 :information_source: Let me get straight to the point, I'm just a regular user who has been running Home Assistant Core on my <s>FreeNAS</s> TrueNAS server since 2017. The information shared here outlines some *basic examples* of what I have learned through experience over that time. To be clear, *I am not an expert to any of this!* When I say "learned through experience", I mean figuring it out as I go, usually with *a lot* of trail and error :smile:
 
