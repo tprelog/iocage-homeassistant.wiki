@@ -25,7 +25,7 @@ _**Version 5 is a fresh start**_ and will no longer account for the past years o
 
 **Why now** -- The FreeBSD 11.3-RELEASE, used by plugins on *FreeNAS* reached EOL in October - With version 0.118, Home Assistant has depreciated support for Python 3.7 and there is now a requirement for OpenSSL 1.1.1, which is not included in the FreeBSD 11.X-RELEASE used by jails *on FreeNAS* and requires extra work to provide for Home Assistant - With these changes, support for this plugin on *FreeNAS* has been depreciated. Plus, I'm excited the [Home Assistant Conference](https://www.home-assistant.io/conference/) is coming so I wanted to do some work on the plugin scripts. I have a feeling there's some big news coming :wink:
 
-Rather than trying to account for various changes that occurred on FreeNAS, _I will strongly recommend a fresh install of this plugin for everyone who is upgrading from FreeNAS_. Behind the scenes, I have removed several hundred lines of code, [further simplifying][kiss] what this plugin trying to accomplish!
+Rather than continue to account for various changes that occurred on FreeNAS, _I will strongly recommend a fresh install of this plugin for everyone who is upgrading from FreeNAS_. Behind the scenes, I have removed several hundred lines of code, [further simplifying][kiss] what this plugin trying to accomplish!
 
 
 [overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
