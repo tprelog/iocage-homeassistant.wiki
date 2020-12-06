@@ -32,7 +32,7 @@ Rather than trying to account for various changes of the past, _I will strongly 
 
 [overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
 
-## Breaking changes and things to point out
+## Breaking Changes and Things To Point Out
 
 #### First, let me briefly say what this plugin is and what a plugin update actually means.
 
@@ -42,7 +42,7 @@ This is just a scripted installation method to install Home Assistant Core. Home
 
 So we got Home Assistant installed, but how does it start automatically and run as daemon inside the jail? That the job of the `rc.d/homeassistant` [link]. Basically, this is the script responsible for running Home Assistant. I made the first version in 2017 and the actual command to run Home Assistant has never changed. What has changed, are the default values I used. Such as, the path to where Home Assistant is installed and what user name to run the daemon as. It is these default values that were [changed back in July.](https://github.com/tprelog/iocage-homeassistant/commit/3f7538cc8bd1d0ef77080b089b15ccb5bb439c1a) There was no way around it, the changes needed to made.
 
-Really, this is not a big deal as the defaults can be overridden or explicitly using `sysrc`, no editing of files required. The problem with versions 1-3 of this plugin, is that these values are read directly from the file, they are not explicitly set. This means since the file changed, so did the settings used to run Home Assistant! In version 4, I began explicitly setting the default values using `sysrc` to prevent this from happening again. I was also checking for the old `hass` username and setting the old defaults if the user was found. Version 5 will continue to explicitly set the new defaults, however I am no longer checking for any reference to the old `hass` setup.
+Really, this is not a big deal as the defaults can be overridden or explicitly set using `sysrc`, no editing of files required. The problem with versions 1-3 of this plugin, is that these values are read directly from the file, they are not explicitly set. This means since the file changed, so did the settings used to run Home Assistant! In version 4, I began explicitly setting the default values using `sysrc` to prevent this from happening again. I was also checking for the old `hass` username and setting the old defaults if the user was found. Version 5 will continue to explicitly set the new defaults, however I am no longer checking for any reference to the old `hass` setup.
 
 #### The bottom line here
 
