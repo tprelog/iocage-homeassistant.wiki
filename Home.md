@@ -11,7 +11,7 @@
 
 # [**Plugin Version 5**][version_5]
 
-:information_source: Let me get straight to the point, I'm just a regular user who has been running Home Assistant Core on my <s>FreeNAS</s> TrueNAS server since 2017. The information shared here outlines some *basic examples* of what I have learned through experience over that time. To be clear, *I am not an expert to any of this!* When I say "learned through experience", I mean figuring it out as I go, usually with *a lot* of trail and error :smile:
+Let me get straight to the point, I'm just a regular user who has been running Home Assistant Core on my <s>FreeNAS</s> TrueNAS server since 2017. The information shared here outlines some *basic examples* of what I have learned through experience over that time. To be clear, *I am not an expert to any of this!* When I say "learned through experience", I mean figuring it out as I go, usually with *a lot* of trail and error :smile:
 
 This wiki is intended to provide some additional information related to the setup and running of the Home Assistant Core, community plugin on <s>FreeNAS</s> TrueNAS CORE. This is not an in depth guide or replacement for any official documentation. I only intend to outline a basic setup in order to help new users get started. Hopefully, this will also provide enough information for an experienced user to further configure this plugin to fit their needs.
 
@@ -19,15 +19,13 @@ This wiki is intended to provide some additional information related to the setu
 
 This plugin provides a [scripted installation method to install Home Assistant Core][core_adr]. _This is consider an advanced installation method and using this plugin is not an exception._ Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation. **Updates for this plugin, refer to the [installation script][install_script] and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task.
 
-**A simple console menu is provided to help with *basic tasks***
+:information_source: **A simple console menu is provided to help with *basic tasks***
 
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 [ha_console_menu]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_ha_console_menu.png
 [[[img/v5_ha_console_menu.png]]][ha_console_menu]
 
-_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor or addons here._
-
-_You are still in control and there will be occasions that require manual intervention._
+:warning: **_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor or addons here. You are still in control and there will be occasions that require manual intervention._**
 
 ## Wiki Pages
 
