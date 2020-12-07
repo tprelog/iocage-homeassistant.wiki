@@ -51,9 +51,9 @@ Really, this is not a big deal as the defaults can be overridden or explicitly s
 
 - A clean install in the future will no longer apply the old `hass` settings for you. If you are referencing the path  to `/home/hass` in any of your configuration files, it will need to be changed to `/home/homeassistant` before installing version 5. 
 
-- If you have the `/home/hass` directory please see the wiki page, [What About HASS][what_about_hass], before installing version 5
-
 - A clean install of this plugin will install version 5
+
+- If you have the `/home/hass` directory please see the wiki page, [What About HASS][what_about_hass], before installing version 5
 
 - Version 4 can still be installed from the TrueNAS console, however it is no longer being maintained, instruction for reinstalling this version will only be provided by request _and I'm still gonna try to talk you out it!_
 
