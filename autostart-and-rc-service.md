@@ -141,7 +141,7 @@ service homeassistant upgrade
 ```
 service homeassistant stop
 service homeassistant install --upgrade homeassistant
-service homeassistant config --check
+service homeassistant check_config
 service homeassistant start
 ```
 
