@@ -25,7 +25,7 @@ This plugin provides a [scripted installation method to install Home Assistant C
 [ha_console_menu]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_ha_console_menu.png
 [[[img/v5_ha_console_menu.png]]][ha_console_menu]
 
-:warning: **_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor or addons here. You are still in control and there will be occasions that require manual intervention._**
+:warning: **_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor and addons are not available. You are still in control and there will be occasions that require manual intervention!_**
 
 ## Wiki Pages
 
