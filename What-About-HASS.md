@@ -42,7 +42,7 @@ This should not affect the function of Home Assistant Core directly. However, it
 
 **To resolve this issue:** You will need to change any paths referencing `/home/hass` to `/home/homeassistant`
 
-The path to the Home Assistant configuration directory be overridden using `sysrc`
+The path to the Home Assistant configuration directory can be overridden using `sysrc`
 
 - _This is not recommended_ and will not be supported
 - To manually restore the previous `hass` settings
