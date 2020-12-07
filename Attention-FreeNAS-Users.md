@@ -23,7 +23,7 @@ There are several people who have opted for upgrading to TrueNAS Core. So far, a
 
 **_A fresh install is required in order to upgrade_.**
 
- - Please review [What About HASS](https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS) for breaking changes
+ - Please review [No More HASS](https://github.com/tprelog/iocage-homeassistant/wiki/No-More-HASS) for breaking changes
 
 If you'd rather not re-install at this time, I've started a wiki page to help get your existing plugin working again on TrueNAS Core.
 
