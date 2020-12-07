@@ -3,11 +3,6 @@ This guide is based on the [Manual Installation for a Raspberry Pi](https://www.
 ### Creating a jail
 Starting with FreeNAS 11.2 [new jails can be created](http://doc.freenas.org/11.2/jails.html#creating-jails) using the GUI. This can be an advantage if you'd like to customize many options. To quickly create a jail with basic settings, it is much quicker to use the console.
 
-I will `--name` name this jail `homeassistant` and since I manage ip-address from my router, I set the jail to use DHCP.
-- FreeNAS 11.3 / FreeBSD 11.3-RELEASE
-```bash
-iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name homeassistant
-```
 - TrueNAS Core 12 / FreeBSD 12.1-RELEASE
 ```bash
 iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name homeassistant
