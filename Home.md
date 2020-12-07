@@ -17,14 +17,15 @@ This wiki is intended to provide some additional information related to the setu
 
 **First, let me briefly say what this plugin provides**
 
-This plugin provides a scripted installation method to install Home Assistant Core. Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation. **Updates for this plugin, refer to the [installation script][install_script] and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task.
+This plugin provides a [scripted installation method to install Home Assistant Core][core_adr]. _This is consider an advanced installation method and using this plugin is not an exception._ Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation. **Updates for this plugin, refer to the [installation script][install_script] and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task.
 
 **A simple console menu is provided to help with *basic tasks***
 
-[ha_console_menu]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/ha_console_menu.png
+[core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
+[ha_console_menu]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_ha_console_menu.png
 [[[img/v5_ha_console_menu.png]]][ha_console_menu]
 
-_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor or addons here!_
+_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor or addons here._
 
 _You are still in control and there will be occasions that require manual intervention._
 
