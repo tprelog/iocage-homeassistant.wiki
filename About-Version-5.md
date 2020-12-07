@@ -9,6 +9,7 @@ This page is here so I can start making notes on things I usually don't mention.
 [kiss]: https://en.wikipedia.org/wiki/KISS_principle
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 [goodbye_freenas]: https://github.com/tprelog/iocage-homeassistant/wiki/Attention-FreeNAS-Users
+[what_about_hass]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS
 
 # VERSION 5
 
@@ -30,7 +31,7 @@ Rather than continue to account for various changes that occurred on FreeNAS, _I
 
 [overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
 
-## Breaking Changes and Things To Point Out
+## Possible Breaking Changes
 
 #### First, let me briefly say what this plugin is and what a plugin update actually means.
 
@@ -38,9 +39,9 @@ This is just a scripted installation method to install Home Assistant Core. Home
 
 #### Next briefly explain how there could be breaking changes.
 
-So we got Home Assistant installed, but how does it start automatically and run as daemon inside the jail? That the job of the `rc.d/homeassistant` [link]. Basically, this is the script responsible for running Home Assistant. I made the first version in 2017 and the actual command to run Home Assistant has never changed. What has changed, are the default values I used. Such as, the path to where Home Assistant is installed and what user name to run the daemon as. It is these default values that were [changed back in July.](https://github.com/tprelog/iocage-homeassistant/commit/3f7538cc8bd1d0ef77080b089b15ccb5bb439c1a) There was no way around it, the changes needed to made.
+So we got Home Assistant installed, but how does it start automatically and run as daemon inside the jail? That the job of the `rc.d/homeassistant` [link]. Basically, this is the script responsible for running Home Assistant. I made the first version in 2017 and the actual command to run Home Assistant has never changed. What has changed, are the default values I used. Such as, the path to where Home Assistant is installed and what user name to run the daemon as. It's these default values that were [changed back in July.](https://github.com/tprelog/iocage-homeassistant/commit/3f7538cc8bd1d0ef77080b089b15ccb5bb439c1a) There was no way around it, the changes needed to made.
 
-Really, this is not a big deal as the defaults can be overridden or explicitly set using `sysrc`, no editing of files required. The problem with versions 1-3 of this plugin, is that these values are read directly from the file, they are not explicitly set. This means since the file changed, so did the settings used to run Home Assistant! In version 4, I began explicitly setting the default values using `sysrc` to prevent this from happening again. I was also checking for the old `hass` username and setting the old defaults if the user was found. Version 5 will continue to explicitly set the new defaults, however I am no longer checking for any reference to the old `hass` setup.
+Really, this is not a big deal as the defaults can be overridden or explicitly set using `sysrc`, no editing of files required. The problem with versions 1-3 of this plugin, is that these values are read directly from the file, they are not explicitly set. This means since the defaults have changed, so did the settings used to run Home Assistant! In version 4, I began explicitly setting the new default values using `sysrc` to prevent this from happening again. I was also checking for the old `hass` username and applying the the old settings if the user was found. Version 5 will continue to explicitly set the new defaults, however I am no longer checking for any reference to the old `hass` setup. The `hass` user does not exist in plugin version 5
 
 #### The bottom line here
 
@@ -48,14 +49,17 @@ Really, this is not a big deal as the defaults can be overridden or explicitly s
 
 - If you have updated the plugin since that time, you are likely running version 4 and the old `hass` setting have been explicitly set during the update. You can continue to update the plugin and remain on version 4 with no breaking changes.
 
-- A clean install in the future will no longer apply the old `hass` settings for you. If you are referencing the path  to `/home/hass` in any of your Home Assistant configuration, it will need to be changed to `/home/homeassistant` before installing version 5. 
+- A clean install in the future will no longer apply the old `hass` settings for you. If you are referencing the path  to `/home/hass` in any of your configuration files, it will need to be changed to `/home/homeassistant` before installing version 5. 
 
-- Version 4 can still be installed installed from the TrueNAS console, however it is no longer being maintained and instruction for reinstalling this version will only be provided by request (_and I'm still gonna try to talk you out it!_)
+- If you have the `/home/hass` directory please see, [What About HASS][what_about_hass], for more information
 
+- A clean install of this plugin will install version 5
 
-Running a Plugin -> UPDATE will update all files found in the overlay, so everyone is getting this update. For users who initially installed this plugin on TrueNAS Core, the plugin update will suffice. However, the only way I can ensure a clean break is to require a fresh install in-order to officially upgrade. Basically, all this means is that I'm only setting the plugin to version 5 during the install. The version number will not be changed if it already set to a anything less.
+- Version 4 can still be installed from the TrueNAS console, however it is no longer being maintained, instruction for reinstalling this version will only be provided by request _and I'm still gonna try to talk you out it!_
 
----
+Running a Plugin -> UPDATE will update all files found in the overlay, so _everyone who pushes the button is getting this update_. For users who initially installed this plugin on TrueNAS Core, the plugin update will suffice. However, the only way I can ensure a clean break is to require a fresh install in-order to officially upgrade. Basically, all this means is that I'm only setting the plugin to version 5 during the install. The version number will not be changed during an update if it's already set to a anything less.
+
+## Other Things to Point Out
 
 Other changes to watch out for will follow. These are changes to the plugin scripts and files found in the overlay. These changes should not effect the daily function of Home Assistant unless you have configured interaction with these files from with in Home Assistant, for example using a shell script or command line sensor.
 
