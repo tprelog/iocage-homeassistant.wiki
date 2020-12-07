@@ -25,17 +25,15 @@ The easiest way to know for sure is to check in Home Assistant. On the :gear: Co
 If you have not already done so, I suggest moving your configuration to an external dataset and creating a smb share _before you begin here._
 You'll need a fresh install of the plugin to go along with changes. Having your configuration on an external dataset will will make it easier to restore (and it will be forever safely separated from the jail!)
 
-1. Follow the steps on this page to create an external dataset.
+Begin by following this [guide to create the external dataset][external_dataset]
 
-When you get the step for copying the existing config come back here.
-
-Copy existing configuration
+- When you get the step for copying the existing config, come back here to continue.
 
 From the TrueNAS console, copy the *contents* of the jail's existing `/home/hass/` directory to the new dataset.
 
 - This is likely the most tricky part
 
-The full path to the existing `homeassistant` directory will vary depending on your setup.
+The full path to the existing `hass` directory will vary depending on your setup.
 
 - Replace `$ZPOOL` with the name of the zpool where iocage has been activated
 - Replace `$JAIL` with the name of your Home Assistant jail
@@ -45,12 +43,7 @@ The full path to the existing `homeassistant` directory will vary depending on y
 cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/hass/ /mnt/path/to/dataset/
 ```
 
-
-
-
-2. Add SMB Share
-
-
+Next, create a SMB share for the external dataset [link]
 
 Now you can use the SMB share to correct the breaking changes while waiting for the plugin to reinstall. Nice!
 
