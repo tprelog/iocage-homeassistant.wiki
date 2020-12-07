@@ -49,9 +49,9 @@ Really, this is not a big deal as the defaults can be overridden or explicitly s
 
 - If you have updated the plugin since that time, you are likely running version 4 and the old `hass` setting have been explicitly set during the update. You can continue to update the plugin and remain on version 4 with no breaking changes.
 
-- A clean install in the future will no longer apply the old `hass` settings for you. If you are referencing the path  to `/home/hass` in any of your configuration files, it will need to be changed to `/home/homeassistant` before installing version 5. 
-
 - A clean install of this plugin will install version 5
+
+- A clean install will no longer apply the old `hass` settings for you. If you are referencing the path  to `/home/hass` in any of your configuration files, it will need to be changed to `/home/homeassistant` before installing version 5. 
 
 - If you have the `/home/hass` directory please see the wiki page, [What About HASS][what_about_hass], before installing version 5
 
