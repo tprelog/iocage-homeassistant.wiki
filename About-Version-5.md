@@ -10,7 +10,7 @@ This page is here so I can start making notes on things I usually don't mention.
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 [goodbye_freenas]: https://github.com/tprelog/iocage-homeassistant/wiki/Attention-FreeNAS-Users
 
-[what_about_hass]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS
+[no_more_hass]: https://github.com/tprelog/iocage-homeassistant/wiki//No-More-HASS
 
 [install_script]: https://github.com/tprelog/iocage-homeassistant/blob/master/post_install.sh
 [overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
@@ -56,7 +56,7 @@ Really, this is not a big deal as the defaults can be overridden or explicitly s
 
 - A clean install will no longer apply the old `hass` settings for you. If you are referencing the path  to `/home/hass` in any of your configuration files, it will need to be changed to `/home/homeassistant` before installing version 5. 
 
-- If you have the `/home/hass` directory please see the wiki page, [What About HASS][what_about_hass], before installing version 5
+- If you have the `/home/hass` directory please see the wiki page, [No More HASS][no_more_hass], before installing version 5
 
 - Version 4 can still be installed from the TrueNAS console, however it is no longer being maintained, instruction for reinstalling this version will only be provided by request _and I'm still gonna try to talk you out it!_
 
