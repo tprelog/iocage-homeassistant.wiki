@@ -1,16 +1,30 @@
 [FreeNAS_Alert]: https://github.com/tprelog/iocage-homeassistant/wiki/Attention-FreeNAS-Users
 [version_5]: https://github.com/tprelog/iocage-homeassistant/wiki/About-Version-5
+[external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
+[install_script]: https://github.com/tprelog/iocage-homeassistant/blob/master/post_install.sh
+[overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
 
 *always under construction*
 
-[**Version 5 WIP**][version_5]
+:warning: **Attention FreeNAS users**
+- [Support for this plugin on FreeNAS, has been depreciated!][FreeNAS_Alert]
+
+## [**Version 5 WIP**][version_5]
 
 :information_source: Let me get straight to the point, I'm just a regular user who has been running Home Assistant Core on my <s>FreeNAS</s> TrueNAS server since 2017. The information shared here outlines some *basic examples* of what I have learned through experience over that time. To be clear, *I am not an expert to any of this!* When I say "learned through experience", I mean figuring it out as I go, usually with *a lot* of trail and error :smile:
 
 This wiki is intended to provide some additional information related to the setup and running of the Home Assistant Core, community plugin on <s>FreeNAS</s> TrueNAS CORE. This is not an in depth guide or replacement for any official documentation. I only intend to outline a basic setup in order to help new users get started. Hopefully, this will also provide enough information for an experienced user to further configure this plugin to fit their needs.
 
-:warning: **Attention FreeNAS users**
-- [Support for this plugin on FreeNAS, has been depreciated!][FreeNAS_Alert]
+**First, let me briefly say what this Plugin is**
+
+This plugin provides a scripted installation method to install Home Assistant Core. Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation. **Updates for this plugin, refer to the [installation script][install_script] and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task. The console menu is provided in the [overlay][overlay] and is an example of something that could be updated in a plugin update. _This plugin does not provide a fully managed system like Home Assistant OS or the Supervisor._
+
+_You are still in control and there will be occasions that require manual intervention._
+
+### Wiki Topics
+
+- [Moving configuration to a separate dataset][external_dataset]
+
 
 ## Home Assistant Community
 - [Home Assistant Core -- <s>FreeNAS</s> TrueNAS Core Community Plugin][ha_113qs]
