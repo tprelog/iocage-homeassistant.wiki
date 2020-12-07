@@ -1,6 +1,16 @@
-:warning: I'm working on [an update to this plugin](https://github.com/tprelog/iocage-homeassistant/wiki/temp_version_5) and _I will be strongly recommending a fresh install of this plugin when it's complete_. You can get ready now by [moving your configuration to an external dataset.](https://github.com/tprelog/iocage-homeassistant/wiki/temp_external_dataset)
+
+### [Plugin Version 5](https://github.com/tprelog/iocage-homeassistant/wiki/About-Version-5) is now available on TrueNAS Core
+
+**_A fresh install is required in order to upgrade_.**
+
+ - Please review [What About HASS](https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS) for breaking changes
+
+
+---
 
 ## From FreeNAS to TrueNAS Core - Upgrading Home Assistant Core
+
+If you'd rather not re-install at this time, I've started this wiki page to help get your existing plugin working again on TrueNAS Core. Following these steps, you will remain on plugin version 4. A fresh install is required to upgrade your plugin version 5.
 
 After upgrading your server to TrueNAS Core, plugins can be updated to current release using the TrueNAS console.
 
