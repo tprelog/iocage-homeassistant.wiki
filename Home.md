@@ -7,7 +7,7 @@
 *always under construction*
 
 :warning: **Attention FreeNAS users**
-- [Support for this plugin on FreeNAS, has been depreciated!][FreeNAS_Alert]
+- [Support for this plugin on FreeNAS has depreciated!][FreeNAS_Alert]
 
 ## [**Version 5 WIP**][version_5]
 
