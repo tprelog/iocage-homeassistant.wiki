@@ -108,10 +108,12 @@ iocage start $JAIL
 
 #### Using the TrueNAS UI
 
-Mount the dataset with your configuration, to the empty `/home/homeassistant` directory you created inside the jail. Then start the jail.
+Mount the dataset with your configuration, to the empty `/home/homeassistant` directory you created inside the jail.
 
 [mount_point_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_7-mount_point.png
 [[[img/v5_7-mount_point.png]]][mount_point_raw]
+
+Finally, start the jail.
 
 TrueNAS Docs: [Additional Storage](https://www.truenas.com/docs/hub/tasks/advanced/jails/#additional-storage)
 
