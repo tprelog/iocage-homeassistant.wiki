@@ -1,15 +1,9 @@
-**:warning: Version 5 - WIP - Details on this page are incomplete!**
+**:warning: Version 5 - WIP - Details on this page may be incomplete!**
 
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
 
 ---
 <!-- markdownlint-disable MD001 -->
-
-
-## TODO: what_about_hass
-  - from hass to homeassistant
-  - before installing version 5
-  - what to change and where to look
 
 # What's changed
 
@@ -32,9 +26,13 @@ With long term use, things in this plugin have changed several times. For exampl
 
 |   CONFIGURATION<br>DIRECTORY  |       OLD VALUE       |        NEW VALUE       |                              ADDITIONAL<br>NOTES                             | HOW TO<br>RESOLVE |
 |:-----------------------------:|:---------------------:|:----------------------:|:----------------------------------------------------------------------------:|:-----------------:|
-|     Home Assistant<br>Core    | `$HOME/homeassistant` |  `$HOME/homeassistant` | Only the `$HOME` directory has changed as result of switching the `$USER` |       [LINK]      |
-| Configurator<br>(File Editor) |  `$HOME/configurator` |  `$HOME/configurator`  |            The configuration file was<br>renamed to `config.json`            |       [LINK]      |
-|   Appdaemon /<br>HADashboard  |   `$HOME/appdaemon/conf`   | `$HOME/appdaemon` |            The configuration is no longer<br>in a nested directory           |       [LINK]      |
+|     Home Assistant<br>Core    | `$HOME/homeassistant` |  `$HOME/homeassistant` | Only the `$HOME` directory has changed as result of switching the `$USER` |      see below      |
+| Configurator<br>(File Editor) |  `$HOME/configurator` |  `$HOME/configurator`  |            The configuration file was<br>renamed to `config.json`            |       see below      |
+|   Appdaemon /<br>HADashboard  |   `$HOME/appdaemon/conf`   | `$HOME/appdaemon` |            The configuration is no longer<br>in a nested directory           |       see below      |
+
+[LINK1]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS#home-assistant-core
+[LINK2]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS#configurator-file-editor
+[LINK3]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS#appdaemon--hadashboard
 
 ---
 
