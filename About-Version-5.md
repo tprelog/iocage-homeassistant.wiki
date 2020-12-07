@@ -9,8 +9,11 @@ This page is here so I can start making notes on things I usually don't mention.
 [kiss]: https://en.wikipedia.org/wiki/KISS_principle
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 [goodbye_freenas]: https://github.com/tprelog/iocage-homeassistant/wiki/Attention-FreeNAS-Users
+
 [what_about_hass]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS
+
 [install_script]: https://github.com/tprelog/iocage-homeassistant/blob/master/post_install.sh
+[overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
 
 # VERSION 5
 
@@ -30,7 +33,6 @@ _**Version 5 is a fresh start**_ and will no longer account for the past years o
 Rather than continue to account for various changes that occurred on FreeNAS, _I will strongly recommend a fresh install of this plugin for everyone who is upgrading from FreeNAS_. Behind the scenes, I have removed several hundred lines of code, [further simplifying][kiss] what this plugin trying to accomplish!
 
 
-[overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
 
 ## Possible Breaking Changes
 
