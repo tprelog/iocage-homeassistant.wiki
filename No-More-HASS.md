@@ -26,7 +26,25 @@ If you have not already done so, I suggest moving your configuration to an exter
 You'll need a fresh install of the plugin to go along with changes. Having your configuration on an external dataset will will make it easier to restore (and it will be forever safely separated from the jail!)
 
 1. Follow the steps on this page to create an external dataset.
-  - When you get the step for copying the existing config come back here.
+
+When you get the step for copying the existing config come back here.
+
+Copy existing configuration
+
+From the TrueNAS console, copy the *contents* of the jail's existing `/home/hass/` directory to the new dataset.
+
+- This is likely the most tricky part
+
+The full path to the existing `homeassistant` directory will vary depending on your setup.
+
+- Replace `$ZPOOL` with the name of the zpool where iocage has been activated
+- Replace `$JAIL` with the name of your Home Assistant jail
+- Note, this is the only time on this page, paths *should include* a trailing forward slash (`/`) at the end
+
+```bash
+cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/hass/ /mnt/path/to/dataset/
+```
+
 
 
 
@@ -111,6 +129,6 @@ sysrc appdaemon_config_dir="/home/hass/appdaemon/conf"
 
 One last thing... If there is a `.cache` directory, you should always delete it before attaching your dataset to a new jail.
 
-That should be it for the changes. Hopefully that wasn't too bad.
+Hopefully that wasn't too bad.
 
-Using a fresh install of this plugin, head back over the page for the external dataset and following the final instructions for [adding an external dataset to your jail][add_mountpoint]
+Now, using _a fresh install of this plugin_, head back over the page for the external dataset and following the final instructions for [adding a mount point to your jail][add_mountpoint]
