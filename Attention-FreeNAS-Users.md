@@ -8,7 +8,7 @@
 
 - [So Long, and Thanks For All the Fish](https://en.wikipedia.org/wiki/So_Long,_and_Thanks_for_All_the_Fish)
 
-The FreeBSD 11.3-RELEASE past it's EOL in October 2020. This began causing various issues for *this plugin on FreeNAS* , that seem beyond my control. To my understanding, as packages in the FreeBSD repository have been updated, some are no longer compatible with the 11.3-RELEASE.
+The FreeBSD 11.3-RELEASE past it's EOL in October 2020. This began causing various issues for *this plugin on FreeNAS* that seem beyond my control. To my understanding, as packages in the FreeBSD repository have been updated, some are no longer compatible with the 11.3-RELEASE.
 
 ***I am not able to support using this plugin with the expired 11.3-RELEASE base.***
 
