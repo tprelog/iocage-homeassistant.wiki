@@ -67,9 +67,9 @@ Next, [create a SMB share for the external dataset][smb_share]
 
 Now you can use the SMB share to correct the breaking changes while waiting for the plugin to reinstall. Nice!
 
----
+If you have not already done so, I suggest moving your configuration to an external dataset and creating a smb share _before you continue._
 
-If you have not already done so, I suggest moving your configuration to an external dataset and creating a smb share _before you continue here._
+---
 
 ### Home Assistant Core
 
