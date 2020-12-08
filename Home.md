@@ -15,6 +15,7 @@
 :warning: **Attention FreeNAS users**
 
 - [Support for this plugin on FreeNAS has depreciated!][FreeNAS_Alert]
+- [No More HASS. Breaking Changes in Version 5][no_more_hass]
 
 # [**Plugin Version 5**][version_5]
 
