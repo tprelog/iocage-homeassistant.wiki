@@ -44,7 +44,7 @@ The easiest way to know for sure is to check in Home Assistant. On the :gear: Co
 ## Suggested steps to upgrade
 
 If you have not already done so, I suggest moving your configuration to an external dataset and creating a smb share _before you begin here._
-You'll need a fresh install of the plugin to go along with these changes. Having your configuration on an external dataset will will make it easier to restore, now and forever more!
+You'll need a fresh install of the plugin to go along with these changes. Having your configuration on an external dataset will make it easier to restore, now and forever more!
 
 Begin by following this [guide to create the external dataset][external_dataset]
 

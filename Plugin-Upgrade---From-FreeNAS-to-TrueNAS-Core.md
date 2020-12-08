@@ -12,9 +12,9 @@
 
 ---
 
-## From FreeNAS to TrueNAS Core - Upgrading Home Assistant Core
+## From FreeNAS to TrueNAS Core - Attempting to Upgrade
 
-If you'd rather not re-install at this time, I've started this wiki page to help get your existing plugin working again on TrueNAS Core. _Following these steps, you will remain on plugin version 4. A fresh install is required to upgrade your plugin version 5._
+If you'd rather not re-install at this time, I've started this wiki page to help get your existing plugin working again on TrueNAS Core. _Following these steps, you will remain on plugin version 4. A fresh install will still be required to upgrade your plugin to version 5._ IMO, your time will be better spent if you just install version 5 now.
 
 After upgrading your server to TrueNAS Core, plugins can be updated to current release using the TrueNAS console.
 
