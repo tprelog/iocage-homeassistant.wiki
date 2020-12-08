@@ -13,8 +13,10 @@
 
 [About version 5][version_5]
 
-[Attention FreeNAS Users][FreeNAS_Alert]  
 [No More HASS - V5 Breaking Changes][no_more_hass]  
 
+[Attention FreeNAS Users][FreeNAS_Alert]  
+
 [Move to External dataset][external_dataset]  
+
 [Access using SMB Share][smb_share]  
