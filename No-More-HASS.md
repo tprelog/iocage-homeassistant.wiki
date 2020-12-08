@@ -8,7 +8,6 @@
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
 
 ---
-<!-- markdownlint-disable MD001 -->
 
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
 [add_mountpoint]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset#adding-a-mount-point
@@ -22,7 +21,7 @@ With long term use, things in this plugin have changed several times. For exampl
 - User name switched from `hass` to `homeassistant`
 - Prefix to Python Virtualenv changed to `/user/local/share/`
 
-The easiest way to know for sure is to check in Home Assistant. On the :gear: Configuration -> Info page, you can see the path to the configuration directory. If the path is `/home/hass/homeassistant`, then this page applies to you!
+The easiest way to know for sure is to check in Home Assistant. On the :gear: Configuration -> Info page you can see the path to the configuration directory. If the path is `/home/hass/homeassistant`, then this page applies to you!
 
 [add_img_here]
 
