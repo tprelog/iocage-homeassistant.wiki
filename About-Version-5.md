@@ -27,7 +27,7 @@ This page is here so I can start making notes on things I usually don't mention.
 
 [**Support for this plugin on FreeNAS has been deprecated!**][goodbye_freenas]
 
-_**Version 5 is a fresh start**_ and will no longer account for the past years of changes that occurred during the life of this plugin _on FreeNAS._ There will be focus on [moving the configuration directories to an external dataset][external_dataset], safely separated from the jail. This will allow for the plugin to be destroyed and recreated at any time. If configured, you will retain [access to the configuration using a SMB share][smb_share], even when the jail is destroyed! Configuration can be restored by [adding a mountpoint for the dataset to a new jail][add_mountpoint].
+_**Version 5 is a fresh start**_ and will no longer account for the past years of changes that occurred during the life of this plugin _on FreeNAS._ There will be focus on [moving the configuration directories to an external dataset][external_dataset], safely separated from the jail. This will allow for the plugin to be destroyed and recreated at any time. If configured, you will retain [access to the configuration using a SMB share][smb_share], even when the jail is destroyed! Configuration can be restored by [adding a mount-point to a new jail][add_mountpoint].
 
 ## Focused, Refactored and [KISS][kiss]
 
