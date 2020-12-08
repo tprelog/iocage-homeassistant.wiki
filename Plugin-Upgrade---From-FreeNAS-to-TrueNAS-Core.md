@@ -8,7 +8,7 @@
 
 **_A fresh install is required in order to upgrade_.**
 
-- Please review [No More HASS](https://github.com/tprelog/iocage-homeassistant/wiki/No-More-HASS) for breaking changes
+- Please review [No More HASS](https://github.com/tprelog/iocage-homeassistant/wiki/No-More-HASS) for breaking changes and a suggested upgrade path
 
 ---
 
