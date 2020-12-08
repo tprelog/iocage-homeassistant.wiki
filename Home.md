@@ -18,7 +18,7 @@
 :warning: **Attention FreeNAS users**
 
 - [Support for this plugin on FreeNAS has depreciated!][FreeNAS_Alert]
-- [No More HASS. Breaking Changes in Version 5][no_more_hass]
+- [No More HASS - See breaking changes in version 5][no_more_hass]
 
 # [**Plugin Version 5**][version_5]
 
@@ -41,7 +41,7 @@ This plugin provides a [scripted installation method to install Home Assistant C
 ## Wiki Pages
 
 - [About Version 5][version_5]
-- [No More HASS. Breaking Changes in Version 5][no_more_hass]
+- [No More HASS - Breaking Changes in Version 5][no_more_hass]
 - [Moving Configuration to External Dataset][external_dataset]
 - [Access Configuration Using a SMB Share][smb_share]
 
