@@ -17,6 +17,6 @@
 
 [Attention FreeNAS Users][FreeNAS_Alert]  
 
-[Move Config to External dataset][external_dataset]  
+[Move Config to an External dataset][external_dataset]  
 
-[Access Config using SMB Share][smb_share]  
+[Access Config using a SMB Share][smb_share]  
