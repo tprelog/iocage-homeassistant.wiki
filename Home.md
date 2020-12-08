@@ -42,7 +42,7 @@ This plugin provides a [scripted installation method to install Home Assistant C
 
 - [About Version 5][version_5]
 - [No More HASS - Breaking Changes in Version 5][no_more_hass]
-- [Moving Configuration to External Dataset][external_dataset]
+- [Moving Configuration to an External Dataset][external_dataset]
 - [Access Configuration Using a SMB Share][smb_share]
 
 ## Home Assistant Community
