@@ -2,7 +2,7 @@
 <!-- markdownlint-disable MD036 -->
 <!-- markdownlint-disable MD041 -->
 
-:warning: **Version 5 - WIP - Details on this page are incomplete!**
+:warning: **Version 5 - WIP - Details on this may be incomplete!**
 
 This page is here so I can start making notes on things I usually don't mention.
 
