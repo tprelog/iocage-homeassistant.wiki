@@ -5,10 +5,13 @@
 
 [FreeNAS_Alert]: https://github.com/tprelog/iocage-homeassistant/wiki/Attention-FreeNAS-Users
 [version_5]: https://github.com/tprelog/iocage-homeassistant/wiki/About-Version-5
+[no_more_hass]: https://github.com/tprelog/iocage-homeassistant/wiki/No-More-HASS
+
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
+[smb_share]: https://github.com/tprelog/iocage-homeassistant/wiki/smb_share
+
 [install_script]: https://github.com/tprelog/iocage-homeassistant/blob/master/post_install.sh
 [overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
-[no_more_hass]: https://github.com/tprelog/iocage-homeassistant/wiki/No-More-HASS
 
 *always under construction*
 
@@ -38,8 +41,9 @@ This plugin provides a [scripted installation method to install Home Assistant C
 ## Wiki Pages
 
 - [About Version 5][version_5]
-- [Moving Configuration to an  External Dataset][external_dataset]
 - [No More HASS. Breaking Changes in Version 5][no_more_hass]
+- [Moving Configuration to an  External Dataset][external_dataset]
+- [Access config using a SMB share][smb_share]
 
 ## Home Assistant Community
 
