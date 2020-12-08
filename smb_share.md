@@ -10,6 +10,8 @@
 
 ---
 
+[external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
+
 ***SMB shares can be connected to any major operating systems including Windows, MacOS, and Linux.***
 
 SMB (also known as CIFS) is the native file sharing system in Windows. SMB shares will appear by default in the Navigation Pane of Windows File Explorer.
@@ -26,8 +28,6 @@ The write list parameter overrides other Samba permissions to grant write access
 
 The create mask and directory mask are used to help define the permissions that will be assigned to a file or directory at the time it is created. Setting these will ensure that new files and folder are created with the correct permissions for this setup.
 
-:information_source: You can set the `umask` used by the Home Assistant Core service using `sysrc`. The value set by this plugin is `umask=002`. This means any files or folders created by Home Assistant, will have permission set to correspond with the auxiliary parameters I have suggested here.
-
 ```bash
 # Users in this group will have write access
 write list = @homeassistant
@@ -42,10 +42,12 @@ create mask = 0664
 directory mask = 0775
 ```
 
-After creating or editing the SMB share, you will be asked if you want to configure ACLs. _For this basic approach, we do need to configure ACL permissions._
-
 [create_share_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_5-create_share.png
 [[[img/v5_5-create_share.png]]][create_share_raw]
+
+:information_source: You can set the `umask` used by the Home Assistant Core service using `sysrc`. During the plugin's installation, I have set the service to run with `umask=002`. This means any files or folders created by Home Assistant, will have permission set to correspond with the auxiliary parameters I have suggested above.
+
+After creating or editing the SMB share, you will be asked if you want to configure ACLs. _For this basic approach, we do need to configure ACL permissions._
 
 ***Always press CANCEL when asked to configure ACLs for this share.***
 

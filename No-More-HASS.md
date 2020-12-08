@@ -11,6 +11,7 @@
 
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
 [add_mountpoint]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset#adding-a-mount-point
+[smb_share]: https://github.com/tprelog/iocage-homeassistant/wiki/smb_share
 
 # What's changed
 
@@ -63,7 +64,7 @@ The full path to the existing `hass` directory will vary depending on your setup
 cp -a /mnt/$ZPOOL/iocage/jails/$JAIL/root/home/hass/ /mnt/path/to/dataset/
 ```
 
-Next, create a SMB share for the external dataset [link]
+Next, [create a SMB share for the external dataset][smb_share]
 
 Now you can use the SMB share to correct the breaking changes while waiting for the plugin to reinstall. Nice!
 
