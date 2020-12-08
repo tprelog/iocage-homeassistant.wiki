@@ -26,8 +26,25 @@ The easiest way to know for sure is to check in Home Assistant. On the :gear: Co
 
 [add_img_here]
 
+## Change of User Name
+
+| **CHANGED** | **OLD VALUE** |     **NEW VALUE**     |
+|:-----------:|:-------------:|:---------------------:|
+| **`$USER`** |     `hass`    |    `homeassistant`    |
+| **`$HOME`** |  `/home/hass` | `/home/homeassistant` |
+
+### Changes to Configuration
+
+|   CONFIGURATION<br>DIRECTORY  |       OLD VALUE       |        NEW VALUE       |                              ADDITIONAL<br>NOTES                             | HOW TO<br>RESOLVE |
+|:-----------------------------:|:---------------------:|:----------------------:|:----------------------------------------------------------------------------:|:-----------------:|
+|     Home Assistant<br>Core    | `$HOME/homeassistant` |  `$HOME/homeassistant` |   Only the `$HOME` directory has changed as result of switching the `$USER`  |     see below     |
+| Configurator<br>(File Editor) | `$HOME/configurator`  |  `$HOME/configurator`  |            The configuration file is<br>renamed to `config.json`             |     see below     |
+|   Appdaemon /<br>HADashboard  | `$HOME/appdaemon/conf`|   `$HOME/appdaemon`    |            The configuration is no longer<br>in a nested directory           |     see below     |
+
+## Suggested steps to upgrade
+
 If you have not already done so, I suggest moving your configuration to an external dataset and creating a smb share _before you begin here._
-You'll need a fresh install of the plugin to go along with changes. Having your configuration on an external dataset will will make it easier to restore (and it will be forever safely separated from the jail!)
+You'll need a fresh install of the plugin to go along with these changes. Having your configuration on an external dataset will will make it easier to restore, now and forever more!
 
 Begin by following this [guide to create the external dataset][external_dataset]
 
@@ -51,28 +68,9 @@ Next, create a SMB share for the external dataset [link]
 
 Now you can use the SMB share to correct the breaking changes while waiting for the plugin to reinstall. Nice!
 
-## Change of User Name
-
-| **CHANGED** | **OLD VALUE** |     **NEW VALUE**     |
-|:-----------:|:-------------:|:---------------------:|
-| **`$USER`** |     `hass`    |    `homeassistant`    |
-| **`$HOME`** |  `/home/hass` | `/home/homeassistant` |
-
-### Changes to Configuration
-
-|   CONFIGURATION<br>DIRECTORY  |       OLD VALUE       |        NEW VALUE       |                              ADDITIONAL<br>NOTES                             | HOW TO<br>RESOLVE |
-|:-----------------------------:|:---------------------:|:----------------------:|:----------------------------------------------------------------------------:|:-----------------:|
-|     Home Assistant<br>Core    | `$HOME/homeassistant` |  `$HOME/homeassistant` | Only the `$HOME` directory has changed as result of switching the `$USER` |      see below      |
-| Configurator<br>(File Editor) |  `$HOME/configurator` |  `$HOME/configurator`  |            The configuration file was<br>renamed to `config.json`            |       see below      |
-|   Appdaemon /<br>HADashboard  |   `$HOME/appdaemon/conf`   | `$HOME/appdaemon` |            The configuration is no longer<br>in a nested directory           |       see below      |
-
-[LINK1]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS#home-assistant-core
-[LINK2]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS#configurator-file-editor
-[LINK3]: https://github.com/tprelog/iocage-homeassistant/wiki/What-About-HASS#appdaemon--hadashboard
-
 ---
 
-#### Home Assistant Core
+### Home Assistant Core
 
 This should not affect the function of Home Assistant Core directly. However, it is possible this change could affect certain integrations. For example if you are using a shell script, the path to the script may have changed.
 
@@ -89,7 +87,7 @@ sysrc homeassistant_config_dir="/home/hass/homeassistant"
 
 ---
 
-#### Configurator (File Editor)
+### Configurator (File Editor)
 
 The configuration file for the configurator was renamed to `config.json`. The `.json` extension was added simply to provide syntax highlighting when viewing in a capable editor.
 
@@ -106,7 +104,7 @@ sysrc configurator_config="/home/hass/configurator/configurator.conf"
 
 ---
 
-#### AppDaemon / HaDashboard
+### AppDaemon / HaDashboard
 
 The nested `appdaemon/conf` configuration directory for AppDaemon has been removed.
 
@@ -127,4 +125,4 @@ One last thing... If there is a `.cache` directory, you should always delete it 
 
 Hopefully that wasn't too bad.
 
-Now, using _a fresh install of this plugin_, head back over the page for the external dataset and following the final instructions for [adding a mount point to your jail][add_mountpoint]
+Now, using _a fresh install of this plugin_, head back over the page for the external dataset and follow the final instructions for [adding a mount point to your jail][add_mountpoint]
