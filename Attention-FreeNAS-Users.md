@@ -1,10 +1,14 @@
+<!-- markdownlint-disable MD001 -->
+<!-- markdownlint-disable MD036 -->
+<!-- markdownlint-disable MD041 -->
+
 :warning:  **Attention FreeNAS users**
 
-## Support for this plugin on FreeNAS has depreciated :warning:
+## Support for this plugin on FreeNAS has depreciated
 
 - [So Long, and Thanks For All the Fish](https://en.wikipedia.org/wiki/So_Long,_and_Thanks_for_All_the_Fish)
 
-The FreeBSD 11.3-RELEASE past it's EOL in October 2020. This began causing various issues for *this plugin on FreeNAS* , that seem beyond my control. To my understanding, as packages in the FreeBSD repos have been updated, some are no longer compatible with the 11.3-RELEASE.
+The FreeBSD 11.3-RELEASE past it's EOL in October 2020. This began causing various issues for *this plugin on FreeNAS* , that seem beyond my control. To my understanding, as packages in the FreeBSD repository have been updated, some are no longer compatible with the 11.3-RELEASE.
 
 ***I am not able to support using this plugin with the expired 11.3-RELEASE base.***
 
@@ -23,9 +27,8 @@ There are several people who have opted for upgrading to TrueNAS Core. So far, a
 
 **_A fresh install is required in order to upgrade_.**
 
- - Please review [No More HASS](https://github.com/tprelog/iocage-homeassistant/wiki/No-More-HASS) for breaking changes
+- Please review [No More HASS](https://github.com/tprelog/iocage-homeassistant/wiki/No-More-HASS) for breaking changes and a suggested upgrade path
 
-If you'd rather not re-install at this time, I've started a wiki page to help get your existing plugin working again on TrueNAS Core.
+If you'd rather not re-install at this time, I've also started a wiki page to help get your existing plugin working again on TrueNAS Core.
 
 - [Plugin Upgrade from FreeNAS to TrueNAS Core](https://github.com/tprelog/iocage-homeassistant/wiki/Plugin-Upgrade---From-FreeNAS-to-TrueNAS-Core)
-

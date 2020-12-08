@@ -1,18 +1,20 @@
+<!-- markdownlint-disable MD001 -->
+<!-- markdownlint-disable MD041 -->
+
 **:warning: Version 5 - WIP - Details on this page may be incomplete!**
 
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
 
 ---
-<!-- markdownlint-disable MD001 -->
-
 
 ## TODO: external_dataset
-  - fixing permissions
-  - what about hass
+
+- fixing permissions
+- what about hass
 
 # Create an external dataset for configuration
 
-The goal of this page is to offer a basic and relatively easy approach for moving the configuration to an external dataset. 
+The goal of this page is to offer a basic and relatively easy approach for moving the configuration to an external dataset.
 
 Once you have successfully completed the entire setup outlined on this page, you will have moved your configuration directories for the Home Assistant Core plugin, to an external dataset. Your configuration files will be safely separated from the jail! Most import, having a separate dataset allows for the plugin to be destroyed and recreated at any time. If configured, you will retain access to the configuration using a SMB share, even when the jail is destroyed!
 
@@ -127,7 +129,7 @@ Generally speaking, resetting the permissions should be safe for everyone, howev
 
 If you do not know what these commands are for, you should skip this section unless otherwise told.
 
-*For reference only*
+#### *For reference only*
 
 ```bash
 chown -R homeassistant:homeassistant /mnt/path/to/dataset

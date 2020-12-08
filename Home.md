@@ -1,3 +1,8 @@
+<!-- markdownlint-disable MD001 -->
+<!-- markdownlint-disable MD033 -->
+<!-- markdownlint-disable MD036 -->
+<!-- markdownlint-disable MD041 -->
+
 [FreeNAS_Alert]: https://github.com/tprelog/iocage-homeassistant/wiki/Attention-FreeNAS-Users
 [version_5]: https://github.com/tprelog/iocage-homeassistant/wiki/About-Version-5
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
@@ -8,6 +13,7 @@
 *always under construction*
 
 :warning: **Attention FreeNAS users**
+
 - [Support for this plugin on FreeNAS has depreciated!][FreeNAS_Alert]
 
 # [**Plugin Version 5**][version_5]
@@ -18,7 +24,7 @@ This wiki is intended to provide some additional information related to the setu
 
 **First, let me briefly say what this plugin provides**
 
-This plugin provides a [scripted installation method to install Home Assistant Core][core_adr]. _This is consider an advanced installation method and using this plugin is not an exception._ Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation. **Updates for this plugin, refer to the [installation script][install_script] and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task.
+This plugin provides a [scripted installation method to install Home Assistant Core][core_adr]. _This is considered an advanced installation method and using this plugin is not an exception._ Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation. **Updates for this plugin, refer to the [installation script][install_script] and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task.
 
 :information_source: **A simple console menu is provided to help with *basic tasks***
 
@@ -32,10 +38,10 @@ This plugin provides a [scripted installation method to install Home Assistant C
 
 - [About Version 5][version_5]
 - [Moving Configuration to an  External Dataset][external_dataset]
-- [No More HASS. Breaking Changes in Version 5][no_more_hass] 
-
+- [No More HASS. Breaking Changes in Version 5][no_more_hass]
 
 ## Home Assistant Community
+
 - [Home Assistant Core -- <s>FreeNAS</s> TrueNAS Core Community Plugin][ha_113qs]
 - [My (outdated) Quick Start for Home Assistant Core on FreeNAS 11.2][ha_112qs]
 

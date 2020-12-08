@@ -1,3 +1,8 @@
+<!-- markdownlint-disable MD001 -->
+<!-- markdownlint-disable MD033 -->
+<!-- markdownlint-disable MD036 -->
+<!-- markdownlint-disable MD041 -->
+
 **:warning: Version 5 - WIP - Details on this page may be incomplete!**
 
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
@@ -7,7 +12,6 @@
 
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
 [add_mountpoint]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset#adding-a-mount-point
-
 
 # What's changed
 
@@ -54,7 +58,6 @@ Now you can use the SMB share to correct the breaking changes while waiting for 
 | **`$USER`** |     `hass`    |    `homeassistant`    |
 | **`$HOME`** |  `/home/hass` | `/home/homeassistant` |
 
-
 ### Changes to Configuration
 
 |   CONFIGURATION<br>DIRECTORY  |       OLD VALUE       |        NEW VALUE       |                              ADDITIONAL<br>NOTES                             | HOW TO<br>RESOLVE |
@@ -80,7 +83,7 @@ The path to the Home Assistant configuration directory can be overridden using `
 - _This is not recommended_ and will not be supported
 - To manually restore the previous `hass` settings
 
-```
+```text
 sysrc homeassistant_config_dir="/home/hass/homeassistant"
 ```
 
@@ -97,7 +100,7 @@ The path to the Configurator configuration file can be overridden using `sysrc`
 - _This is not recommended_ and will not be supported
 - To manually restore the previous `hass` settings
 
-```
+```text
 sysrc configurator_config="/home/hass/configurator/configurator.conf"
 ```
 
@@ -114,7 +117,7 @@ The path to the AppDaemon configuration directory can be overridden using `sysrc
 - _This is not recommended_ and will not be supported
 - To manually restore the previous `hass` settings
 
-```
+```text
 sysrc appdaemon_config_dir="/home/hass/appdaemon/conf"
 ```
 
