@@ -70,7 +70,7 @@ TrueNAS Docs: [Managing Access Control List](https://www.truenas.com/docs/hub/ta
 
 **option 1 (recommended)**
 
-Add to your own existing user account that is used for accessing SMB shares to the `homeassistant` group [you should have created on TrueNAS.][add_group]
+Add to your own existing user account that is used for accessing SMB shares to the `homeassistant` group [you should have created on TrueNAS.][add_group] Any user that is added to this group on TrueNAS will have RW access this SMB Share.
 
 [v5_smb_option_1]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_smb_option_1.png
 [[[img/v5_smb_option_1.png]]][v5_smb_option_1]
@@ -79,7 +79,7 @@ TrueNAS Docs: [Managing Groups](https://www.truenas.com/docs/hub/tasks/administr
 
 **option 2**
 
-Change Disable Password to No and check the box to enable Samba Authentication for the `homeassistant` user [you should have created on TrueNAS.][add_user] _Make sure to set a password after you enable login!_ You will need to connect as this user with the password you are setting here, when you need RW access to the SMB share.
+Change Disable Password to No and check the box to enable Samba Authentication for the `homeassistant` user [you should have created on TrueNAS.][add_user] _Make sure to set a password after you enable login!_ You will need to connect as this user with the password you are setting here, when you need RW access to this SMB share.
 
 [v5_smb_option_2]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_smb_option_2.png
 [[[img/v5_smb_option_2.png]]][v5_smb_option_2]
