@@ -1,4 +1,4 @@
-:see_no_evil: **Don't look here -- This page is temporary** :warning:
+This page is temporary** :warning:
 
 **version 5** in progress... this page is here so I can start making notes on things I usually don't mention.
 - If you care, feel free to open an issue with any feed back, suggestions or questions.
@@ -19,7 +19,7 @@ _You are still in control and there will be occasions that require manual interv
 ## A plugin is still a jail
 
 - TO DO: Find and link something explaining the general difference
-
+- https://www.truenas.com/community/threads/iocage-jail-type-base-jail-vs-clone-which-to-choose.82639/post-571999
 
 ### This is very simple
 
