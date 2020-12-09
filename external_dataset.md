@@ -7,6 +7,8 @@
 
 ---
 
+[smb_share]: https://github.com/tprelog/iocage-homeassistant/wiki/smb_share
+
 ## TODO: external_dataset
 
 - fixing permissions
