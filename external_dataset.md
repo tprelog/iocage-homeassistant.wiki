@@ -16,7 +16,7 @@
 
 The goal of this page is to offer a basic and relatively easy approach for moving the configuration to an external dataset.
 
-Once you have successfully completed the entire setup outlined on this page, you will have moved your configuration directories for the Home Assistant Core plugin, to an external dataset. Your configuration files will be safely separated from the jail! Most import, having a separate dataset allows for the plugin to be destroyed and recreated at any time. If configured, you will retain access to the configuration using a SMB share, even when the jail is destroyed!
+Once you have successfully completed the entire setup outlined on this page, you will have moved your configuration directories for the Home Assistant Core plugin, to an external dataset. Your configuration files will be safely separated from the jail! Most import, having a separate dataset allows for the plugin to be destroyed and recreated at any time. If configured, you will retain [access to the configuration using a SMB share][smb_share], even when the jail is destroyed!
 
 Configuration can be restored by simply adding the dataset to a new jail.
 
@@ -52,7 +52,7 @@ Create a new dataset to store the jail's configuration directories.
 
 Here, I have named the dataset `homeassistant`, matching the name of the directory where it will be mounted inside the jail, but the name of this dataset does not matter.
 
-_It is important,_ this dataset should be created using a *generic share type* as shown in the screen shot. Other setting were left at the default values.
+_It is important,_ this dataset should be created with the Share Type set to Generic, as shown in the screen shot. Other setting were left at the default values.
 
 [create_dataset_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_3-create_dataset.png
 [[[img/v5_3-create_dataset.png]]][create_dataset_raw]
