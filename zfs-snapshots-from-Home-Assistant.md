@@ -1,8 +1,18 @@
+
+[truenas_api]: https://www.truenas.com/docs/hub/additional-topics/api/rest_api/
+[rest_command]: https://www.home-assistant.io/integrations/rest_command/
+
 # Taking ZFS Snapshots from Home Assistant
 
-## Your settings
+This can be easily accomplished by using the [TrueNAS V2 REST API][truenas_api] and the [rest_command][rest_command] integration in Home Assistant. I'm not trying to schedule all my dataset snapshots from Home Assistant, but I find it's helpful for a few. For example, I like to take snapshots of my Home Assistant configuration before I make changes. I find it convenient to trigger that snapshot from Home Assistant.
 
-- add to `homeassistant/secrets.yaml`
+I think it's pretty cool, when I sit down at my computer to make changes in Home Assistant, I say "Hey Google, activate snapshot configuration" and just like that, TrueNAS take a new snapshot of my configuration dataset!
+
+If you're interested, here are some ideas to set that up. 
+
+## Store configuration in your secrets file
+
+- add to your `homeassistant/secrets.yaml`
 
 ```yaml
 ## Configuration for the TrueNAS v2.0 RESTful api
