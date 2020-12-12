@@ -1,4 +1,6 @@
-### Your setting
+# Taking ZFS Snapshots from Home Assistant
+
+## Your settings
 
 - add to `homeassistant/secrets.yaml`
 
@@ -8,7 +10,7 @@ tn_server: http://truenas.local
 tn_bearer_token: Bearer PASTE_YOUR_TRUENAS_API_KEY_HERE
 ```
 
-### Expose the rest_command as a service using this package.yaml file
+## Expose the rest_command as a service using this package.yaml file
 
 - create file `homeassistant/packages/truenas/rest_commands/zfs_snapshot.yaml`
 
@@ -26,8 +28,7 @@ rest_command:
     payload: '{"dataset":"{{ dataset_name }}","name":"{{ snapshot_name }}"}'
 ```
 
-
-### The blueprint to create automations
+## The blueprint to create automations
 
 - create file `homeassistant/blueprints/truenas_api/zfs_snapshots.yaml`
 
@@ -91,3 +92,8 @@ action:
 
 [blueprint_zfs_snapshot_preview_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/blueprint_zfs_snapshot_preview.png
 [[[img/blueprint_zfs_snapshot_preview.png]]][blueprint_zfs_snapshot_preview_raw]
+
+### Blueprint Configured
+
+[blueprint_zfs_snapshot_configured_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/blueprint_zfs_snapshot_configured.png
+[[[img/blueprint_zfs_snapshot_configured.png]]][blueprint_zfs_snapshot_configured_raw]
