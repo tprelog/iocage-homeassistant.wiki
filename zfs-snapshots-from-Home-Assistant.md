@@ -41,13 +41,13 @@ rest_command:
 
 ## The blueprint to create automations
 
-- create file `homeassistant/blueprints/truenas_api/zfs_snapshots.yaml`
+- create file `homeassistant/blueprints/truenas_api/zfs_snapshot.yaml`
 - copy/paste the following (do not edit) to the file you created
 
 ```yaml
 blueprint:
-  name: Automated Daily ZFS Snapshot
-  description: Create a snapshot of zfs dataset at a given time every day.
+  name: Daily ZFS Snapshot
+  description: Creates snapshot of a zfs dataset at a given time every day.
   domain: automation
   input: 
     dataset_name:
