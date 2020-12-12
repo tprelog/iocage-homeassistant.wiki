@@ -13,6 +13,7 @@ tn_bearer_token: Bearer PASTE_YOUR_TRUENAS_API_KEY_HERE
 ## Expose the rest_command as a service using this package.yaml file
 
 - create file `homeassistant/packages/truenas/rest_commands/zfs_snapshot.yaml`
+- copy/paste the following (do not edit) to the file you created
 
 ```yaml
 ## This package.yaml uses the TrueNAS v2.0 RESTful api to create
@@ -31,6 +32,7 @@ rest_command:
 ## The blueprint to create automations
 
 - create file `homeassistant/blueprints/truenas_api/zfs_snapshots.yaml`
+- copy/paste the following (do not edit) to the file you created
 
 ```yaml
 blueprint:
@@ -93,7 +95,7 @@ action:
 [blueprint_zfs_snapshot_preview_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/blueprint_zfs_snapshot_preview.png
 [[[img/blueprint_zfs_snapshot_preview.png]]][blueprint_zfs_snapshot_preview_raw]
 
-### Blueprint Configured
+## Use the Blueprint to configure daily zfs snapshots
 
 [blueprint_zfs_snapshot_configured_raw]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/blueprint_zfs_snapshot_configured.png
 [[[img/blueprint_zfs_snapshot_configured.png]]][blueprint_zfs_snapshot_configured_raw]
