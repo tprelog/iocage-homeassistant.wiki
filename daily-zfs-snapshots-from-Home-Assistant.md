@@ -41,7 +41,7 @@ rest_command:
 
 ## The blueprint to create automations
 
-- create file `homeassistant/blueprints/truenas_api/zfs_snapshot.yaml`
+- create file `homeassistant/blueprints/automation/truenas_api/zfs_snapshot.yaml`
 - copy/paste the following (do not edit) to the file you created
 
 ```yaml
