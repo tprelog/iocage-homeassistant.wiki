@@ -4,11 +4,7 @@
 <!-- markdownlint-disable MD036 -->
 <!-- markdownlint-disable MD041 -->
 
-**:warning: Version 5 - WIP - Details on this page may be incomplete!**
-
-- If you care, feel free to open an issue with any feed back, suggestions or questions.
-
----
+# Adding a Samba Share
 
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
 [add_group]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset#create-the-group
