@@ -30,13 +30,28 @@ This wiki is intended to provide some additional information related to the setu
 
 This plugin provides a scripted installation method to install [Home Assistant Core][core_adr]. _This is considered an advanced installation method and using this plugin is not an exception._ Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation. **Updates for this plugin refer to the [installation script][install_script] and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task.
 
+:warning: **_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor hence addons are not available. You are still in control and there will be occasions that require manual intervention!_**
+
+### This plugin will create an iocage jail for Home Assistant Core
+- Home Assistant Core will be installed using a Python Virtualenv
+- Also includes options to create *separate* Python Virtualenvs for the following
+  - [AppDaemon][AD] -- *includes [HADashboard][HD]*
+  - [Hass Configurator][HC] -- :wrench: **File Editor**
+- A separate directory for each virtualenv ( service ) will be created under `/usr/local/share`
+- The plugin's provided services run as non-root user `homeassistant` with a uid of `8123`
+-  Separate configuration directories for each service are located in `/home/homeassistant`
+
+***This Community Plugin provides [these basic configuration files][config_overlay] to help get started***
+
+
+
 :information_source: **A simple console menu is provided to help with *basic tasks***
 
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 [ha_console_menu]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_ha_console_menu.png
 [[[img/v5_ha_console_menu.png]]][ha_console_menu]
 
-:warning: **_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor and addons are not available. You are still in control and there will be occasions that require manual intervention!_**
+
 
 ## Wiki Pages
 
@@ -58,3 +73,4 @@ This plugin provides a scripted installation method to install [Home Assistant C
 [HC]: https://www.home-assistant.io/docs/ecosystem/hass-configurator/
 [AD]: https://www.home-assistant.io/docs/ecosystem/appdaemon/
 [HD]: https://www.home-assistant.io/docs/ecosystem/hadashboard/
+[config_overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay/usr/local/examples
