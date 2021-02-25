@@ -2,7 +2,7 @@
 
 **:information_source: The TrueNAS CORE Community Plugin includes the [`devfs_ruleset`](https://github.com/ix-plugin-hub/iocage-plugin-index/pull/87/commits/49cad60126a457e1509979b93c12c9a3c85e89be) in plugin manifest.**
 
-- USB device are passed through automagically, when using the TrueNAS CORE Community Plugin :mage:
+- USB device are passed through automagically, when using the community plugin :mage:
 
 ## Z-Wave JS integration
 
