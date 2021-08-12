@@ -20,9 +20,9 @@
 - [Support for this plugin on FreeNAS has depreciated!][FreeNAS_Alert]
 - [No More HASS - See breaking changes in version 5][no_more_hass]
 
-# [**Plugin Version 5**][version_5]
+---
 
-Let me get straight to the point, I'm just a regular user who has been running Home Assistant Core on my <s>FreeNAS</s> TrueNAS server since 2017. The information shared here outlines some *basic examples* of what I have learned through experience over that time. To be clear, *I am not an expert to any of this!* When I say "learned through experience", I mean figuring it out as I go, usually with *a lot* of trail and error :smile:
+Let me get straight to the point, I'm just a regular user who has been running Home Assistant Core on my <s>FreeNAS</s> TrueNAS server since 2017. The information shared here outlines some *basic examples* of what I have learned through experience over that time. To be clear, *I am not an expert to any of this!* When I say "learned through experience", I mean figuring it out as I go, usually with *a lot* of trial and error :smile:
 
 This wiki is intended to provide some additional information related to the setup and running of the Home Assistant Core, community plugin on <s>FreeNAS</s> TrueNAS CORE. This is not an in depth guide or replacement for any official documentation. I only intend to outline a basic setup in order to help new users get started. Hopefully, this will also provide enough information for an experienced user to further configure this plugin to fit their needs.
 
@@ -55,7 +55,6 @@ This plugin provides a scripted installation method to install [Home Assistant C
 
 ## Wiki Pages
 
-- [About Version 5][version_5]
 - [No More HASS - Breaking Changes in Version 5][no_more_hass]
 - [Moving Configuration to an External Dataset][external_dataset]
 - [Access Configuration Using a SMB Share][smb_share]
