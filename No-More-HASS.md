@@ -9,11 +9,11 @@
 
 # What's changed
 
-With long term use, things in this plugin have changed several times. For example, I recently dropped the old `hass` username and refactored the installation, [based on the manual guide for FreeNAS](https://community.home-assistant.io/t/installation-of-home-assistant-on-your-freenas/195158). Previously, this was based on the [guide for the Raspberry Pi](https://www.home-assistant.io/docs/installation/raspberry-pi/). These changes were made [back in July of 2020](https://github.com/tprelog/iocage-homeassistant/commit/3f7538cc8bd1d0ef77080b089b15ccb5bb439c1a), in time for the release of TrueNAS Core BETA. So if you installed this plugin after that, you are likely using the new defaults already.
+I dropped the old `hass` username and refactored the installation scripts. These changes were made [back in July of 2020](https://github.com/tprelog/iocage-homeassistant/commit/3f7538cc8bd1d0ef77080b089b15ccb5bb439c1a), in time for the release of TrueNAS CORE BETA. If you installed this plugin after that, you are likely using the new defaults already.
 
-**These changes will effect any users who have initially installed this plugin _on FreeNAS before August 2020._**
+**These changes will affect users who have initially installed this plugin on _FreeNAS 11.x, before August 2020._**
 
-- User name switched from `hass` to `homeassistant`
+- Username switched from `hass` to `homeassistant`
 - Prefix to Python Virtualenv changed to `/user/local/share/`
 
 The easiest way to know for sure is to check in Home Assistant. On the :gear: Configuration -> Info page you can see the path to the configuration directory. If the path is `/home/hass/homeassistant`, then this page applies to you!
