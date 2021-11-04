@@ -10,19 +10,19 @@
 
 ### Create a new jail
 
-These examples use standard settings with DHCP. Replace `--name $_JAIL_NAME` with the `--name NAME_OF_YOUR_JAIL`
+These examples use standard settings with DHCP. Replace `--name $JAIL_NAME` with the `--name NAME_OF_YOUR_JAIL`
 
 - **TrueNAS Core**
 
 ```text
-iocage create -r 12.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $_JAIL_NAME
+iocage create -r 12.2-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $JAIL_NAME
 ```
 
 ### Connect to the jail's console and install the suggested requirements
 
 ```text
 iocage console $_JAIL_NAME
-pkg install -y autoconf bash ca_root_nss ffmpeg gcc gmake pkgconf python38 py38-sqlite3 wget zip
+pkg install -y autoconf bash ca_root_nss curl ffmpeg gcc gmake libjpeg-turbo pkgconf python39 py39-sqlite3 rust wget zip
 ```
 
 ### Create a non-root user to run the Home Assistant Core service
@@ -60,10 +60,11 @@ chmod +x /usr/local/etc/rc.d/homeassistant
 
 **Set the Python version used when creating the virtualenv**
 
-- default : `/usr/local/bin/python3.8`
+- default : `/usr/local/bin/python3.8` (depreciated python version)
+- Set this to a supported version of python
 
 ```text
-sysrc homeassistant_python=/usr/local/bin/python3.8
+sysrc homeassistant_python=/usr/local/bin/python3.9
 ```
 
 **Set the directory where the virtualenv will be created**
@@ -173,7 +174,7 @@ http://10.10.1.223:8123
 service homeassistant upgrade
 ```
 
-- You can also preform these steps separately, for example to upgrade to the next beta release
+- You can also perform these steps separately, for example to upgrade to the next beta release
 
 ```text
 service homeassistant stop
