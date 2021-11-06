@@ -37,7 +37,7 @@ sysrc plugin_pkglist="/root/pkglist"
 sysrc plugin_enable_pkglist=YES
 ```
 
-#### You can also install your pgklist manually
+#### You can also install your pkglist manually
 
 ```bash
 cat "/root/pkglist" | xargs pkg install -y
