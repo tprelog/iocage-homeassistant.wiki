@@ -7,13 +7,19 @@
 
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
 [smb_share]: https://github.com/tprelog/iocage-homeassistant/wiki/smb_share
+[pkglist]: https://github.com/tprelog/iocage-homeassistant/wiki/Installing-packages-in-a-plugin-jail
 
 [Home][home]
 
-[No More HASS - V5 Breaking Changes][no_more_hass]  
-
-[Attention FreeNAS Users][FreeNAS_Alert]  
+[Manually installing packages][pkglist]
 
 [Move Config to an External dataset][external_dataset]  
 
 [Access Config using a SMB Share][smb_share]  
+
+---
+
+[Attention FreeNAS Users][FreeNAS_Alert]  
+
+[No More HASS - V5 Breaking Changes][no_more_hass]  
+
