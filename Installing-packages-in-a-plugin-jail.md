@@ -1,12 +1,10 @@
 So how iocage handles Plugin UPDATES is that it completely removes all packages from the jail on update and then installs them new. This means if you manually install any packages in your jail they will be removed during the Plugin UPDATE and will not be reinstalled.
 
-For this plugin, I've added a function so users can install extra packages not included in the manifest and reinstall them during a Plugin UPDATE.
-
-Here’s how it works.
+For this plugin I've added a function so users can install extra packages not included in the manifest and reinstall them during a Plugin UPDATE. Here’s an example to create the file `/root/pgklist` and add Python 3.10 requirements for Home Assistant.
 
 #### Create a pkglist
 
-For any additional packages you would like to have installed in your jail, you can create a pkglist. The pgklist is simply a text file containing on package per line.
+For additional packages you want to have installed in your jail, you can create a pkglist. The pgklist is simply a text file containing on package per line.
 
 - create a pgklist inside your jail
 
