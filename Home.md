@@ -46,7 +46,7 @@
 
 [ha_docs]: https://www.home-assistant.io/docs/
 
-[HC]: https://www.home-assistant.io/docs/ecosystem/hass-configurator/
-[AD]: https://www.home-assistant.io/docs/ecosystem/appdaemon/
-[HD]: https://www.home-assistant.io/docs/ecosystem/hadashboard/
+[HC]: https://github.com/danielperna84/hass-configurator#hass-configurator
+[AD]: https://appdaemon.readthedocs.io/en/latest
+[HD]: https://appdaemon.readthedocs.io/en/latest/DASHBOARD_INSTALL.html
 [config_overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay/usr/local/examples
