@@ -14,14 +14,11 @@
 
 *always under construction*
 
-:warning: **_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor hence addons are not available. You are still in control and there will be occasions that require manual intervention!_**
-
-This plugin provides a scripted installation of [Home Assistant Core][core_adr]. _This is considered an advanced installation method and using this plugin is not an exception._ Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation.
-
-[Updates for Home Assistant are performed using the jail's console][updates]
+:warning: **_This plugin provides a scripted installation of [Home Assistant Core][core_adr]. This is considered an advanced installation method, and using this plugin is not an exception. This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor hence addons are not available. You are still in control and there will be occasions that require manual intervention!_**
 
 ### This plugin will create an iocage jail for Home Assistant Core
 - Home Assistant Core will be installed using a Python Virtualenv
+- [Updates for Home Assistant are performed using the jail's console][updates]
 - Also includes options to create *separate* Python Virtualenvs for the following
   - [AppDaemon][AD] -- *includes [HADashboard][HD]*
   - [Hass Configurator][HC] -- :wrench: **File Editor**
