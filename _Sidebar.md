@@ -8,8 +8,11 @@
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
 [smb_share]: https://github.com/tprelog/iocage-homeassistant/wiki/smb_share
 [pkglist]: https://github.com/tprelog/iocage-homeassistant/wiki/Installing-packages-in-a-plugin-jail
+[update]: https://github.com/tprelog/iocage-homeassistant/wiki/Updating-Home-Assistant
 
 [Home][home]
+
+[Updating Home Assistant][update]
 
 [Manually installing packages][pkglist]
 
