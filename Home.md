@@ -10,27 +10,15 @@
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
 [smb_share]: https://github.com/tprelog/iocage-homeassistant/wiki/smb_share
 
-[install_script]: https://github.com/tprelog/iocage-homeassistant/blob/master/post_install.sh
-[overlay]: https://github.com/tprelog/iocage-homeassistant/tree/master/overlay
+[updates]: https://github.com/tprelog/iocage-homeassistant/wiki/Updating-Home-Assistant
 
 *always under construction*
 
-:warning: **Attention FreeNAS users**
-
-- [Support for this plugin on FreeNAS has depreciated!][FreeNAS_Alert]
-- [No More HASS - See breaking changes in version 5][no_more_hass]
-
----
-
-Let me get straight to the point, I'm just a regular user who has been running Home Assistant Core on my <s>FreeNAS</s> TrueNAS server since 2017. The information shared here outlines some *basic examples* of what I have learned through experience over that time. To be clear, *I am not an expert to any of this!* When I say "learned through experience", I mean figuring it out as I go, usually with *a lot* of trial and error :smile:
-
-This wiki is intended to provide some additional information related to the setup and running of the Home Assistant Core, community plugin on <s>FreeNAS</s> TrueNAS CORE. This is not an in depth guide or replacement for any official documentation. I only intend to outline a basic setup in order to help new users get started. Hopefully, this will also provide enough information for an experienced user to further configure this plugin to fit their needs.
-
-**First, let me briefly say what this plugin provides**
-
-This plugin provides a scripted installation method to install [Home Assistant Core][core_adr]. _This is considered an advanced installation method and using this plugin is not an exception._ Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation. **Updates for this plugin refer to the [installation script][install_script] and files provided in the [overlay][overlay]. _Updates to this plugin are not related to updates for Home Assistant Core._** Updates for Home Assistant are preformed using the jail's console. A simple console menu has been provided to help simplify this task.
-
 :warning: **_This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor hence addons are not available. You are still in control and there will be occasions that require manual intervention!_**
+
+This plugin provides a scripted installation of [Home Assistant Core][core_adr]. _This is considered an advanced installation method and using this plugin is not an exception._ Home Assistant Core is Python application that runs inside the jail, using a Python Virtualenv created during the installation.
+
+[Updates for Home Assistant are performed using the jail's console][updates]
 
 ### This plugin will create an iocage jail for Home Assistant Core
 - Home Assistant Core will be installed using a Python Virtualenv
@@ -50,14 +38,6 @@ This plugin provides a scripted installation method to install [Home Assistant C
 [core_adr]: https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core
 [ha_console_menu]: https://raw.githubusercontent.com/wiki/tprelog/iocage-homeassistant/img/v5_ha_console_menu.png
 [[[img/v5_ha_console_menu.png]]][ha_console_menu]
-
-
-
-## Wiki Pages
-
-- [No More HASS - Breaking Changes in Version 5][no_more_hass]
-- [Moving Configuration to an External Dataset][external_dataset]
-- [Access Configuration Using a SMB Share][smb_share]
 
 ## Home Assistant Community
 
