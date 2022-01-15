@@ -26,7 +26,7 @@
 - The plugin's provided services run as non-root user `homeassistant` with a uid of `8123`
 -  Separate configuration directories for each service are located in `/home/homeassistant`
 
-***This Community Plugin provides [these basic configuration files][config_overlay] to help get started***
+***This plugin provides [these basic configuration files][config_overlay] to help get started***
 
 
 
