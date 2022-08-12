@@ -12,9 +12,10 @@
 
 [updates]: https://github.com/tprelog/iocage-homeassistant/wiki/Updating-Home-Assistant
 
-:warning: In light of recent changes to Home Assistant, I’ve decided to have this removed from the community plugins on TrueNAS CORE. As Home Assistant continues to grow and add new features, installation on FreeBSD no longer “just works” as it had for so many years in the past. I will leave this artifact repo on GitHub for those who wish to continue using the plugin or add the files to a regular jail. However, I can not leave this so easily accessible when Home Assistant’s own default configuration no longer works as expected. Existing plugin installations will continue to work and can be maintained as you would any regular jail.
 
 :warning: Home Assistant only supports Linux, OSX and Windows using WSL. FreeBSD is not supported. This plugin runs in a FreeBSD jail, therefore it is not supported. Some integrations will not work as expected!
+
+:warning: In light of recent changes to Home Assistant, I’ve decided to have this removed from the community plugins on TrueNAS CORE. As Home Assistant continues to grow and add new features, installation on FreeBSD no longer “just works” as it had for so many years in the past. I will leave this artifact repo on GitHub for those who wish to continue using the plugin or add the files to a regular jail. However, I can not leave this so easily accessible when Home Assistant’s own default configuration no longer works as expected. Existing plugin installations will continue to work and can be maintained as you would any regular jail.
 
 :warning: This plugin provides a scripted installation of [Home Assistant Core](https://github.com/home-assistant/architecture/blob/6da4482d171f2ef04de9320d313526653b5818b4/adr/0016-home-assistant-core.md#0016-installation-method-home-assistant-core). This is considered an advanced installation method, using this plugin will not be an exception. This plugin does not provide a fully managed system like Home Assistant OS. There is no Supervisor hence addons are not available. Manual intervention and use of the command line will be required!
 
