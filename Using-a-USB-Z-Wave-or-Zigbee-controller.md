@@ -4,41 +4,6 @@
 
 - USB device are passed through automagically, when using the community plugin :mage:
 
-## Z-Wave JS integration
-
-**At this time, [Z-Wave JS][zwjs] is the integration recommended Z-Wave integration for Home Assistant.**
-
-> [Z-Wave JS Server][zjs] provides the connection between your Z-Wave USB stick and Home Assistant. This server runs separately from Home Assistant so your Z-Wave mesh will keep running if you restart or stop Home Assistant. The Home Assistant Z-Wave JS integration connects to this server via a web-socket connection. You need to run this Z-Wave server before you can use the integration.
-
-
-### There is a new [Z-Wave JS to MQTT][zj2m] - TrueNAS CORE Community Plugin
-
-- **Z-Wave JS to MQTT includes [Z-Wave JS Server][zjs]**
-- USB Z-Wave Device are passed through automagically
-- Includes a simple [console menu][console] to help with basic tasks
-
-### App Directory
-
-`zwavejs2mqtt_app_dir`  - Where zwavejs2mqtt is installed. The default for this plugin is  `/usr/local/share/zwavejs2mqtt`  - This directory is completely removed during an upgrade.  *Do not put  `zwavejs2mqtt_store_dir`  inside of  `zwavejs2mqtt_app_dir`  or it will be deleted.*
-
-### Config Directory
-
-`zwavejs2mqtt_store_dir`  - The directory where all files will be stored. The default for this plugin is `/usr/local/etc/zwavejs2mqtt`  - After installing the plugin, this directory will be empty! If you plan to use an external dataset (strongly encouraged) **I suggest you add your mount point *before* configuring your Z-Wave device for the first time.** By *adding your mount point first*, files will be stored externally from the start, avoiding the need to copy any pre-existing configuration from inside the jail!
-
-### Related guides by @petro
-Be sure to give these posts a like, if you find them helpful
-- [Zwave & Home Assistant Overview](https://community.home-assistant.io/t/zwave-home-assistant-overview/277253?u=troy)
-- [Switching from OpenZwave (Beta) to Zwave JS](https://community.home-assistant.io/t/switching-from-openzwave-beta-to-zwave-js/276723?u=troy)
-- [Switching from OpenZwave (Beta) to ZwaveJS2MQTT](https://community.home-assistant.io/t/switching-from-openzwave-beta-to-zwavejs2mqtt/276724?u=troy)
-- [Switching from Zwave 1.4 (Deprecated) to Zwave JS](https://community.home-assistant.io/t/switching-from-zwave-1-4-deprecated-to-zwave-js/276718?u=troy)
-- [Switching from Zwave 1.4 (Deprecated) to ZwaveJS2MQTT](https://community.home-assistant.io/t/switching-from-zwave-1-4-deprecated-to-zwavejs2mqtt/276721?u=troy)
-
-[console]: https://raw.githubusercontent.com/wiki/tprelog/iocage-zwavejs2mqtt/img/v1_zj2m_console_menu.png
-[zjs]: https://github.com/zwave-js/zwave-js-server
-[zwjs]: https://www.home-assistant.io/integrations/zwave_js
-[zj2m]: https://zwave-js.github.io/zwavejs2mqtt/#/
-
-
 ---
 
 ## USB pass-through using a custom devfs_ruleset
