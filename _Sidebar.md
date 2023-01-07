@@ -8,17 +8,20 @@
 [external_dataset]: https://github.com/tprelog/iocage-homeassistant/wiki/external_dataset
 [smb_share]: https://github.com/tprelog/iocage-homeassistant/wiki/smb_share
 [pkglist]: https://github.com/tprelog/iocage-homeassistant/wiki/Installing-packages-in-a-plugin-jail
-[update]: https://github.com/tprelog/iocage-homeassistant/wiki/Updating-Home-Assistant
+[update-ha]: https://github.com/tprelog/iocage-homeassistant/wiki/Updating-Home-Assistant
+[update-py]: https://github.com/tprelog/iocage-homeassistant/wiki/Upgrading-Python
 
 [Home][home]
 
-[Updating Home Assistant][update]
+[Updating Home Assistant][update-ha]
+
+[Updating Python][update-py]
 
 [Manually installing packages][pkglist]
 
 [Move Config to an External dataset][external_dataset]  
 
-[Access Config using a SMB Share][smb_share]  
+[Access Config using an SMB Share][smb_share]  
 
 ---
 
