@@ -15,19 +15,19 @@ These examples use standard settings with DHCP. Replace `--name $JAIL_NAME` with
 - **TrueNAS Core**
 
 ```text
-iocage create -r 12.2-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $JAIL_NAME
+iocage create -r 13.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $JAIL_NAME
 ```
 
 ### Connect to the jail's console and install the suggested requirements
 
 ```text
-iocage console $_JAIL_NAME
-pkg install -y autoconf bash ca_root_nss curl ffmpeg gcc gmake libjpeg-turbo pkgconf python39 py39-sqlite3 rust wget zip
+iocage console $JAIL_NAME
+pkg install -y autoconf bash ca_root_nss curl ffmpeg gcc gmake libjpeg-turbo libxml2 libxslt pkgconf python310 py310-numpy py310-sqlite3 rust sudo wget zip
 ```
 
 ### Create a non-root user to run the Home Assistant Core service
 
-Typically, the username is similar to the name of the service running inside the jail. Also, the UID usually matches the default port number used by the service. Here I'm using the username `homeassistant` with a UID of `8123`, matching the default port. Since this account is only used for running a service inside this jail, `-w no` is used to disable password login. The argument `-G dialout` adds the user to the `dialout` group as required for using for Z-Wave and Zigbee USB sticks. Finally, `-d /home/homeassistant` assigns the user's $HOME, which is also the default location for the Home Assistant configuration directory.
+Typically, the username is similar to the name of the service running inside the jail. Also, the UID usually matches the default port number the service uses. Here, I'm using the username `homeassistant` with a UID of `8123`, matching the default port. Since this account is only used for running a service inside this jail, `-w no` is used to disable password login. The argument `-G dialout` adds the user to the `dialout` group as required for Z-Wave and Zigbee USB sticks. Finally, `-d /home/homeassistant` assigns the user's $HOME. This is also the default location for the Home Assistant configuration directory.
 
 - This example matches the `homeassistant` user created by the TrueNAS Core Community Plugin
   - UID  = `8123` _This matches the default port used by the Home Assistant_
@@ -44,6 +44,12 @@ pw adduser -u 8123 -n homeassistant -d /home/homeassistant -w no -s /usr/local/b
 
 ## Home Assistant Core - RC Service Script
 
+Create directory `/usr/local/etc/rc.d` if it does not exist.
+
+```
+mkdir -p /usr/local/etc/rc.d
+``` 
+
 **Download the latest rc service script**
 
 - [`/usr/local/etc/rc.d/homeassistant`](https://github.com/tprelog/iocage-homeassistant/blob/master/overlay/usr/local/etc/rc.d/homeassistant)
@@ -56,40 +62,37 @@ chmod +x /usr/local/etc/rc.d/homeassistant
 
 ---
 
-## Configure the Home Assistant Core service using `sysrc`
+## Configure RCVARS for Home Assistant using `sysrc`
 
-**Set the Python version used when creating the virtualenv**
+**Set the Python version to be used when creating the virtualenv**
 
-- default : `/usr/local/bin/python3.8` (depreciated python version)
-- Set this to a supported version of python
+- Check Home Assistant for a supported version of Python
 
 ```text
-sysrc homeassistant_python=/usr/local/bin/python3.9
+sysrc homeassistant_python=/usr/local/bin/python3.10
 ```
 
-**Set the directory where the virtualenv will be created**
-
-- default: `/usr/local/share/homeassistant`
+**Set the directory where the virtualenv will be installed**
 
 ```text
 sysrc homeassistant_venv=/usr/local/share/homeassistant
 ```
 
-**Set the user this service will runs as**
+**Set the user this service will run as**
 
-- This should match the [previously created user](#create-a-non-root-user-to-run-the-home-assistant-core-service)
-- default: `homeassistant`
+- This user must already exist (should be the user you previously created)
+- default if not set: `homeassistant`
 
 ```text
 sysrc homeassistant_user=homeassistant
 ```
 
-**Set the configuration directory**
+**Set the Home Assistant config directory**
 
-- default: `~/.homeassistant`
+- default if not set: `~/.homeassistant`
 
 ```text
-sysrc homeassistant_config_dir=/home/homeassistant/homeassistant
+sysrc homeassistant_config_dir=/home/homeassistant/config
 ```
 
 ---
