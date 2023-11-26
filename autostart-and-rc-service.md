@@ -15,14 +15,14 @@ These examples use standard settings with DHCP. Replace `--name $JAIL_NAME` with
 - **TrueNAS Core**
 
 ```text
-iocage create -r 13.1-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $JAIL_NAME
+iocage create -r 13.2-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 --name $JAIL_NAME
 ```
 
 ### Connect to the jail's console and install the suggested requirements
 
 ```text
 iocage console $JAIL_NAME
-pkg install -y autoconf bash ca_root_nss curl ffmpeg gcc gmake libjpeg-turbo libxml2 libxslt pkgconf python310 py310-numpy py310-sqlite3 rust sudo wget zip
+pkg install -y autoconf bash ca_root_nss curl ffmpeg gcc gmake libjpeg-turbo libxml2 libxslt pkgconf python311 py311-numpy py311-sqlite3 rust sudo wget zip
 ```
 
 ### Create a non-root user to run the Home Assistant Core service
@@ -69,7 +69,7 @@ chmod +x /usr/local/etc/rc.d/homeassistant
 - Check Home Assistant for a supported version of Python
 
 ```text
-sysrc homeassistant_python=/usr/local/bin/python3.10
+sysrc homeassistant_python=/usr/local/bin/python3.11
 ```
 
 **Set the directory where the virtualenv will be installed**
